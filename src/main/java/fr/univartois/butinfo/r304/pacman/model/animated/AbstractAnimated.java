@@ -1,6 +1,6 @@
 /**
  * Ce logiciel est distribué à des fins éducatives.
- *
+ * <p>
  * Il est fourni "tel quel", sans garantie d'aucune sorte, explicite
  * ou implicite, notamment sans garantie de qualité marchande, d'adéquation
  * à un usage particulier et d'absence de contrefaçon.
@@ -9,7 +9,7 @@
  * soit dans le cadre d'un contrat, d'un délit ou autre, en provenance de,
  * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
  * d'autres éléments du logiciel.
- *
+ * <p>
  * (c) 2022-2025 Romain Wallon - Université d'Artois.
  * Tous droits réservés.
  */
@@ -92,7 +92,7 @@ public abstract class AbstractAnimated implements IAnimated {
      * @param sprite L'instance de {@link Sprite} représentant l'objet animé.
      */
     protected AbstractAnimated(PacmanGame game, double xPosition,
-            double yPosition, Sprite sprite) {
+                               double yPosition, Sprite sprite) {
         this.game = game;
         this.xPosition = new SimpleDoubleProperty(xPosition);
         this.yPosition = new SimpleDoubleProperty(yPosition);
@@ -471,4 +471,21 @@ public abstract class AbstractAnimated implements IAnimated {
         return false;
     }
 
+
+    //nahel
+
+    @Override
+    public void onCollisionWithPacman(IAnimated pacman) {
+
+    }
+
+    @Override
+    public void onCollisionWithGhost(IAnimated ghost) {
+
+    }
+
+    @Override
+    public void onCollisionWithPacgum(IAnimated pacgum) {
+
+    }
 }
