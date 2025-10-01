@@ -5,7 +5,7 @@ import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class RepresentsTheGhosts extends AbstractAnimated {
-
+    private RepresentsTheGhosts ghost;
     public enum EColor {
         BLUE,
         ORANGE,
@@ -36,6 +36,7 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     @Override
     public void onCollisionWith(IAnimated other) {
         // au membre 1 de gérer l'interface
+        //other.onCollisionWithGhost(this);
     }
 }
 
