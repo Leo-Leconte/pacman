@@ -245,5 +245,5 @@ public interface IAnimated {
 
     void onCollisionWithPacman(Pacman pacman);
     void onCollisionWithGhost(Ghost ghost);
-    void onCollisionWithPacGum(Pacgum pacgum);
+    void onCollisionWithPacgum(Pacgum pacgum);
 }
