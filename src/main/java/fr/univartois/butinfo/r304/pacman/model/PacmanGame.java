@@ -170,7 +170,7 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        return new GameMap(20, width/20);
+        return new GameMap(20, 20);
     }
 
     /**
