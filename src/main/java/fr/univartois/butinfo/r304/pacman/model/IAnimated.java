@@ -240,4 +240,10 @@ public interface IAnimated {
      */
     IAnimated self();
 
+
+    //ajout nahel
+
+    void onCollisionWithPacman(Pacman pacman);
+    void onCollisionWithGhost(Ghost ghost);
+    void onCollisionWithPacGum(Pacgum pacgum);
 }
