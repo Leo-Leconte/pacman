@@ -23,7 +23,7 @@ public class Pacman extends AbstractAnimated{
      * @param sprite    L'instance de {@link Sprite} représentant l'objet animé.
      */
 
-    protected Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
         score = new SimpleIntegerProperty(0);
         pv = new SimpleIntegerProperty(3);
@@ -37,7 +37,7 @@ public class Pacman extends AbstractAnimated{
     @Override
     public void onCollisionWithGhost(IAnimated other) {
         pv.set(pv.get() - 1);
-        if(pv.get() < 0){
+        if(pv.get() <= 0){
             game.playerIsDead();
         }
     }
