@@ -6,21 +6,36 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class RepresentsTheGhosts extends AbstractAnimated {
 
+    public enum EColor {
+        BLUE,
+        ORANGE,
+        PINK,
+        RED;
+    }
+
+    private EColor eColor;
 
     /**
-     * Crée une nouvelle instance de AbstractAnimated.
+     * Crée une nouvelle instance de RepresentsTheGhosts.
      *
      * @param game      Le jeu dans lequel l'objet animé évolue.
      * @param xPosition La position en x initiale de l'objet animé.
      * @param yPosition La position en y initiale de l'objet animé.
      * @param sprite    L'instance de {@link Sprite} représentant l'objet animé.
+     * @param eColor    La couleur du fantôme.
      */
-    protected RepresentsTheGhosts(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public RepresentsTheGhosts(PacmanGame game, double xPosition, double yPosition, Sprite sprite, EColor eColor) {
         super(game, xPosition, yPosition, sprite);
+        this.eColor = eColor;
+    }
+
+    public EColor getColor() {
+        return eColor;
     }
 
     @Override
     public void onCollisionWith(IAnimated other) {
-
+        // au membre 1 de gérer l'interface
     }
 }
+
