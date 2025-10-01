@@ -243,7 +243,7 @@ public interface IAnimated {
 
     //ajout nahel
 
-    void onCollisionWithPacman(Pacman pacman);
-    void onCollisionWithGhost(Ghost ghost);
-    void onCollisionWithPacgum(Pacgum pacgum);
+    void onCollisionWithPacman(IAnimated pacman);
+    void onCollisionWithGhost(IAnimated ghost);
+    void onCollisionWithPacgum(IAnimated pacgum);
 }
