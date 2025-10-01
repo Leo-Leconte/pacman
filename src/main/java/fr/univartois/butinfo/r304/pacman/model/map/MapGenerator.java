@@ -1,0 +1,29 @@
+package fr.univartois.butinfo.r304.pacman.model.map;
+
+import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
+
+public class MapGenerator {
+
+    private final SpriteStore spriteStore;
+
+    public MapGenerator(SpriteStore spriteStore) {
+        this.spriteStore = spriteStore;
+    }
+
+    public GameMap createMap(int height, int width) {
+        GameMap gameMap = new GameMap(height, width);
+
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                if (i == 0 || i == height - 1 || j == 0 || j == width - 1) {
+                    Sprite wallSprite = spriteStore.getSprite("wall"); // identifiant à adapter
+                    Wall wall = new Wall(wallSprite);
+                    gameMap.setAt(i, j, new Cell(wall));
+                }
+            }
+        }
+
+        return gameMap;
+    }
+}
