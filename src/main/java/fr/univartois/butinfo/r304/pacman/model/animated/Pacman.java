@@ -31,7 +31,20 @@ public class Pacman extends AbstractAnimated{
 
     @Override
     public void onCollisionWith(IAnimated other) {
+        other.onCollisionWithPacman(this);
+    }
 
+    @Override
+    public void onCollisionWithGhost(IAnimated other) {
+        pv.set(pv.get() - 1);
+        if(pv.get() < 0){
+            game.playerIsDead();
+        }
+    }
+
+    @Override
+    public void onCollisionWithPacgum(IAnimated other) {
+        score.set(score.get() + 100);
     }
 
     public IntegerProperty getScore() {
