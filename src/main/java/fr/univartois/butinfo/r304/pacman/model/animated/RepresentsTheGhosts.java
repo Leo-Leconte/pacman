@@ -4,8 +4,9 @@ import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
+import java.util.Random;
+
 public class RepresentsTheGhosts extends AbstractAnimated {
-    private RepresentsTheGhosts ghost;
     public enum EColor {
         BLUE,
         ORANGE,
@@ -13,7 +14,12 @@ public class RepresentsTheGhosts extends AbstractAnimated {
         RED;
     }
 
+    Random random = new Random(); // celui ci c'est le random de la vitesse
+    Random random2test = new Random(); // celui ci c'est le random pour savoir si on va verticalement ou horizontalement
+    int random2 = random2test.nextInt(2) + 1;
     private EColor eColor;
+
+    private long time;
 
     /**
      * Crée une nouvelle instance de RepresentsTheGhosts.
@@ -36,7 +42,26 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     @Override
     public void onCollisionWith(IAnimated other) {
         // au membre 1 de gérer l'interface
-        other.onCollisionWithGhost(this);
+    }
+
+    static final long MAXTIME = 4000;
+
+    public boolean onStep(long timeDelta) {
+        time += timeDelta;
+        if (time >= MAXTIME) {
+            if (random2 == 1) {
+                setVerticalSpeed(0);
+                setHorizontalSpeed((random.nextInt(101) + 50) * (random.nextBoolean() ? 1 : -1));
+            } else {
+                setHorizontalSpeed(0);
+                setVerticalSpeed((random.nextInt(101) + 50) * (random.nextBoolean() ? 1 : -1));
+            }
+            time = 0;
+        }
+
+
+        // donc tt les x temps la valeur aléatoire change
+        return super.onStep(timeDelta);
     }
 }
 
