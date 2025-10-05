@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacgum;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.RepresentsTheGhosts;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
@@ -224,6 +225,18 @@ public final class PacmanGame {
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
+        }
+        List<Cell> emptyCells = gameMap.getEmptyCells();
+        nbGums = emptyCells.size();
+
+        for (Cell cell : emptyCells) {
+            Pacgum pacgum = new Pacgum(
+                    this,
+                    cell.getColumn() * spriteStore.getSpriteSize(),
+                    cell.getRow() * spriteStore.getSpriteSize(),
+                    spriteStore.getSprite("pacgum")
+            );
+            addAnimated(pacgum);
         }
     }
 
