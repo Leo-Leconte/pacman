@@ -21,6 +21,7 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.animated.RepresentsTheGhosts;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
@@ -196,8 +197,30 @@ public final class PacmanGame {
 
         // On crée ensuite les fantômes sur la carte.
         for (int i = 0; i < nbGhosts; i++) {
-            // TODO Créez un fantôme en utilisant votre implémentation.
-            IAnimated ghost = null;
+            // Choisir une couleur aléatoire pour le fantôme
+            RepresentsTheGhosts.EColor[] colors = RepresentsTheGhosts.EColor.values();
+            RepresentsTheGhosts.EColor randomColor = colors[RANDOM.nextInt(colors.length)];
+
+            String colorPath = "ghosts/" + randomColor.name().toLowerCase();
+
+            // Créer le fantôme avec un sprite animé (8 frames)
+            IAnimated ghost = new RepresentsTheGhosts(
+                    this,
+                    0,
+                    0,
+                    spriteStore.getSprite(
+                            colorPath + "/1",
+                            colorPath + "/2",
+                            colorPath + "/3",
+                            colorPath + "/4",
+                            colorPath + "/5",
+                            colorPath + "/6",
+                            colorPath + "/7",
+                            colorPath + "/8"
+                    ),
+                    randomColor
+            );
+
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
