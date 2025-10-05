@@ -361,23 +361,27 @@ public abstract class AbstractAnimated implements IAnimated {
      * @return Si la nouvelle position de l'objet est sur un mur.
      */
     private boolean isOnWall(int x, int y) {
-        if (game.getCellAt(x, y).getWall() != null) {
-            // Le coin supérieur gauche de l'objet a atteint un mur.
+        if (x < 0 || y < 0 || x + getWidth() > game.getWidth() || y + getHeight() > game.getHeight()) {
             return true;
         }
 
-        if (game.getCellAt(x, y + getHeight() - MARGIN).getWall() != null) {
-            // Le coin inférieur gauche de l'objet a atteint un mur.
-            return true;
-        }
+        try {
+            if (game.getCellAt(x, y).getWall() != null) {
+                return true;
+            }
 
-        if (game.getCellAt(x + getWidth() - MARGIN, y).getWall() != null) {
-            // Le coin supérieur droit de l'objet a atteint un mur.
-            return true;
-        }
+            if (game.getCellAt(x, y + getHeight() - MARGIN).getWall() != null) {
+                return true;
+            }
 
-        if (game.getCellAt(x + getWidth() - MARGIN, y + getHeight() - MARGIN).getWall() != null) {
-            // Le coin inférieur droit de l'objet a atteint un mur.
+            if (game.getCellAt(x + getWidth() - MARGIN, y).getWall() != null) {
+                return true;
+            }
+
+            if (game.getCellAt(x + getWidth() - MARGIN, y + getHeight() - MARGIN).getWall() != null) {
+                return true;
+            }
+        } catch (IllegalArgumentException e) {
             return true;
         }
 
