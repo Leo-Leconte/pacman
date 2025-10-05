@@ -190,7 +190,7 @@ public final class PacmanGame {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
 
-        player = new Pacman(this, 0, 0, spriteStore.getSprite("pacman/closed.png", "pacman/half-open.png", "pacman/open.png"));
+        player = new Pacman(this, 0, 0, spriteStore.getSprite("pacman/closed", "pacman/half-open", "pacman/open"));
         animatedObjects.add(player);
         spawnAnimated(player);
 
