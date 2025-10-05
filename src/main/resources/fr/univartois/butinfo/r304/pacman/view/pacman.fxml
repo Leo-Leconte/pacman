@@ -1,63 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
 <StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-    minHeight="-Infinity" maxHeight="-Infinity" minWidth="-Infinity" maxWidth="-Infinity"
-    fx:controller="fr.univartois.butinfo.r304.pacman.controller.PacmanController">
-    <children>
-        <GridPane fx:id="backgroundPane" />
-        <Pane fx:id="animatedPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
-        <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
-            <center>
-                <Label fx:id="message" text="PRESS ANY KEY TO START..." textFill="WHITE" BorderPane.alignment="CENTER">
-                    <font>
-                        <Font name="Monospaced Bold" size="16.0" />
-                    </font>
-                </Label>
-            </center>
-            <bottom>
-                <GridPane BorderPane.alignment="CENTER">
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints vgrow="SOMETIMES" minHeight="10.0" prefHeight="30.0" />
-                    </rowConstraints>
-                    <children>
-                        <Label text="SCORE: " textFill="WHITE" GridPane.halignment="RIGHT" GridPane.columnIndex="0">
-                            <font>
-                                <Font name="Monospaced Bold" size="13.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="score" textFill="WHITE" GridPane.halignment="LEFT" GridPane.columnIndex="1">
-                            <font>
-                                <Font name="Monospaced Bold" size="13.0" />
-                            </font>
-                        </Label>
-                        <Label text="LIFE: " textFill="WHITE" GridPane.halignment="RIGHT" GridPane.columnIndex="2">
-                            <font>
-                                <Font name="Monospaced Bold" size="13.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="life" textFill="WHITE" GridPane.halignment="LEFT" GridPane.columnIndex="3">
-                            <font>
-                                <Font name="Monospaced Bold" size="13.0" />
-                            </font>
-                        </Label>
-                    </children>
-                </GridPane>
-            </bottom>
-        </BorderPane>
-    </children>
+           minHeight="-Infinity" maxHeight="-Infinity" minWidth="-Infinity" maxWidth="-Infinity"
+           fx:controller="fr.univartois.butinfo.r304.pacman.controller.PacmanController"
+           style="-fx-background-color: black;">
+
+    <GridPane fx:id="backgroundPane"/>
+
+    <Pane fx:id="animatedPane" maxHeight="Infinity" maxWidth="Infinity" mouseTransparent="true"/>
+
+    <BorderPane maxHeight="Infinity" maxWidth="Infinity" mouseTransparent="true">
+        <center>
+            <Label fx:id="message" text="PRESS ANY KEY TO START..." textFill="#FFFF00"
+                   BorderPane.alignment="CENTER" style="-fx-background-color: rgba(0,0,0,0.7); -fx-padding: 10;">
+                <font>
+                    <Font name="Monospaced Bold" size="18.0"/>
+                </font>
+            </Label>
+        </center>
+
+        <bottom>
+            <HBox spacing="30" alignment="CENTER" style="-fx-background-color: rgba(0,0,0,0.8); -fx-padding: 8;">
+                <padding>
+                    <Insets top="5" bottom="5"/>
+                </padding>
+
+                <HBox spacing="5">
+                    <Label text="SCORE:" textFill="#FFFF00">
+                        <font>
+                            <Font name="Monospaced Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="score" text="0" textFill="WHITE">
+                        <font>
+                            <Font name="Monospaced Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                </HBox>
+
+                <HBox spacing="5">
+                    <Label text="LIVES:" textFill="#FFFF00">
+                        <font>
+                            <Font name="Monospaced Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="life" text="3" textFill="WHITE">
+                        <font>
+                            <Font name="Monospaced Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                </HBox>
+            </HBox>
+        </bottom>
+    </BorderPane>
 </StackPane>

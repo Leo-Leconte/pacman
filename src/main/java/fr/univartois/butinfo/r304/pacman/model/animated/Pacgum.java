@@ -15,7 +15,7 @@ public class Pacgum extends AbstractAnimated {
      * @param yPosition La position en y initiale de l'objet animé.
      * @param sprite    L'instance de {@link Sprite} représentant l'objet animé.
      */
-    protected Pacgum(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public Pacgum(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
