@@ -16,7 +16,6 @@ public class RepresentsTheGhosts extends AbstractAnimated {
 
     Random random = new Random(); // celui ci c'est le random de la vitesse
     Random random2test = new Random(); // celui ci c'est le random pour savoir si on va verticalement ou horizontalement
-    int random2 = random2test.nextInt(2) + 1;
     private EColor eColor;
 
     private long time;
@@ -47,6 +46,7 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     static final long MAXTIME = 4000;
 
     public boolean onStep(long timeDelta) {
+        int random2 = random2test.nextInt(2) + 1;
         time += timeDelta;
         if (time >= MAXTIME) {
             if (random2 == 1) {
