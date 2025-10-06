@@ -172,7 +172,11 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        return new MapGenerator((SpriteStore) this.getSpriteStore()).createMap(20,20);
+        int heightInCells = (height - 1) / spriteStore.getSpriteSize();
+        int widthInCells = width / spriteStore.getSpriteSize();
+
+        MapGenerator generator = new MapGenerator((SpriteStore) spriteStore);
+        return generator.createMap(heightInCells, widthInCells);
     }
 
     /**
