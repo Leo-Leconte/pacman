@@ -17,9 +17,21 @@ public class MapGenerator {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (i == 0 || i == height - 1 || j == 0 || j == width - 1) {
+                    //contour
                     Sprite wallSprite = spriteStore.getSprite("wall"); // identifiant à adapter
                     Wall wall = new Wall(wallSprite);
                     gameMap.setAt(i, j, new Cell(wall));
+                }
+                else if (j == width / 2 && i != 1  && i != 2  && i !=  height-2 && i != height-3  ) {
+                    //ligne de mur au mid
+                    Sprite wallSprite = spriteStore.getSprite("wall"); // identifiant à adapter
+                    Wall wall = new Wall(wallSprite);
+                    gameMap.setAt(i, j, new Cell(wall));
+                }
+                else{
+                    Sprite pathsSprite = spriteStore.getSprite("path");
+                    gameMap.setAt(i, j, new Cell(pathsSprite));
+
                 }
             }
         }
