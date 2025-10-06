@@ -49,7 +49,7 @@ public final class PacmanGame {
     /**
      * La vitesse de déplacement du joueur (en pixels/s).
      */
-    public static final int DEFAULT_SPEED = 150;
+    public static final int DEFAULT_SPEED = 100;
 
     /**
      * La largeur de la carte du jeu (en pixels).
@@ -192,7 +192,7 @@ public final class PacmanGame {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
 
-        player = new Pacman(this, 0, 0, spriteStore.getSprite("pacman/closed", "pacman/half-open", "pacman/open"));
+        player = new Pacman(this, 0, 0, spriteStore.getSprite("pacman/closed", "pacman/half-open", "pacman/open", "pacman/half-open"));
         animatedObjects.add(player);
         spawnAnimated(player);
 
