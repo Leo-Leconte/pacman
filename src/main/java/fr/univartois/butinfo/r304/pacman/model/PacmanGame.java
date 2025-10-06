@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacgum;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.RepresentsTheGhosts;
@@ -78,7 +79,7 @@ public final class PacmanGame {
     /**
      * Le nombre de fantômes initialement dans le jeu.
      */
-    private int nbGhosts;
+    private final int nbGhosts = 4;
 
     /**
      * Le nombre de pac-gommes initialement dans le jeu.
@@ -112,14 +113,12 @@ public final class PacmanGame {
      * @param gameHeight La hauteur de la carte du jeu.
      * @param spriteStore L'instance de {@link ISpriteStore} permettant de créer les
      *        {@link Sprite} du jeu.
-     * @param nbGhosts Le nombre de fantômes dans le jeu.
      */
-    public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts) {
+    public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore) {
         this.width = gameWidth;
         this.height = gameHeight;
         this.spriteStore = spriteStore;
-        this.nbGhosts = nbGhosts;
-    }
+        }
 
     /**
      * Modifie le contrôleur avec lequel interagir pour mettre à jour l'affichage.
@@ -201,15 +200,20 @@ public final class PacmanGame {
         animatedObjects.add(player);
         spawnAnimated(player);
 
-        // On crée ensuite les fantômes sur la carte.
-        for (int i = 0; i < nbGhosts; i++) {
-            // Choisir une couleur aléatoire pour le fantôme
-            RepresentsTheGhosts.EColor[] colors = RepresentsTheGhosts.EColor.values();
-            RepresentsTheGhosts.EColor randomColor = colors[RANDOM.nextInt(colors.length)];
+        // On crée les 4 fantômes de couleur différente.
+        RepresentsTheGhosts.EColor[] colors = {
+                RepresentsTheGhosts.EColor.BLUE,
+                RepresentsTheGhosts.EColor.ORANGE,
+                RepresentsTheGhosts.EColor.PINK,
+                RepresentsTheGhosts.EColor.RED
+        };
 
-            String colorPath = "ghosts/" + randomColor.name().toLowerCase();
+        // Crée un fantôme par couleur
+        for (int i = 0; i < colors.length; i++) {
+            RepresentsTheGhosts.EColor color = colors[i];
+            String colorPath = "ghosts/" + color.name().toLowerCase();
 
-            // Créer le fantôme avec un sprite animé (8 frames)
+            // Crée un sprite animé avec les 8 frames du fantôme
             IAnimated ghost = new RepresentsTheGhosts(
                     this,
                     0,
@@ -224,7 +228,7 @@ public final class PacmanGame {
                             colorPath + "/7",
                             colorPath + "/8"
                     ),
-                    randomColor
+                    color
             );
 
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);

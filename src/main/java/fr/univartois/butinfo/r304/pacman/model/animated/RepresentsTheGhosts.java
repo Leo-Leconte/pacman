@@ -14,12 +14,21 @@ public class RepresentsTheGhosts extends AbstractAnimated {
         RED;
     }
 
-    private Random random = new Random();
+    Random random = new Random(); // celui ci c'est le random de la vitesse
+    Random random2test = new Random(); // celui ci c'est le random pour savoir si on va verticalement ou horizontalement
     private EColor eColor;
+
     private long time;
 
-    private static final long MAXTIME = 4000;
-
+    /**
+     * Crée une nouvelle instance de RepresentsTheGhosts.
+     *
+     * @param game      Le jeu dans lequel l'objet animé évolue.
+     * @param xPosition La position en x initiale de l'objet animé.
+     * @param yPosition La position en y initiale de l'objet animé.
+     * @param sprite    L'instance de {@link Sprite} représentant l'objet animé.
+     * @param eColor    La couleur du fantôme.
+     */
     public RepresentsTheGhosts(PacmanGame game, double xPosition, double yPosition, Sprite sprite, EColor eColor) {
         super(game, xPosition, yPosition, sprite);
         this.eColor = eColor;
@@ -34,52 +43,23 @@ public class RepresentsTheGhosts extends AbstractAnimated {
         other.onCollisionWithGhost(this);
     }
 
-    @Override
-    public boolean onStep(long timeDelta) {
-        time += timeDelta;
+    static final long MAXTIME = 4000;
 
+    public boolean onStep(long timeDelta) {
+        int random2 = random2test.nextInt(2) + 1;
+        time += timeDelta;
         if (time >= MAXTIME) {
-            changeDirection();
+            if (random2 == 1) {
+                setVerticalSpeed(0);
+                setHorizontalSpeed((random.nextInt(101) + 50) * (random.nextBoolean() ? 1 : -1));
+            } else {
+                setHorizontalSpeed(0);
+                setVerticalSpeed((random.nextInt(101) + 50) * (random.nextBoolean() ? 1 : -1));
+            }
             time = 0;
         }
-
-        // Appeler le onStep parent pour gérer le déplacement
-        boolean moved = super.onStep(timeDelta);
-
-        // Si le fantôme n'a pas pu bouger (mur ou limite), changer de direction
-        if (!moved) {
-            changeDirection();
-            // Réessayer de bouger
-            moved = super.onStep(timeDelta);
-        }
-
-        return moved;
-    }
-
-    /**
-     * Change la direction du fantôme de manière aléatoire
-     */
-    private void changeDirection() {
-        int direction = random.nextInt(4);
-        int speed = random.nextInt(101) + 50;
-
-        switch (direction) {
-            case 0: // Haut
-                setVerticalSpeed(-speed);
-                setHorizontalSpeed(0);
-                break;
-            case 1: // Bas
-                setVerticalSpeed(speed);
-                setHorizontalSpeed(0);
-                break;
-            case 2: // Gauche
-                setHorizontalSpeed(-speed);
-                setVerticalSpeed(0);
-                break;
-            case 3: // Droite
-                setHorizontalSpeed(speed);
-                setVerticalSpeed(0);
-                break;
-        }
+        // donc tt les x temps la valeur aléatoire change
+        return super.onStep(timeDelta);
     }
 }
+
