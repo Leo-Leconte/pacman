@@ -49,7 +49,7 @@ public final class PacmanGame {
     /**
      * La vitesse de déplacement du joueur (en pixels/s).
      */
-    public static final int DEFAULT_SPEED = 100;
+    public static final int DEFAULT_SPEED = 150;
 
     /**
      * La largeur de la carte du jeu (en pixels).
