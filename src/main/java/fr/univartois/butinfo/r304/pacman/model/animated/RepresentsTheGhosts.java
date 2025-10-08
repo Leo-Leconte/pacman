@@ -6,7 +6,7 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
 import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
-@StrategyDesignPattern(strategy = GhostMoves.class, participant = StrategyParticipant.IMPLEMENTATION)
+@StrategyDesignPattern(strategy = GhostMoves.class, participant = StrategyParticipant.CONTEXT)
 public class RepresentsTheGhosts extends AbstractAnimated {
     public enum EColor {
         BLUE,
