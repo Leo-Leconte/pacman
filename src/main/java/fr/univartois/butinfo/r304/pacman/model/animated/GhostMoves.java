@@ -1,5 +1,5 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
 public interface GhostMoves {
-    boolean move(AbstractAnimated pacman, AbstractAnimated ghost);
+    void move(AbstractAnimated pacman, AbstractAnimated ghost);
 }
