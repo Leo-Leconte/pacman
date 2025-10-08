@@ -54,7 +54,7 @@ public class RepresentsTheGhosts extends AbstractAnimated {
                 setHorizontalSpeed((random.nextInt(101) + 50) * (random.nextBoolean() ? 1 : -1));
             } else {
                 setHorizontalSpeed(0);
-                setVerticalSpeed((random.nextInt(101) + 50) * (random.nextBoolean() ? 1 : -1));
+                setVerticalSpeed((random.nextInt(101) + 50)* (random.nextBoolean() ? 1 : -1));
             }
             time = 0;
         }
