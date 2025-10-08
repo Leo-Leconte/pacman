@@ -321,14 +321,14 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------- | --------------------------------------------- |
-| Gestion des collisions spécifiques         |            |                                               |
-| Représentation des pac-gommes              |            |                                               |
-| Représentation de Pac-Man                  |            |                                               |
-| Intégration de Pac-Man dans la partie      |            |                                               |
-| Représentation des fantômes                |            |                                               |
-| Intégration des fantômes dans la partie    |            |                                               |
-| Création de la carte du jeu                |            |                                               |
-| Ajout des pac-gommes sur la carte          |            |                                               |
+| Gestion des collisions spécifiques         |     Oui    |       Nahel Léo Maxence                       |
+| Représentation des pac-gommes              |     Oui    |       Nahel                                   |
+| Représentation de Pac-Man                  |     Oui    |       Maxence                                 |
+| Intégration de Pac-Man dans la partie      |       Oui  |       Maxence                                 |
+| Représentation des fantômes                |       Oui  |       Léo                                     |
+| Intégration des fantômes dans la partie    |       Oui  |       Lou Léo                                 |
+| Création de la carte du jeu                |       Oui  |       Nahel Lou                               |
+| Ajout des pac-gommes sur la carte          |       Oui  |       Lou                                     |
 
 ### Jalon n°2 - TP n°4
 
