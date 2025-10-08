@@ -26,6 +26,7 @@ import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.RepresentsTheGhosts;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.map.IMapGenerator;
 import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -106,6 +107,9 @@ public final class PacmanGame {
      */
     private IPacmanController controller;
 
+    //attribut de l'interface IMapGenerator
+    private IMapGenerator mapGenerator;
+
     /**
      * Crée une nouvelle instance de PacmanGame.
      *
@@ -175,8 +179,8 @@ public final class PacmanGame {
         int heightInCells = (height - 1) / spriteStore.getSpriteSize();
         int widthInCells = width / spriteStore.getSpriteSize();
 
-        MapGenerator generator = new MapGenerator((SpriteStore) spriteStore);
-        return generator.createMap(heightInCells, widthInCells);
+        mapGenerator = new MapGenerator((SpriteStore) spriteStore);
+        return mapGenerator.createMap(heightInCells, widthInCells);
     }
 
     /**
@@ -418,4 +422,8 @@ public final class PacmanGame {
         controller.gameOver(message);
     }
 
+    //setter pour la imapgenerator
+    public void setMapGenerator(IMapGenerator mapGenerator) {
+        this.mapGenerator = mapGenerator;
+    }
 }
