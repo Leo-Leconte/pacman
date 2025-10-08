@@ -22,11 +22,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacgum;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.RepresentsTheGhosts;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
-import fr.univartois.butinfo.r304.pacman.model.map.IMapGenerator;
+import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
 import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -108,7 +107,7 @@ public final class PacmanGame {
     private IPacmanController controller;
 
     //attribut de l'interface IMapGenerator
-    private IMapGenerator mapGenerator;
+    private LabyrintheStrategy mapGenerator;
 
     /**
      * Crée une nouvelle instance de PacmanGame.
@@ -423,7 +422,7 @@ public final class PacmanGame {
     }
 
     //setter pour la imapgenerator
-    public void setMapGenerator(IMapGenerator mapGenerator) {
+    public void setMapGenerator(LabyrintheStrategy mapGenerator) {
         this.mapGenerator = mapGenerator;
     }
 }
