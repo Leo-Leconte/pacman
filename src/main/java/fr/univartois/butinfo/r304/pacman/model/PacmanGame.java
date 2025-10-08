@@ -28,6 +28,8 @@ import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 import javafx.animation.AnimationTimer;
 
 /**
@@ -37,6 +39,8 @@ import javafx.animation.AnimationTimer;
  *
  * @version 0.1.0
  */
+
+@StrategyDesignPattern(strategy = LabyrintheStrategy.class, participant = StrategyParticipant.CONTEXT)
 public final class PacmanGame {
 
     /**
