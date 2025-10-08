@@ -8,27 +8,42 @@ import java.util.Random;
 @StrategyDesignPattern(strategy = GhostMoves.class, participant = StrategyParticipant.IMPLEMENTATION)
 public class Clyde implements GhostMoves {
 
+    private final Random rand = new Random();
+
+    private static final int COOLDOWN_DURATION = 100;
+
+    private int cooldownCounter = 0;
 
     @Override
     public void move(AbstractAnimated pacman, AbstractAnimated ghost) {
-        Random rand = new Random();
+
+        if (cooldownCounter > 0) {
+            cooldownCounter--;
+            return;
+        }
+
+        cooldownCounter = COOLDOWN_DURATION;
+
+        int speedMagnitude = rand.nextInt(101) + 50;
+
         int direction = rand.nextInt(4);
+
         switch (direction) {
-            case 0:
+            case 0: // Droite
                 ghost.setVerticalSpeed(0);
-                ghost.setHorizontalSpeed((rand.nextInt(101) + 50));
+                ghost.setHorizontalSpeed(speedMagnitude);
                 break;
-            case 1:
+            case 1: // Gauche
                 ghost.setVerticalSpeed(0);
-                ghost.setHorizontalSpeed((rand.nextInt(101) + 50) * -1);
+                ghost.setHorizontalSpeed(speedMagnitude * -1);
                 break;
-            case 2:
+            case 2: // Bas
                 ghost.setHorizontalSpeed(0);
-                ghost.setVerticalSpeed((rand.nextInt(101) + 50));
+                ghost.setVerticalSpeed(speedMagnitude);
                 break;
-            case 3:
+            case 3: // Haut
                 ghost.setHorizontalSpeed(0);
-                ghost.setVerticalSpeed((rand.nextInt(101) + 50) * -1);
+                ghost.setVerticalSpeed(speedMagnitude * -1);
                 break;
             default:
                 ghost.setVerticalSpeed(0);
