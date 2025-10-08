@@ -1,7 +1,10 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
-import java.util.Random;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
+import java.util.Random;
+@StrategyDesignPattern(strategy = GhostMoves.class, participant  = StrategyParticipant.IMPLEMENTATION)
 public class Blinky implements GhostMoves {
 
     private boolean estEnChasse = true;
@@ -10,7 +13,7 @@ public class Blinky implements GhostMoves {
     private final long INTERVALLE_BASULEMENT = 5000; // 5 secondes
     private final Random random = new Random();
 
-    private final double VITESSE_BASE = 150.0;
+    private final double VITESSE_BASE = 90.0;
 
     public boolean enFuite() {
         return !estEnChasse;

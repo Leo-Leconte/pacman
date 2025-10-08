@@ -20,6 +20,9 @@ import java.io.IOException;
 
 import fr.univartois.butinfo.r304.pacman.controller.PacmanController;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
+import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
+import fr.univartois.butinfo.r304.pacman.model.map.MapWallMid;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -68,6 +71,11 @@ public final class PacmanApplication extends Application {
         PacmanGame game = new PacmanGame(
                 GAME_WIDTH, GAME_HEIGHT, new SpriteStore());
         controller.setGame(game);
+
+        // on met un map generator dans game
+        LabyrintheStrategy mapGenerator = new MapWallMid( new MapGenerator((SpriteStore) game.getSpriteStore()) ,(SpriteStore) game.getSpriteStore());
+        game.setMapGenerator(mapGenerator);
+
         game.setController(controller);
         game.prepare();
 

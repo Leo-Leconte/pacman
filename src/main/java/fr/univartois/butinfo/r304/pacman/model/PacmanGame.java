@@ -20,16 +20,16 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacgum;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
-import fr.univartois.butinfo.r304.pacman.model.animated.RepresentsTheGhosts;
+import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
 import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 import javafx.animation.AnimationTimer;
 
 /**
@@ -39,6 +39,8 @@ import javafx.animation.AnimationTimer;
  *
  * @version 0.1.0
  */
+
+@StrategyDesignPattern(strategy = LabyrintheStrategy.class, participant = StrategyParticipant.CONTEXT)
 public final class PacmanGame {
 
     /**
@@ -105,6 +107,9 @@ public final class PacmanGame {
      * Le contrôleur du jeu.
      */
     private IPacmanController controller;
+
+    //attribut de l'interface IMapGenerator
+    private LabyrintheStrategy mapGenerator;
 
     /**
      * Crée une nouvelle instance de PacmanGame.
@@ -175,8 +180,8 @@ public final class PacmanGame {
         int heightInCells = (height - 1) / spriteStore.getSpriteSize();
         int widthInCells = width / spriteStore.getSpriteSize();
 
-        MapGenerator generator = new MapGenerator((SpriteStore) spriteStore);
-        return generator.createMap(heightInCells, widthInCells);
+        mapGenerator = new MapGenerator((SpriteStore) spriteStore);
+        return mapGenerator.createMap(heightInCells, widthInCells);
     }
 
     /**
@@ -208,11 +213,30 @@ public final class PacmanGame {
                 RepresentsTheGhosts.EColor.RED
         };
 
+        GhostMoves moveStrategy;
+
         // Crée un fantôme par couleur
         for (int i = 0; i < colors.length; i++) {
             RepresentsTheGhosts.EColor color = colors[i];
             String colorPath = "ghosts/" + color.name().toLowerCase();
 
+            switch (color){
+                case BLUE:
+                    moveStrategy = new Inky();
+                    break;
+                case RED:
+                    moveStrategy = new Blinky();
+                    break;
+                case PINK:
+                    moveStrategy = new Pinky();
+                    break;
+                case ORANGE:
+                    moveStrategy = new Clyde();
+                    break;
+                default:
+                    moveStrategy = new Clyde();
+                    break;
+            }
             // Crée un sprite animé avec les 8 frames du fantôme
             IAnimated ghost = new RepresentsTheGhosts(
                     this,
@@ -228,7 +252,8 @@ public final class PacmanGame {
                             colorPath + "/7",
                             colorPath + "/8"
                     ),
-                    color
+                    color,
+                    moveStrategy
             );
 
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
@@ -418,4 +443,12 @@ public final class PacmanGame {
         controller.gameOver(message);
     }
 
+    //setter pour la imapgenerator
+    public void setMapGenerator(LabyrintheStrategy mapGenerator) {
+        this.mapGenerator = mapGenerator;
+    }
+
+    public Pacman getPacman(){
+        return player;
+    }
 }
