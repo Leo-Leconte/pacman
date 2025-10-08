@@ -16,6 +16,8 @@ Vous pouvez retrouver ci-dessous les liens vers les sujets de TP vous guidant
 dans le développement de votre projet :
 
 - [Lancement du projet](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP03)
+- [Des patrons de conception dans *Pac-Man* (1)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP04)
+- [Des patrons de conception dans *Pac-Man* (2)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP05)
 
 ## Diagramme de classes
 
@@ -319,15 +321,36 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------- | --------------------------------------------- |
-| Gestion des collisions spécifiques         |            |                                               |
-| Représentation des pac-gommes              |            |                                               |
-| Représentation de Pac-Man                  |            |                                               |
-| Intégration de Pac-Man dans la partie      |            |                                               |
-| Représentation des fantômes                |            |                                               |
-| Intégration des fantômes dans la partie    |            |                                               |
-| Création de la carte du jeu                |            |                                               |
-| Ajout des pac-gommes sur la carte          |            |                                               |
+| Gestion des collisions spécifiques         |     Oui    |       Nahel Léo Maxence                       |
+| Représentation des pac-gommes              |     Oui    |       Nahel                                   |
+| Représentation de Pac-Man                  |     Oui    |       Maxence                                 |
+| Intégration de Pac-Man dans la partie      |       Oui  |       Maxence                                 |
+| Représentation des fantômes                |       Oui  |       Léo                                     |
+| Intégration des fantômes dans la partie    |       Oui  |       Lou Léo                                 |
+| Création de la carte du jeu                |       Oui  |       Nahel Lou                               |
+| Ajout des pac-gommes sur la carte          |       Oui  |       Lou                                     |
 
 ### Jalon n°2 - TP n°4
+
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
+| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
+| Variantes de génération de labyrinthe      |         Strategy       |            |                                               |
+| Complétion d'un labyrinthe existant        |         Décorator      |            |                                               |
+| Variantes de déplacement pour les fantômes |         Strategy       |            |  Maxence & Léo                                |
+
+### Jalon n°3 - TP n°5
+
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
+| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
+| Pac-Man vulnérable                         |                        |            |                                               |
+| Pac-Man invulnérable                       |                        |            |                                               |
+| Fantômes vulnérables                       |                        |            |                                               |
+| Fantômes fuyants                           |                        |            |                                               |
+| Fantômes presque invulnérables             |                        |            |                                               |
+| Fantômes invulnérables                     |                        |            |                                               |
+| Réutilisation des fantômes existants       |                        |            |                                               |
+| Ajout des méga-gommes                      |                        |            |                                               |
+
+### Jalon n°4 - TP n°6
 
 *À venir...*
