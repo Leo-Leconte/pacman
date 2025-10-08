@@ -3,9 +3,10 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
-import java.util.Random;
-
+@StrategyDesignPattern(strategy = GhostMoves.class, participant = StrategyParticipant.CONTEXT)
 public class RepresentsTheGhosts extends AbstractAnimated {
     public enum EColor {
         BLUE,
@@ -13,12 +14,8 @@ public class RepresentsTheGhosts extends AbstractAnimated {
         PINK,
         RED;
     }
-
-    Random random = new Random(); // celui ci c'est le random de la vitesse
-    Random random2test = new Random(); // celui ci c'est le random pour savoir si on va verticalement ou horizontalement
+    GhostMoves type;
     private EColor eColor;
-
-    private long time;
 
     /**
      * Crée une nouvelle instance de RepresentsTheGhosts.
@@ -28,10 +25,13 @@ public class RepresentsTheGhosts extends AbstractAnimated {
      * @param yPosition La position en y initiale de l'objet animé.
      * @param sprite    L'instance de {@link Sprite} représentant l'objet animé.
      * @param eColor    La couleur du fantôme.
+     * @param type      La stratégie de déplacement utilisée par le fantome
      */
-    public RepresentsTheGhosts(PacmanGame game, double xPosition, double yPosition, Sprite sprite, EColor eColor) {
+
+    public RepresentsTheGhosts(PacmanGame game, double xPosition, double yPosition, Sprite sprite, EColor eColor, GhostMoves type) {
         super(game, xPosition, yPosition, sprite);
         this.eColor = eColor;
+        this.type = type;
     }
 
     public EColor getColor() {
@@ -42,11 +42,9 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     public void onCollisionWith(IAnimated other) {
         other.onCollisionWithGhost(this);
     }
-
-    static final long MAXTIME = 4000;
-
+    @Override
     public boolean onStep(long timeDelta) {
-
+        type.move(game.getPacman(), this);
         return super.onStep(timeDelta);
     }
 }
