@@ -36,7 +36,7 @@ import javafx.scene.shape.Rectangle;
  *
  * @version 0.1.0
  */
-public abstract class AbstractAnimated implements IAnimated {
+public abstract class  AbstractAnimated implements IAnimated {
 
     /**
      * La marge de sécurité pour les obstacles (en pixels).

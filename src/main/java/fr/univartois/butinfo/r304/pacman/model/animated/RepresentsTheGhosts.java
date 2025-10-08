@@ -44,7 +44,6 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     public void onCollisionWith(IAnimated other) {
         other.onCollisionWithGhost(this);
     }
-
     @Override
     public boolean onStep(long timeDelta) {
         type.move(game.getPacman(), this);
