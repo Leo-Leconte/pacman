@@ -46,6 +46,7 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     static final long MAXTIME = 4000;
 
     public boolean onStep(long timeDelta) {
+
         return super.onStep(timeDelta);
     }
 }
