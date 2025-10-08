@@ -3,7 +3,7 @@ package fr.univartois.butinfo.r304.pacman.model.map;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
-public class MapGenerator {
+public class MapGenerator implements IMapGenerator {
 
     private final SpriteStore spriteStore;
 
@@ -11,6 +11,7 @@ public class MapGenerator {
         this.spriteStore = spriteStore;
     }
 
+    @Override
     public GameMap createMap(int height, int width) {
         GameMap gameMap = new GameMap(height, width);
 
@@ -38,4 +39,5 @@ public class MapGenerator {
 
         return gameMap;
     }
+
 }
