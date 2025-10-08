@@ -334,8 +334,8 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Variantes de génération de labyrinthe      |                        |            |                                               |
-| Complétion d'un labyrinthe existant        |                        |            |                                               |
+| Variantes de génération de labyrinthe      |         Strategy       |            |                                               |
+| Complétion d'un labyrinthe existant        |         Décorator      |            |                                               |
 | Variantes de déplacement pour les fantômes |                        |            |                                               |
 
 ### Jalon n°3 - TP n°5
