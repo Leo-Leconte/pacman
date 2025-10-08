@@ -336,7 +336,7 @@ PacmanController o-- "1" PacmanGame
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
 | Variantes de génération de labyrinthe      |         Strategy       |            |                                               |
 | Complétion d'un labyrinthe existant        |         Décorator      |            |                                               |
-| Variantes de déplacement pour les fantômes |                        |            |                                               |
+| Variantes de déplacement pour les fantômes |         Strategy       |            |  Maxence & Léo                                |
 
 ### Jalon n°3 - TP n°5
 
