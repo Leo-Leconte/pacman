@@ -46,19 +46,7 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     static final long MAXTIME = 4000;
 
     public boolean onStep(long timeDelta) {
-        int random2 = random2test.nextInt(2) + 1;
-        time += timeDelta;
-        if (time >= MAXTIME) {
-            if (random2 == 1) {
-                setVerticalSpeed(0);
-                setHorizontalSpeed((random.nextInt(101) + 50) * (random.nextBoolean() ? 1 : -1));
-            } else {
-                setHorizontalSpeed(0);
-                setVerticalSpeed((random.nextInt(101) + 50)* (random.nextBoolean() ? 1 : -1));
-            }
-            time = 0;
-        }
-        // donc tt les x temps la valeur aléatoire change
+
         return super.onStep(timeDelta);
     }
 }
