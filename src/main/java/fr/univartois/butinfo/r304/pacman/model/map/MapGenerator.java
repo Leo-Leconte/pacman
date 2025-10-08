@@ -3,7 +3,8 @@ package fr.univartois.butinfo.r304.pacman.model.map;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
-public class MapGenerator implements IMapGenerator {
+@StrategyDesignPattern(strategy = LabyrintheStrategy.class, participant = MapGenerator.IMPLEMENTATION)
+public class MapGenerator implements LabyrintheStrategy {
 
     private final SpriteStore spriteStore;
 
@@ -23,12 +24,12 @@ public class MapGenerator implements IMapGenerator {
                     Wall wall = new Wall(wallSprite);
                     gameMap.setAt(i, j, new Cell(wall));
                 }
-                else if (j == width / 2 && i != 1  && i != 2  && i !=  height-2 && i != height-3  ) {
-                    //ligne de mur au mid
-                    Sprite wallSprite = spriteStore.getSprite("wall"); // identifiant à adapter
-                    Wall wall = new Wall(wallSprite);
-                    gameMap.setAt(i, j, new Cell(wall));
-                }
+               /// else if (j == width / 2 && i != 1  && i != 2  && i !=  height-2 && i != height-3  ) { /// Q10 TP4 on veut une map avec des murs que sur le contour
+               ///     //ligne de mur au mid
+               ///     Sprite wallSprite = spriteStore.getSprite("wall"); // identifiant à adapter
+               ///     Wall wall = new Wall(wallSprite);
+               ///     gameMap.setAt(i, j, new Cell(wall));
+               /// }
                 else{
                     Sprite pathsSprite = spriteStore.getSprite("path");
                     gameMap.setAt(i, j, new Cell(pathsSprite));
