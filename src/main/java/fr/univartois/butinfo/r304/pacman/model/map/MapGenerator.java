@@ -26,12 +26,6 @@ public class MapGenerator implements LabyrintheStrategy {
                     Wall wall = new Wall(wallSprite);
                     gameMap.setAt(i, j, new Cell(wall));
                 }
-               /// else if (j == width / 2 && i != 1  && i != 2  && i !=  height-2 && i != height-3  ) { /// Q10 TP4 on veut une map avec des murs que sur le contour
-               ///     //ligne de mur au mid
-               ///     Sprite wallSprite = spriteStore.getSprite("wall"); // identifiant à adapter
-               ///     Wall wall = new Wall(wallSprite);
-               ///     gameMap.setAt(i, j, new Cell(wall));
-               /// }
                 else{
                     Sprite pathsSprite = spriteStore.getSprite("path");
                     gameMap.setAt(i, j, new Cell(pathsSprite));
