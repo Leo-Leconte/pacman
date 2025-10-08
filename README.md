@@ -334,8 +334,8 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Variantes de génération de labyrinthe      |         Strategy       |            |                                               |
-| Complétion d'un labyrinthe existant        |         Décorator      |            |                                               |
+| Variantes de génération de labyrinthe      |         Strategy       |   Oui      |  Nahel & Lou                                  |
+| Complétion d'un labyrinthe existant        |         Décorator      |   Oui      |  Lou & Nahel                                  |
 | Variantes de déplacement pour les fantômes |         Strategy       |            |  Maxence & Léo                                |
 
 ### Jalon n°3 - TP n°5
