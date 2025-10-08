@@ -2,8 +2,10 @@ package fr.univartois.butinfo.r304.pacman.model.map;
 
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
-@StrategyDesignPattern(strategy = LabyrintheStrategy.class, participant = MapGenerator.IMPLEMENTATION)
+@StrategyDesignPattern(strategy = LabyrintheStrategy.class, participant = StrategyParticipant.IMPLEMENTATION)
 public class MapGenerator implements LabyrintheStrategy {
 
     private final SpriteStore spriteStore;
