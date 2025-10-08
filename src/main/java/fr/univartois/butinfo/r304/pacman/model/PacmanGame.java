@@ -179,8 +179,6 @@ public final class PacmanGame {
     private GameMap createMap() {
         int heightInCells = (height - 1) / spriteStore.getSpriteSize();
         int widthInCells = width / spriteStore.getSpriteSize();
-
-        mapGenerator = new MapGenerator((SpriteStore) spriteStore);
         return mapGenerator.createMap(heightInCells, widthInCells);
     }
 
