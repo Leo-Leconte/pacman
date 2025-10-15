@@ -123,6 +123,34 @@ class Wall {
     + getSprite() : Sprite
 }
 
+interface LabyrintheStrategy {
+    {abstract} createMap(height : int, width : int) : gameMap
+}
+
+class MapGenerator implements LabyrintheStrategy{
+    - spriteStore : SpriteStore
+
+    + MapGenerator(spriteStore SpriteStore)
+    + createMap(height : int, width : int): GameMap
+}
+
+class MapWallMid implements LabyrintheStrategy{
+    - strategy LabyrintheStrategy
+    - spriteStore SpriteStore
+
+    + MapWallMid(strategy : LabyrintheStrategy, spriteStore SpriteStore)
+    + createMap (height : int, width : int) : GameMap
+}
+
+class MapWallMidHarder implements LabyrintheStrategy{
+    - strategy LabyrintheStrategy
+    - spriteStore SpriteStore
+
+    + MapWallMidHarder(strategy : LabyrintheStrategy, spriteStore SpriteStore)
+    + createMap (height : int, width : int) : GameMap
+}
+
+
 GameMap *-- "*" Cell
 
 Cell o-- "1" Wall
@@ -141,15 +169,16 @@ class PacmanGame {
     - height : int
     - spriteStore : ISpriteStore
     - gameMap : GameMap
-    - player : IAnimated
+    - player : Pacman
     - nbGhosts : int
     - nbGums : int
     - movingObjects : List<IAnimated>
     - animatedObjects : List<IAnimated>
     - animation : AnimationTimer
     - controller : IPacmanController
+    - mapGenerator : LabyrintheStrategy
 
-    + PacmanGame(gameWidth : int, gameHeight : int, spriteStore : ISpriteStore, nbGhosts : int)
+    + PacmanGame(gameWidth : int, gameHeight : int, spriteStore : ISpriteStore)
     + setController(controller : IPacmanController) : void
     + getSpriteStore() : ISpriteStore
     + getWidth() : int
@@ -174,6 +203,9 @@ class PacmanGame {
     + pacGumEaten(gum : IAnimated) : void
     + playerIsDead() : void
     - gameOver(message : String) : void
+    + setMapGenerator(mapGenerator : LabyrintheStrategy) : void
+    + getPacman() : Pacman
+    + getMap() : GameMap
 }
 
 interface IAnimated {
@@ -281,6 +313,9 @@ abstract class AbstractAnimated implements IAnimated {
     + self() : IAnimated
     + hashCode() : int
     + equals(obj : Object) : boolean
+    + onCollisionWithPacman(pacman : IAnimated) : void
+    + onCollisionWithGhost(ghost : IAnimated) : void
+    + onCollisionWithPacgum(pacgum : IAnimated) : void
 }
 
 AbstractAnimated o-- "1" PacmanGame
@@ -313,6 +348,84 @@ class PacmanController implements IPacmanController {
 }
 
 PacmanController o-- "1" PacmanGame
+
+enum EColor {
+        BLUE
+        ORANGE
+        PINK
+        RED 
+    }
+
+class RepresentsTheGhosts{
+    - type : GhostMoves
+    - eColor : EColor 
+
+    + RepresentsTheGhosts(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite, eColor : EColor, type : GhostMoves )
+    + getColor() : EColor
+    + onCollisionWith(other IAnimated) : void
+    + onStep(timeDelta : long): boolean 
+}
+
+RepresentsTheGhosts --|> AbstractAnimated
+
+interface GhostMoves {
+    {abstract} move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void 
+}
+
+class Blinky implements GhostMoves{
+    - estEnChasse : boolean
+    - dernierBasculementTemps : long
+    - INTERVALLE_BASULEMENT : long
+    - random : Random
+    - VITESSE_BASE : double
+    
+    + enFuite() : boolean
+    + enChasse() : boolean
+    + move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void
+}
+
+class Clyde implements GhostMoves{
+    - rand : Random
+    - COOLDOWN_DURATION : int
+    - cooldownCounter : int
+    
+    + move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void
+}
+
+class Inky implements GhostMoves{
+    - estEnChasse : boolean
+    - dernierBasculementTemps : long
+    - INTERVALLE_BASULEMENT : long
+    - random : Random
+    - VITESSE_BASE : double
+    
+    + setBlinky(blinky : AbstractAnimated)
+    + enFuite() : boolean
+    + enChasse() : boolean
+    + move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void
+}
+
+class Pacgum extends AbstractAnimated{
+    - score : IntegerProperty
+    - pv : IntegerProperty
+
+    + Pacman(game : PacmanGame, xPosition : int ,yPosition : int, sprite : Sprite) 
+    + onCollisionWith(other IAnimated) : void
+    + onCollisionWithPacman(pacman IAnimated) : void
+}
+
+class Pacman extends AbstractAnimated{
+    - eaten : boolean
+
+    + Pacgum(game : PacmanGame, xPosition : int ,yPosition : int, sprite : Sprite) 
+    + onCollisionWith(other IAnimated) : void
+    + onCollisionWithGhost(pacman IAnimated) : void
+    + onCollisionWithPacgum(pacgum IAnimated) : void
+    + getScore() : IntegerProperty
+    + getPv() : IntegerProperty
+}
+
+
 ```
 
 ## Tâches réalisées
