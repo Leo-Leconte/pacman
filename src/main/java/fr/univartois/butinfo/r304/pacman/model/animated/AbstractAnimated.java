@@ -36,7 +36,7 @@ import javafx.scene.shape.Rectangle;
  *
  * @version 0.1.0
  */
-public abstract class AbstractAnimated implements IAnimated {
+public abstract class  AbstractAnimated implements IAnimated {
 
     /**
      * La marge de sécurité pour les obstacles (en pixels).
@@ -360,7 +360,7 @@ public abstract class AbstractAnimated implements IAnimated {
      *
      * @return Si la nouvelle position de l'objet est sur un mur.
      */
-    private boolean isOnWall(int x, int y) {
+    boolean isOnWall(int x, int y) {
         if (x < 0 || y < 0 || x + getWidth() > game.getWidth() || y + getHeight() > game.getHeight()) {
             return true;
         }
