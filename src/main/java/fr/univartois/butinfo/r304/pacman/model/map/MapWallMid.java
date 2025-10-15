@@ -25,7 +25,7 @@ public class MapWallMid implements LabyrintheStrategy {
 
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                if (j == width / 2 && i != 1  && i != 2  && i !=  height-2 && i != height-3  ) { /// Q10 TP4 on veut une map avec des murs que sur le contour
+                if (j == width / 2 && i > 2  && i < height-3  ) {
                     //ligne de mur au mid
                     Sprite wallSprite = spriteStore.getSprite("wall"); // identifiant à adapter
                     Wall wall = new Wall(wallSprite);
