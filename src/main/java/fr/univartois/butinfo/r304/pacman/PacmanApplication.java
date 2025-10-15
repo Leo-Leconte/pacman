@@ -23,6 +23,7 @@ import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
 import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
 import fr.univartois.butinfo.r304.pacman.model.map.MapWallMid;
+import fr.univartois.butinfo.r304.pacman.model.map.MapWallMidHarder;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -73,7 +74,7 @@ public final class PacmanApplication extends Application {
         controller.setGame(game);
 
         // on met un map generator dans game
-        LabyrintheStrategy mapGenerator = new MapWallMid( new MapGenerator((SpriteStore) game.getSpriteStore()) ,(SpriteStore) game.getSpriteStore());
+        LabyrintheStrategy mapGenerator = new MapWallMidHarder(new MapWallMid( new MapGenerator((SpriteStore) game.getSpriteStore()) ,(SpriteStore) game.getSpriteStore()), (SpriteStore) game.getSpriteStore());
         game.setMapGenerator(mapGenerator);
 
         game.setController(controller);
