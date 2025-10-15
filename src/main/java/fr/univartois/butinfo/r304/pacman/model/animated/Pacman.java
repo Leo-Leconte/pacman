@@ -7,26 +7,30 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class Pacman extends AbstractAnimated{
-    /**
-     * Déclare les variables nécessaires au fonctionnement du jeu
-     *
-     * @variable score Le score actuel du Joueur
-     * @variable pv    Le nombre de vies du Joueur
-     */
+
     private IntegerProperty score, pv;
-    /**
-     * Crée une nouvelle instance de AbstractAnimated.
-     *
-     * @param game      Le jeu dans lequel l'objet animé évolue.
-     * @param xPosition La position en x initiale de l'objet animé.
-     * @param yPosition La position en y initiale de l'objet animé.
-     * @param sprite    L'instance de {@link Sprite} représentant l'objet animé.
-     */
+    private boolean invulnerable = false;
+
+    private long invulnerabilityEndTime = 0;
+
+    private static final long INVULNERABILITY_DURATION_MS = 2000;
 
     public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
         score = new SimpleIntegerProperty(0);
         pv = new SimpleIntegerProperty(3);
+    }
+
+    public void handleInvulnerability() {
+        if (invulnerable) {
+            long tempsActuel = System.currentTimeMillis();
+
+            if (tempsActuel >= invulnerabilityEndTime) {
+                invulnerable = false;
+                invulnerabilityEndTime = 0;
+                System.out.println("Invulnérabilité désactivée (temps écoulé).");
+            }
+        }
     }
 
     @Override
@@ -36,10 +40,21 @@ public class Pacman extends AbstractAnimated{
 
     @Override
     public void onCollisionWithGhost(IAnimated other) {
-        pv.set(pv.get() - 1);
+        if (!invulnerable){
+            pv.set(pv.get() - 1);
+            enableInvulnerability();
+        }
+        handleInvulnerability();
         if(pv.get() <= 0){
             game.playerIsDead();
         }
+    }
+
+    public void enableInvulnerability(){
+        this.invulnerabilityEndTime = System.currentTimeMillis() + INVULNERABILITY_DURATION_MS;
+
+        this.invulnerable = true;
+        System.out.println("Invulnérabilité activée pour " + INVULNERABILITY_DURATION_MS / 1000 + " secondes.");
     }
 
     @Override
@@ -53,5 +68,9 @@ public class Pacman extends AbstractAnimated{
 
     public IntegerProperty getPv() {
         return pv;
+    }
+
+    public boolean isInvulnerable() {
+        return invulnerable;
     }
 }
