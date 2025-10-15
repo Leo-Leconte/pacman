@@ -5,89 +5,82 @@ import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
 import java.util.Random;
 
-@StrategyDesignPattern(strategy = GhostMoves.class, participant = StrategyParticipant.IMPLEMENTATION)
+@StrategyDesignPattern(strategy = GhostMoves.class, participant  = StrategyParticipant.IMPLEMENTATION)
 public class Pinky implements GhostMoves {
 
-    private final Random rand = new Random();
+    // Suppression de estEnChasse, dernierBasculementTemps, INTERVALLE_BASULEMENT, et random
+    private final int OFFSET = 4; // Pinky vise 4 cases devant Pac-Man (la ruse)
 
-    private int lastDX = 0;
-    private int lastDY = 0;
+    private final double VITESSE_BASE = 90.0;
+
+
+    private double lastDX = 0;
+    private double lastDY = 0;
+
+    private double distance(double x1, double y1, double x2, double y2) {
+        return Math.sqrt(Math.pow(x1 - x2, 2) + Math.pow(y1 - y2, 2));
+    }
 
     @Override
     public void move(AbstractAnimated pacman, AbstractAnimated ghost) {
-        int targetX = pacman.getX();
-        int targetY = pacman.getY();
 
-        final int offset = 4;
-        double xSpeed = pacman.getHorizontalSpeed();
-        double ySpeed = pacman.getVerticalSpeed();
+        double pacmanX = pacman.getX();
+        double pacmanY = pacman.getY();
+        double ghostX = ghost.getX();
+        double ghostY = ghost.getY();
 
-        if (xSpeed > 0.0) { targetX += offset; }
-        else if (xSpeed < 0.0) { targetX -= offset; }
-        else if (ySpeed > 0.0) { targetY += offset; }
-        else if (ySpeed < 0.0) { targetY -= offset; }
+        double targetX = pacmanX;
+        double targetY = pacmanY;
 
-        int ghostX = ghost.getX();
-        int ghostY = ghost.getY();
+        double hSpeed = pacman.getHorizontalSpeed();
+        double vSpeed = pacman.getVerticalSpeed();
 
-        int speedMagnitude = rand.nextInt(101) + 50;
+        if (hSpeed < 0) { // Gauche
+            targetX = pacmanX - OFFSET;
+        } else if (hSpeed > 0) { // Droite
+            targetX = pacmanX + OFFSET;
+        } else if (vSpeed < 0) { // Haut
+            targetY = pacmanY - OFFSET;
+        } else if (vSpeed > 0) { // Bas
+            targetY = pacmanY + OFFSET;
+        }
 
-        int[][] possibleMoves = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} }; // Droite, Gauche, Bas, Haut
+        double bestDX = 0;
+        double bestDY = 0;
+        double currentBestDistance = Double.MAX_VALUE;
 
-        int bestDX = 0;
-        int bestDY = 0;
-        double minDistance = Double.MAX_VALUE;
+        double[][] moves = new double[][]{{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
 
-        for (int[] move : possibleMoves) {
-            int dx = move[0];
-            int dy = move[1];
-            int nextX = ghostX + dx;
-            int nextY = ghostY + dy;
+        for (double[] move : moves) {
+            double dx = move[0];
+            double dy = move[1];
 
-            if ((dx == -this.lastDX && dx != 0) || (dy == -this.lastDY && dy != 0)) {
+            if (dx == -lastDX && dy == -lastDY) {
                 continue;
             }
 
-            if (!ghost.isOnWall(nextX, nextY)) {
-                double distance = Math.abs(targetX - nextX) + Math.abs(targetY - nextY);
+            double nextX = ghostX + dx;
+            double nextY = ghostY + dy;
 
-                if (distance < minDistance) {
-                    minDistance = distance;
-                    bestDX = dx;
-                    bestDY = dy;
-                }
+            double newDistance = distance(nextX, nextY, targetX, targetY);
+
+            if (newDistance < currentBestDistance) {
+                currentBestDistance = newDistance;
+                bestDX = dx;
+                bestDY = dy;
             }
         }
 
-        int deltaX = Math.abs(targetX - ghostX);
-        int deltaY = Math.abs(targetY - ghostY);
-
-        int chosenDX = 0;
-        int chosenDY = 0;
+        ghost.setHorizontalSpeed(0);
+        ghost.setVerticalSpeed(0);
 
         if (bestDX != 0 || bestDY != 0) {
-            if (deltaX > deltaY && bestDX != 0) {
-                chosenDX = bestDX;
-            } else if (deltaY > deltaX && bestDY != 0) {
-                chosenDY = bestDY;
-            } else if (bestDX != 0) {
-                chosenDX = bestDX;
-            } else if (bestDY != 0) {
-                chosenDY = bestDY;
-            }
-        }
 
-        if (chosenDX != 0) {
-            ghost.setHorizontalSpeed(chosenDX * speedMagnitude);
-            ghost.setVerticalSpeed(0);
-        } else if (chosenDY != 0) {
-            ghost.setHorizontalSpeed(0);
-            ghost.setVerticalSpeed(chosenDY * speedMagnitude);
-        } else {
-            ghost.setHorizontalSpeed(0);
-            ghost.setVerticalSpeed(0);
+            ghost.setHorizontalSpeed(bestDX * VITESSE_BASE);
+            ghost.setVerticalSpeed(bestDY * VITESSE_BASE);
+
+            lastDX = bestDX;
+            lastDY = bestDY;
         }
-        this.lastDX = chosenDX;
-        this.lastDY = chosenDY;
     }
 }
