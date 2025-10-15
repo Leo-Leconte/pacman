@@ -13,7 +13,7 @@ public class Blinky implements GhostMoves {
     private final long INTERVALLE_BASULEMENT = 5000; // 5 secondes
     private final Random random = new Random();
 
-    private final double VITESSE_BASE = 90.0;
+    private final double VITESSE_BASE = 110.0;
 
     public boolean enFuite() {
         return !estEnChasse;
