@@ -449,4 +449,8 @@ public final class PacmanGame {
     public Pacman getPacman(){
         return player;
     }
+
+    public GameMap getMap(){
+        return gameMap;
+    }
 }
