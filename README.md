@@ -425,6 +425,9 @@ class Pacman extends AbstractAnimated{
     + getPv() : IntegerProperty
 }
 
+PacmanGame o-- "1" LabyrintheStrategy
+RepresentsTheGhosts o-- "1" GhostMoves
+RepresentsTheGhosts --> EColor
 
 ```
 
