@@ -10,6 +10,7 @@ public class Pacman extends AbstractAnimated{
 
     private IntegerProperty score, pv;
     private boolean invulnerable = false;
+    private IPacmanState currentState;
 
     private long invulnerabilityEndTime = 0;
 
@@ -19,18 +20,14 @@ public class Pacman extends AbstractAnimated{
         super(game, xPosition, yPosition, sprite);
         score = new SimpleIntegerProperty(0);
         pv = new SimpleIntegerProperty(3);
+
+        this.currentState = PacmanVulnerable.getInstance();
     }
 
-    public void handleInvulnerability() {
-        if (invulnerable) {
-            long tempsActuel = System.currentTimeMillis();
-
-            if (tempsActuel >= invulnerabilityEndTime) {
-                invulnerable = false;
-                invulnerabilityEndTime = 0;
-                System.out.println("Invulnérabilité désactivée (temps écoulé).");
-            }
-        }
+    @Override
+    public boolean onStep(long now) {
+        currentState.update(this, now);
+        return super.onStep(now);
     }
 
     @Override
@@ -40,23 +37,8 @@ public class Pacman extends AbstractAnimated{
 
     @Override
     public void onCollisionWithGhost(IAnimated other) {
-        if (!invulnerable){
-            pv.set(pv.get() - 1);
-            enableInvulnerability();
-        }
-        handleInvulnerability();
-        if(pv.get() <= 0){
-            game.playerIsDead();
-        }
+        currentState.handleGhostCollision(this, other);
     }
-
-    public void enableInvulnerability(){
-        this.invulnerabilityEndTime = System.currentTimeMillis() + INVULNERABILITY_DURATION_MS;
-
-        this.invulnerable = true;
-        System.out.println("Invulnérabilité activée pour " + INVULNERABILITY_DURATION_MS / 1000 + " secondes.");
-    }
-
     @Override
     public void onCollisionWithPacgum(IAnimated other) {
         score.set(score.get() + 10);
@@ -70,7 +52,9 @@ public class Pacman extends AbstractAnimated{
         return pv;
     }
 
-    public boolean isInvulnerable() {
-        return invulnerable;
-    }
+    public PacmanGame getGame() {return game;}
+
+    public void changeState(IPacmanState newState) {this.currentState = newState;}
+
+    public IPacmanState getPacmanState() {return currentState;}
 }
