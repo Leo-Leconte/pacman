@@ -1,6 +1,6 @@
 /**
  * Ce logiciel est distribué à des fins éducatives.
- * <p>
+ *
  * Il est fourni "tel quel", sans garantie d'aucune sorte, explicite
  * ou implicite, notamment sans garantie de qualité marchande, d'adéquation
  * à un usage particulier et d'absence de contrefaçon.
@@ -9,7 +9,7 @@
  * soit dans le cadre d'un contrat, d'un délit ou autre, en provenance de,
  * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
  * d'autres éléments du logiciel.
- * <p>
+ *
  * (c) 2022-2025 Romain Wallon - Université d'Artois.
  * Tous droits réservés.
  */
@@ -36,7 +36,7 @@ import javafx.scene.shape.Rectangle;
  *
  * @version 0.1.0
  */
-public abstract class  AbstractAnimated implements IAnimated {
+public abstract class AbstractAnimated implements IAnimated {
 
     /**
      * La marge de sécurité pour les obstacles (en pixels).
@@ -57,6 +57,11 @@ public abstract class  AbstractAnimated implements IAnimated {
      * La position en y de cet objet animé.
      */
     protected final DoubleProperty yPosition;
+
+    /**
+     * La rotation appliquée à cet objet animé (en degrés).
+     */
+    protected final DoubleProperty rotate;
 
     /**
      * La vitesse horizontale actuelle de cet objet (en pixels/s).
@@ -96,6 +101,7 @@ public abstract class  AbstractAnimated implements IAnimated {
         this.game = game;
         this.xPosition = new SimpleDoubleProperty(xPosition);
         this.yPosition = new SimpleDoubleProperty(yPosition);
+        this.rotate = new SimpleDoubleProperty(0);
         this.destroyed = new SimpleBooleanProperty(false);
         this.sprite = new SimpleObjectProperty<>(sprite);
         this.image = new SimpleObjectProperty<>();
@@ -180,6 +186,36 @@ public abstract class  AbstractAnimated implements IAnimated {
     @Override
     public DoubleProperty yProperty() {
         return yPosition;
+    }
+
+    /*
+     * (non-Javadoc)
+     *
+     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#setRotate(double)
+     */
+    @Override
+    public void setRotate(double rotate) {
+        this.rotate.set(rotate);
+    }
+
+    /*
+     * (non-Javadoc)
+     *
+     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#getRotate()
+     */
+    @Override
+    public double getRotate() {
+        return rotate.get();
+    }
+
+    /*
+     * (non-Javadoc)
+     *
+     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#rotateProperty()
+     */
+    @Override
+    public DoubleProperty rotateProperty() {
+        return rotate;
     }
 
     /*
@@ -360,28 +396,24 @@ public abstract class  AbstractAnimated implements IAnimated {
      *
      * @return Si la nouvelle position de l'objet est sur un mur.
      */
-    boolean isOnWall(int x, int y) {
-        if (x < 0 || y < 0 || x + getWidth() > game.getWidth() || y + getHeight() > game.getHeight()) {
+    private boolean isOnWall(int x, int y) {
+        if (game.getCellAt(x + MARGIN, y + MARGIN).getWall() != null) {
+            // Le coin supérieur gauche de l'objet a atteint un mur.
             return true;
         }
 
-        try {
-            if (game.getCellAt(x, y).getWall() != null) {
-                return true;
-            }
+        if (game.getCellAt(x + MARGIN, y + getHeight() - MARGIN).getWall() != null) {
+            // Le coin inférieur gauche de l'objet a atteint un mur.
+            return true;
+        }
 
-            if (game.getCellAt(x, y + getHeight() - MARGIN).getWall() != null) {
-                return true;
-            }
+        if (game.getCellAt(x + getWidth() - MARGIN, y + MARGIN).getWall() != null) {
+            // Le coin supérieur droit de l'objet a atteint un mur.
+            return true;
+        }
 
-            if (game.getCellAt(x + getWidth() - MARGIN, y).getWall() != null) {
-                return true;
-            }
-
-            if (game.getCellAt(x + getWidth() - MARGIN, y + getHeight() - MARGIN).getWall() != null) {
-                return true;
-            }
-        } catch (IllegalArgumentException e) {
+        if (game.getCellAt(x + getWidth() - MARGIN, y + getHeight() - MARGIN).getWall() != null) {
+            // Le coin inférieur droit de l'objet a atteint un mur.
             return true;
         }
 
