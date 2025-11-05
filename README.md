@@ -15,9 +15,11 @@ que *Developer* pour vous permettre de travailler ensemble sur ce projet.
 Vous pouvez retrouver ci-dessous les liens vers les sujets de TP vous guidant
 dans le développement de votre projet :
 
-- [Lancement du projet](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP03)
-- [Des patrons de conception dans *Pac-Man* (1)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP04)
-- [Des patrons de conception dans *Pac-Man* (2)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP05)
+- [Lancement du projet](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/tp/TP03)
+- [Des patrons de conception dans *Pac-Man* (1)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/tp/TP04)
+- [Des patrons de conception dans *Pac-Man* (2)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/tp/TP05)
+- [Des patrons de conception dans *Pac-Man* (3)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/tp/TP06)
+- [Bonnes pratiques de la POO dans le projet *Pac-Man*](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/tp/TP07)
 
 ## Diagramme de classes
 
@@ -123,6 +125,34 @@ class Wall {
     + getSprite() : Sprite
 }
 
+interface LabyrintheStrategy {
+    {abstract} createMap(height : int, width : int) : gameMap
+}
+
+class MapGenerator implements LabyrintheStrategy{
+    - spriteStore : SpriteStore
+
+    + MapGenerator(spriteStore SpriteStore)
+    + createMap(height : int, width : int): GameMap
+}
+
+class MapWallMid implements LabyrintheStrategy{
+    - strategy LabyrintheStrategy
+    - spriteStore SpriteStore
+
+    + MapWallMid(strategy : LabyrintheStrategy, spriteStore SpriteStore)
+    + createMap (height : int, width : int) : GameMap
+}
+
+class MapWallMidHarder implements LabyrintheStrategy{
+    - strategy LabyrintheStrategy
+    - spriteStore SpriteStore
+
+    + MapWallMidHarder(strategy : LabyrintheStrategy, spriteStore SpriteStore)
+    + createMap (height : int, width : int) : GameMap
+}
+
+
 GameMap *-- "*" Cell
 
 Cell o-- "1" Wall
@@ -141,15 +171,16 @@ class PacmanGame {
     - height : int
     - spriteStore : ISpriteStore
     - gameMap : GameMap
-    - player : IAnimated
+    - player : Pacman
     - nbGhosts : int
     - nbGums : int
     - movingObjects : List<IAnimated>
     - animatedObjects : List<IAnimated>
     - animation : AnimationTimer
     - controller : IPacmanController
+    - mapGenerator : LabyrintheStrategy
 
-    + PacmanGame(gameWidth : int, gameHeight : int, spriteStore : ISpriteStore, nbGhosts : int)
+    + PacmanGame(gameWidth : int, gameHeight : int, spriteStore : ISpriteStore)
     + setController(controller : IPacmanController) : void
     + getSpriteStore() : ISpriteStore
     + getWidth() : int
@@ -174,6 +205,9 @@ class PacmanGame {
     + pacGumEaten(gum : IAnimated) : void
     + playerIsDead() : void
     - gameOver(message : String) : void
+    + setMapGenerator(mapGenerator : LabyrintheStrategy) : void
+    + getPacman() : Pacman
+    + getMap() : GameMap
 }
 
 interface IAnimated {
@@ -281,6 +315,9 @@ abstract class AbstractAnimated implements IAnimated {
     + self() : IAnimated
     + hashCode() : int
     + equals(obj : Object) : boolean
+    + onCollisionWithPacman(pacman : IAnimated) : void
+    + onCollisionWithGhost(ghost : IAnimated) : void
+    + onCollisionWithPacgum(pacgum : IAnimated) : void
 }
 
 AbstractAnimated o-- "1" PacmanGame
@@ -313,6 +350,87 @@ class PacmanController implements IPacmanController {
 }
 
 PacmanController o-- "1" PacmanGame
+
+enum EColor {
+        BLUE
+        ORANGE
+        PINK
+        RED 
+    }
+
+class RepresentsTheGhosts{
+    - type : GhostMoves
+    - eColor : EColor 
+
+    + RepresentsTheGhosts(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite, eColor : EColor, type : GhostMoves )
+    + getColor() : EColor
+    + onCollisionWith(other IAnimated) : void
+    + onStep(timeDelta : long): boolean 
+}
+
+RepresentsTheGhosts --|> AbstractAnimated
+
+interface GhostMoves {
+    {abstract} move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void 
+}
+
+class Blinky implements GhostMoves{
+    - estEnChasse : boolean
+    - dernierBasculementTemps : long
+    - INTERVALLE_BASULEMENT : long
+    - random : Random
+    - VITESSE_BASE : double
+    
+    + enFuite() : boolean
+    + enChasse() : boolean
+    + move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void
+}
+
+class Clyde implements GhostMoves{
+    - rand : Random
+    - COOLDOWN_DURATION : int
+    - cooldownCounter : int
+    
+    + move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void
+}
+
+class Inky implements GhostMoves{
+    - estEnChasse : boolean
+    - dernierBasculementTemps : long
+    - INTERVALLE_BASULEMENT : long
+    - random : Random
+    - VITESSE_BASE : double
+    
+    + setBlinky(blinky : AbstractAnimated)
+    + enFuite() : boolean
+    + enChasse() : boolean
+    + move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void
+}
+
+class Pacman extends AbstractAnimated{
+    - score : IntegerProperty
+    - pv : IntegerProperty
+
+    + Pacman(game : PacmanGame, xPosition : int ,yPosition : int, sprite : Sprite) 
+    + onCollisionWith(other IAnimated) : void
+    + onCollisionWithPacman(pacman IAnimated) : void
+}
+
+class Pacgum extends AbstractAnimated{
+    - eaten : boolean
+
+    + Pacgum(game : PacmanGame, xPosition : int ,yPosition : int, sprite : Sprite) 
+    + onCollisionWith(other IAnimated) : void
+    + onCollisionWithGhost(pacman IAnimated) : void
+    + onCollisionWithPacgum(pacgum IAnimated) : void
+    + getScore() : IntegerProperty
+    + getPv() : IntegerProperty
+}
+
+PacmanGame o-- "1" LabyrintheStrategy
+RepresentsTheGhosts o-- "1" GhostMoves
+RepresentsTheGhosts --> EColor
+
 ```
 
 ## Tâches réalisées
@@ -334,15 +452,9 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-<<<<<<< HEAD
-| Variantes de génération de labyrinthe      |         Strategy       |            |                                               |
-| Complétion d'un labyrinthe existant        |         Décorator      |            |                                               |
-| Variantes de déplacement pour les fantômes |         Strategy       |            |  Maxence & Léo                                |
-=======
-| Variantes de génération de labyrinthe      |                        |            |                                               |
-| Complétion d'un labyrinthe existant        |                        |            |                                               |
-| Variantes de déplacement pour les fantômes |                        |            |                                               |
->>>>>>> e9679f1400b8b9d1c67cf8d2f48a9ba5fd098f8f
+| Variantes de génération de labyrinthe      |         Strategy       |   Oui      |  Nahel & Lou                                  |
+| Complétion d'un labyrinthe existant        |         Décorator      |   Oui      |  Lou & Nahel                                  |
+| Variantes de déplacement pour les fantômes |         Strategy       |   Oui      |  Maxence & Léo                                |
 
 ### Jalon n°3 - TP n°5
 
@@ -359,4 +471,22 @@ PacmanController o-- "1" PacmanGame
 
 ### Jalon n°4 - TP n°6
 
-*À venir...*
+| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
+| ---------------------------------------------------- | ---------------------- | ---------- | --------------------------------------------- |
+| Définition d'un seul `SpriteStore`                   |                        |            |                                               |
+| Définition d'une seule instance quand c'est possible |                        |            |                                               |
+| Ajout des bonus de vitesse sur Pac-Man               |                        |            |                                               |
+| Ajout des bonus de vitesse sur les fantômes          |                        |            |                                               |
+| Ajout des bonus de score                             |                        |            |                                               |
+| Ajout des bonus multiples                            |                        |            |                                               |
+| Gestion des différents niveaux                       |                        |            |                                               |
+
+
+### Jalon n°5 - TP n°7
+
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
+| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
+| Correction des avertissements              |                        |            |                                               |
+| Correction des défauts sur *SonarQube*     |                        |            |                                               |
+| Rangement des classes en paquetages        |                        |            |                                               |
+| Modularisation du projet                   |                        |            |                                               |
