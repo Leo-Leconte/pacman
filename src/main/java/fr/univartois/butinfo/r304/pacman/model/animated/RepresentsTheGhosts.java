@@ -18,6 +18,7 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     }
     GhostMoves type;
     private EColor eColor;
+    GhostState state;
 
     /**
      * Crée une nouvelle instance de RepresentsTheGhosts.
