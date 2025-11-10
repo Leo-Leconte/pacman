@@ -3,7 +3,7 @@ import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public interface GhostState {
-    GhostState handlePacmanCollision(RepresentsTheGhosts ghost, IAnimated pacman);
+    GhostState handlePacmanCollision(RepresentsTheGhosts ghost, Pacman pacman);
     void onMegaGumEaten(RepresentsTheGhosts ghost);
     Sprite getSprite(RepresentsTheGhosts ghost);
     GhostState nextState(long now);  //gerer le temps ()

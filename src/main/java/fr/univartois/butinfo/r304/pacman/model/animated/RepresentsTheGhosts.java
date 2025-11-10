@@ -51,5 +51,11 @@ public class RepresentsTheGhosts extends AbstractAnimated {
         type.move(game.getPacman(), this);
         return super.onStep(timeDelta);
     }
+
+    //Switch state
+    public void changeState(GhostState newState) {this.state = newState;}
+
+    //Getter ghostState
+    public GhostState getGhostState() {return state;}
 }
 
