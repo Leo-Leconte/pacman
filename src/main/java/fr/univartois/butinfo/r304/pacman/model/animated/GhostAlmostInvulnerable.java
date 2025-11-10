@@ -4,9 +4,7 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
 public class GhostAlmostInvulnerable implements GhostState {
-    // Timer pour l'invulnérabilité
-    private long invulnerabilityDuration = 3000;
-    private long startTime;
+    private final long startTime;
     private SpriteStore store = new SpriteStore();
 
     public GhostAlmostInvulnerable() {
@@ -26,11 +24,16 @@ public class GhostAlmostInvulnerable implements GhostState {
 
     @Override
     public Sprite getSprite(RepresentsTheGhosts ghost) {
-        return store.getSprite("/ghosts/hurt/1", "/ghosts/hurt/2", "/ghosts/afraid/1", "/ghosts/afraid/2");
+        return store.getSprite("/ghosts/hurt/1",
+                                          "/ghosts/hurt/2",
+                                          "/ghosts/afraid/1",
+                                          "/ghosts/afraid/2");
     }
 
     @Override
     public GhostState nextState(long now) {
+        // Timer pour l'invulnérabilité
+        long invulnerabilityDuration = 3000;
         if(now - startTime >= invulnerabilityDuration){
             return new GhostInvulnerable();
         }
