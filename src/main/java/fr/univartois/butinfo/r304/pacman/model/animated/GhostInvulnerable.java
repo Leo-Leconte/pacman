@@ -10,8 +10,8 @@ public class GhostInvulnerable implements GhostState {
     }
 
     @Override
-    public void onMegaGumEaten(RepresentsTheGhosts ghost) {
-
+    public GhostState onMegaGumEaten(RepresentsTheGhosts ghost) {
+        return null;
     }
 
     @Override
