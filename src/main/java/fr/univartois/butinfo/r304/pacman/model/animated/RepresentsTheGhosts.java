@@ -21,6 +21,20 @@ public class RepresentsTheGhosts extends AbstractAnimated {
 
     private GhostState state;  // remplacer par un decorateur  !!!
 
+    private long stateStartTime;
+
+    public void setState(GhostState newState) {
+        this.stateStartTime = System.currentTimeMillis();
+        this.state = newState;
+    }
+
+    public void update(long now) {
+        GhostState next = state.nextState(now);
+        if (next != null) {
+            setState(next);
+        }
+    }
+
     /**
      * Crée une nouvelle instance de RepresentsTheGhosts.
      *
