@@ -43,6 +43,7 @@ public final class PacmanGame {
     private Pacman player;
     private final int nbGhosts = 4;
     private int nbGums;
+    private int nbMegaGums = 4;
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
@@ -195,6 +196,24 @@ public final class PacmanGame {
             );
             addAnimated(pacgum);
         }
+
+        // --- Mega Pac-Gommes ehe
+        int spriteSize = spriteStore.getSpriteSize();
+        Cell mg1 = emptyCells.get(0);
+        Cell mg2 = emptyCells.get(emptyCells.size() / 4);
+        Cell mg3 = emptyCells.get(emptyCells.size() / 2);
+        Cell mg4 = emptyCells.get(3 * emptyCells.size() / 4);
+        List<Cell> megaCells = List.of(mg1, mg2, mg3, mg4);
+        for (Cell c : megaCells) {
+            // ça remplace visuellement la normale mais on s'en fiche en vrai
+            MegaPacGum megagum = new MegaPacGum(
+                    this,
+                    c.getColumn() * spriteSize,
+                    c.getRow() * spriteSize,
+                    spriteStore.getSprite("megagum")
+            );
+            addAnimated(megagum);
+        }
     }
 
     private void initStatistics() {
@@ -285,6 +304,11 @@ public final class PacmanGame {
         if (nbGums <= 0) {
             gameOver("YOU WIN!");
         }
+    }
+
+    public void megaGumEaten(IAnimated megaGum) {
+        removeAnimated(megaGum);
+        // quand les autres membres du groupe travaillant sur ça auront terminé, je mettrai la méthode qui change l'état des fantômes^^
     }
 
     public void playerIsDead() {
