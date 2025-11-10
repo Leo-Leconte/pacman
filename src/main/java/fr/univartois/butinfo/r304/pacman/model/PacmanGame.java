@@ -43,7 +43,7 @@ public final class PacmanGame {
     private Pacman player;
     private final int nbGhosts = 4;
     private int nbGums;
-    private int nbMegaGums = 4;
+    private int nbMegaGums;
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
@@ -184,35 +184,33 @@ public final class PacmanGame {
         }
 
         // --- Pac-Gommes
+        // et maintenant aussi mega pac gums ehe
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size();
+        nbMegaGums = 0;
+        final double megaGumProba = 0.008;
+        int spriteSize = spriteStore.getSpriteSize();
 
         for (Cell cell : emptyCells) {
-            Pacgum pacgum = new Pacgum(
-                    this,
-                    cell.getColumn() * spriteStore.getSpriteSize(),
-                    cell.getRow() * spriteStore.getSpriteSize(),
-                    spriteStore.getSprite("pacgum")
-            );
-            addAnimated(pacgum);
-        }
-
-        // --- Mega Pac-Gommes ehe
-        int spriteSize = spriteStore.getSpriteSize();
-        Cell mg1 = emptyCells.get(0);
-        Cell mg2 = emptyCells.get(emptyCells.size() / 4);
-        Cell mg3 = emptyCells.get(emptyCells.size() / 2);
-        Cell mg4 = emptyCells.get(3 * emptyCells.size() / 4);
-        List<Cell> megaCells = List.of(mg1, mg2, mg3, mg4);
-        for (Cell c : megaCells) {
-            // ça remplace visuellement la normale mais on s'en fiche en vrai
-            MegaPacGum megagum = new MegaPacGum(
-                    this,
-                    c.getColumn() * spriteSize,
-                    c.getRow() * spriteSize,
-                    spriteStore.getSprite("megagum")
-            );
-            addAnimated(megagum);
+            if (RANDOM.nextDouble() < megaGumProba) { // du coup c'est une megagum
+                MegaPacGum megagum = new MegaPacGum(
+                        this,
+                        cell.getColumn() * spriteSize,
+                        cell.getRow() * spriteSize,
+                        spriteStore.getSprite("megagum")
+                );
+                addAnimated(megagum);
+                nbMegaGums++;
+            }
+            else{ // c'est pas une megagum
+                Pacgum pacgum = new Pacgum(
+                        this,
+                        cell.getColumn() * spriteStore.getSpriteSize(),
+                        cell.getRow() * spriteStore.getSpriteSize(),
+                        spriteStore.getSprite("pacgum")
+                );
+                addAnimated(pacgum);
+            }
         }
     }
 
