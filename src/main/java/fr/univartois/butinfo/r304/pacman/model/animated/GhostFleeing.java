@@ -19,11 +19,11 @@ public class GhostFleeing implements GhostState {
 
     @Override
     public Sprite getSprite(RepresentsTheGhosts ghost) {
-        return null;
+        return spriteStore.getSprite("ghosts/afraid/1", "ghosts/afraid/2");
     }
 
     @Override
     public GhostState nextState(long now) {
-        return null;
+        return this;
     }
 }
