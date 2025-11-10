@@ -22,6 +22,6 @@ public class MegaPacGum extends AbstractAnimated {
 
     public void onCollisionWithPacman(IAnimated pacman) {
         setDestroyed(true); // disparait du jeu
-        game.pacGumEaten(this); // signale au jeu qu’elle est mangée
+        game.megaGumEaten(this); // signale au jeu qu’elle est mangée
     }
 }

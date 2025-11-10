@@ -10,6 +10,7 @@ import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
 @StrategyDesignPattern(strategy = GhostMoves.class, participant = StrategyParticipant.CONTEXT)
 public class RepresentsTheGhosts extends AbstractAnimated {
+
     public enum EColor {
         BLUE,
         ORANGE,
@@ -21,17 +22,20 @@ public class RepresentsTheGhosts extends AbstractAnimated {
 
     private GhostState state;  // remplacer par un decorateur  !!!
 
-    private long stateStartTime;
 
-    public void setState(GhostState newState) {
-        this.stateStartTime = System.currentTimeMillis();
+    public void changeState(GhostState newState) {
         this.state = newState;
+        this.setSprite(newState.getSprite(this));
+    }
+
+    public GhostState getGhostState() {
+        return this.state;
     }
 
     public void update(long now) {
         GhostState next = state.nextState(now);
         if (next != null) {
-            setState(next);
+            changeState(next);
         }
     }
 
@@ -50,6 +54,7 @@ public class RepresentsTheGhosts extends AbstractAnimated {
         super(game, xPosition, yPosition, sprite);
         this.eColor = eColor;
         this.type = type;
+        this.state = new GhostInvulnerable();
     }
 
     public EColor getColor() {
@@ -64,12 +69,8 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     public boolean onStep(long timeDelta) {
         type.move(game.getPacman(), this);
         return super.onStep(timeDelta);
+
+        //changer la maniere de se deplacer
     }
-
-    //Switch state
-    public void changeState(GhostState newState) {this.state = newState;}
-
-    //Getter ghostState
-    public GhostState getGhostState() {return state;}
 }
 
