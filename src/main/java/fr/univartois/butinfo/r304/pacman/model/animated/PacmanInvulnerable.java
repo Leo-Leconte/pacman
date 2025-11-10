@@ -5,13 +5,13 @@ import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 public class PacmanInvulnerable implements IPacmanState {
 
     // Timer pour l'invulnérabilité
-    private final long invulnerabilityEndTime;
     private static final long INVULNERABILITY_DURATION_MS = 2000;
+    private static final String name = "invulnerable";
 
-    public PacmanInvulnerable() {
-        // Initialisation du temps de fin au moment de la création de l'état.
-        this.invulnerabilityEndTime = System.currentTimeMillis() + INVULNERABILITY_DURATION_MS;
-    }
+    // Initialisation du temps de fin au moment de la création de l'état.
+    private final long invulnerabilityEndTime = System.currentTimeMillis() + INVULNERABILITY_DURATION_MS;
+
+    public PacmanInvulnerable() {}
 
     @Override
     public void handleGhostCollision(Pacman pacman, IAnimated ghost) {
@@ -24,5 +24,9 @@ public class PacmanInvulnerable implements IPacmanState {
         if (now >= invulnerabilityEndTime) {
             pacman.changeState(PacmanVulnerable.getInstance());
         }
+    }
+
+    public String getName(){
+        return name;
     }
 }

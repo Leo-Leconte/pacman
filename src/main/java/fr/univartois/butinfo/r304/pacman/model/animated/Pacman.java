@@ -9,7 +9,6 @@ import javafx.beans.property.SimpleIntegerProperty;
 public class Pacman extends AbstractAnimated{
 
     private IntegerProperty score, pv;
-    private boolean invulnerable = false;
     private IPacmanState currentState;
 
     public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
@@ -24,7 +23,7 @@ public class Pacman extends AbstractAnimated{
     @Override
     public boolean onStep(long now) {
         //On update le state actuel
-        currentState.update(this, now);
+        currentState.update(this, System.currentTimeMillis());
         return super.onStep(now);
     }
 
