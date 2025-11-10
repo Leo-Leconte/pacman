@@ -12,28 +12,24 @@ public class Pacman extends AbstractAnimated{
     private boolean invulnerable = false;
     private IPacmanState currentState;
 
-    private long invulnerabilityEndTime = 0;
-
-    private static final long INVULNERABILITY_DURATION_MS = 2000;
-
     public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
         score = new SimpleIntegerProperty(0);
         pv = new SimpleIntegerProperty(3);
 
+        //On initialise Pacman à vulnérable
         this.currentState = PacmanVulnerable.getInstance();
     }
 
     @Override
     public boolean onStep(long now) {
+        //On update le state actuel
         currentState.update(this, now);
         return super.onStep(now);
     }
 
     @Override
-    public void onCollisionWith(IAnimated other) {
-        other.onCollisionWithPacman(this);
-    }
+    public void onCollisionWith(IAnimated other) {other.onCollisionWithPacman(this);}
 
     @Override
     public void onCollisionWithGhost(IAnimated other) {
@@ -54,7 +50,9 @@ public class Pacman extends AbstractAnimated{
 
     public PacmanGame getGame() {return game;}
 
+    //Switch state
     public void changeState(IPacmanState newState) {this.currentState = newState;}
 
+    //Getter pacmanState
     public IPacmanState getPacmanState() {return currentState;}
 }

@@ -4,6 +4,7 @@ import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 
 public class PacmanInvulnerable implements IPacmanState {
 
+    // Timer pour l'invulnérabilité
     private final long invulnerabilityEndTime;
     private static final long INVULNERABILITY_DURATION_MS = 2000;
 
