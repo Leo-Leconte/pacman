@@ -19,19 +19,21 @@ public class GhostVulnerable implements GhostState {
     }
 
     @Override
-    public void onMegaGumEaten(RepresentsTheGhosts ghost) {
-        startTime = System.currentTimeMillis();
+    public GhostState onMegaGumEaten(RepresentsTheGhosts ghost) {
+        this.startTime = System.currentTimeMillis();
+        return this;
     }
 
     @Override
     public Sprite getSprite(RepresentsTheGhosts ghost) {
-        return store.getSprite("/ghosts/afraid/1");
+        return store.getSprite("/ghosts/afraid/1"
+                                         ,"/ghosts/afraid/2");
     }
 
     @Override
     public GhostState nextState(long now) {
         if (now - startTime >= VULNERABLE_DURATION) {
-            return new GhostAlmostInvulnerable(now); // on passe en mode semi invulnerable
+            return new GhostAlmostInvulnerable(); // on passe en mode semi invulnerable
         }
         return this;
     }
