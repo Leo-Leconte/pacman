@@ -26,7 +26,8 @@ public class GhostVulnerable implements GhostState {
 
     @Override
     public Sprite getSprite(RepresentsTheGhosts ghost) {
-        return store.getSprite("/ghosts/afraid/1");
+        return store.getSprite("/ghosts/hurt/1"
+                                         ,"/ghosts/hurt/2");
     }
 
     @Override
