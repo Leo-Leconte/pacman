@@ -16,7 +16,7 @@ public interface GhostState {
      * Gère le fait qu'une mega-gomme a été mangé
      * @param ghost
      */
-    void onMegaGumEaten(RepresentsTheGhosts ghost);
+    GhostState onMegaGumEaten(RepresentsTheGhosts ghost);
 
     /**
      * Retourne le sprite correspondant à l'état du fantôme

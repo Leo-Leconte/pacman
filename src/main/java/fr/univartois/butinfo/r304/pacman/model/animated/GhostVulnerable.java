@@ -19,8 +19,9 @@ public class GhostVulnerable implements GhostState {
     }
 
     @Override
-    public void onMegaGumEaten(RepresentsTheGhosts ghost) {
-        startTime = System.currentTimeMillis();
+    public GhostState onMegaGumEaten(RepresentsTheGhosts ghost) {
+        this.startTime = System.currentTimeMillis();
+        return this;
     }
 
     @Override
@@ -31,7 +32,7 @@ public class GhostVulnerable implements GhostState {
     @Override
     public GhostState nextState(long now) {
         if (now - startTime >= VULNERABLE_DURATION) {
-            return new GhostAlmostInvulnerable(now); // on passe en mode semi invulnerable
+            return new GhostAlmostInvulnerable(); // on passe en mode semi invulnerable
         }
         return this;
     }

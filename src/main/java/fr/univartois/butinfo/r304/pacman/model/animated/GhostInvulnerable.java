@@ -14,8 +14,8 @@ public class GhostInvulnerable implements GhostState {
     }
 
     @Override
-    public void onMegaGumEaten(RepresentsTheGhosts ghost) {
-        ghost.setState(new GhostVulnerable());
+    public GhostState onMegaGumEaten(RepresentsTheGhosts ghost) {
+        return new GhostVulnerable();
     }
 
     @Override
