@@ -12,4 +12,6 @@ public interface IPacmanState {
      * @param now Le temps actuel en millisecondes.
      */
     void update(Pacman pacman, long now);
+
+    String getName();
 }

@@ -7,6 +7,7 @@ public class PacmanVulnerable implements IPacmanState {
     // On utilise un Singleton car dans tout les cas il n'y a qu'une seul instance d'état
     // vulnérable ou invulnérable pour pacman
     private static final PacmanVulnerable INSTANCE = new PacmanVulnerable();
+    private static final String name = "vulnerable";
 
     //Constructeur vide
     private PacmanVulnerable() {}
@@ -35,5 +36,9 @@ public class PacmanVulnerable implements IPacmanState {
     @Override
     public void update(Pacman pacman, long now) {
         //Rien à faire ici
+    }
+
+    public String getName(){
+        return name;
     }
 }
