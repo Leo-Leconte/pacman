@@ -14,6 +14,16 @@ public class GhostFleeing implements GhostState {
 
     @Override
     public void onMegaGumEaten(RepresentsTheGhosts ghost) {
+
     }
 
+    @Override
+    public Sprite getSprite(RepresentsTheGhosts ghost) {
+        return null;
+    }
+
+    @Override
+    public GhostState nextState(long now) {
+        return null;
+    }
 }
