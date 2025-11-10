@@ -46,6 +46,7 @@ public final class PacmanGame {
     private int nbMegaGums;
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
+    private final List<RepresentsTheGhosts> ghosts = new CopyOnWriteArrayList<>();
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
     private IPacmanController controller;
     private LabyrintheStrategy mapGenerator;
@@ -92,6 +93,7 @@ public final class PacmanGame {
 
     private void createAnimated() {
         clearAnimated();
+        ghosts.clear();
 
         player = new Pacman(this, 0, 0,
                 spriteStore.getSprite("pacman/closed", "pacman/half-open", "pacman/open", "pacman/half-open"));
@@ -120,6 +122,7 @@ public final class PacmanGame {
         blinky.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
         animatedObjects.add(blinky);
         spawnAnimated(blinky);
+        ghosts.add(blinky);
 
         // --- Création de Inky (bleu), lié à Blinky
         Inky inkyMove = new Inky();
@@ -144,6 +147,7 @@ public final class PacmanGame {
         inky.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
         animatedObjects.add(inky);
         spawnAnimated(inky);
+        ghosts.add(inky);
 
         // --- Création des deux autres fantômes
         GhostMoves moveStrategy;
@@ -160,13 +164,14 @@ public final class PacmanGame {
                 default -> moveStrategy = new Clyde();
             }
 
-            IAnimated ghost = new RepresentsTheGhosts(
+            RepresentsTheGhosts ghost = new RepresentsTheGhosts(
                     this,
                     0,
                     0,
                     spriteStore.getSprite(
                             colorPath + "/1",
                             colorPath + "/2",
+                            colorPath + "/3",
                             colorPath + "/3",
                             colorPath + "/4",
                             colorPath + "/5",
@@ -181,6 +186,7 @@ public final class PacmanGame {
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
+            ghosts.add(ghost);
         }
 
         // --- Pac-Gommes
@@ -306,7 +312,9 @@ public final class PacmanGame {
 
     public void megaGumEaten(IAnimated megaGum) {
         removeAnimated(megaGum);
-        // quand les autres membres du groupe travaillant sur ça auront terminé, je mettrai la méthode qui change l'état des fantômes^^
+        for (RepresentsTheGhosts ghost : this.ghosts) {
+            ghost.changeState(ghost.getGhostState().onMegaGumEaten(ghost));
+        }
     }
 
     public void playerIsDead() {
