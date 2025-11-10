@@ -4,14 +4,14 @@ import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class GhostInvulnerable implements GhostState {
-
     @Override
     public GhostState handlePacmanCollision(RepresentsTheGhosts ghost, Pacman pacman) {
         return null;
     }
 
     @Override
-    public void onMegaGumEaten(RepresentsTheGhosts ghost) {
+    public GhostState onMegaGumEaten(RepresentsTheGhosts ghost) {
+        return null;
     }
 
     @Override

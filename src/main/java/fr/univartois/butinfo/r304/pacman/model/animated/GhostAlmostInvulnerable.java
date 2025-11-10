@@ -4,14 +4,23 @@ import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class GhostAlmostInvulnerable implements GhostState {
-    @Override
-    public GhostState handlePacmanCollision(RepresentsTheGhosts ghost, Pacman pacman) {
-        return null;
+    // Timer pour l'invulnérabilité
+    private long invulnerabilityDuration = 3000;
+    private long startTime;
+
+    public GhostAlmostInvulnerable() {
+        this.startTime = System.currentTimeMillis();
     }
 
     @Override
-    public void onMegaGumEaten(RepresentsTheGhosts ghost) {
+    public GhostState handlePacmanCollision(RepresentsTheGhosts ghost, Pacman pacman) {
+        pacman.getScore().set(pacman.getScore().get() + 200);
+        return new GhostFleeing();
+    }
 
+    @Override
+    public GhostState onMegaGumEaten(RepresentsTheGhosts ghost) {
+        return new GhostVulnerable();
     }
 
     @Override
@@ -21,6 +30,9 @@ public class GhostAlmostInvulnerable implements GhostState {
 
     @Override
     public GhostState nextState(long now) {
+        if(now - startTime >= invulnerabilityDuration){
+            return new GhostInvulnerable();
+        }
         return null;
     }
 }

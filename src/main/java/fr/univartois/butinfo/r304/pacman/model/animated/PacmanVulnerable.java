@@ -20,6 +20,7 @@ public class PacmanVulnerable implements IPacmanState {
     //On vérifie si pacman touche un fantome
     @Override
     public void handleGhostCollision(Pacman pacman, IAnimated ghost) {
+
         //On enlève 1PV à pacman si c'est le cas
         pacman.getPv().set(pacman.getPv().get() - 1);
 
@@ -38,6 +39,7 @@ public class PacmanVulnerable implements IPacmanState {
         //Rien à faire ici
     }
 
+    //Getter pour le nom du state
     public String getName(){
         return name;
     }

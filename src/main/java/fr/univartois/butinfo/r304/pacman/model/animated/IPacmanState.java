@@ -13,5 +13,7 @@ public interface IPacmanState {
      */
     void update(Pacman pacman, long now);
 
+
+    //Getter pour le nom du state
     String getName();
 }
