@@ -43,6 +43,7 @@ public final class PacmanGame {
     private Pacman player;
     private final int nbGhosts = 4;
     private int nbGums;
+    private int nbMegaGums;
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
@@ -183,17 +184,33 @@ public final class PacmanGame {
         }
 
         // --- Pac-Gommes
+        // et maintenant aussi mega pac gums ehe
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size();
+        nbMegaGums = 0;
+        final double megaGumProba = 0.008;
+        int spriteSize = spriteStore.getSpriteSize();
 
         for (Cell cell : emptyCells) {
-            Pacgum pacgum = new Pacgum(
-                    this,
-                    cell.getColumn() * spriteStore.getSpriteSize(),
-                    cell.getRow() * spriteStore.getSpriteSize(),
-                    spriteStore.getSprite("pacgum")
-            );
-            addAnimated(pacgum);
+            if (RANDOM.nextDouble() < megaGumProba) { // du coup c'est une megagum
+                MegaPacGum megagum = new MegaPacGum(
+                        this,
+                        cell.getColumn() * spriteSize,
+                        cell.getRow() * spriteSize,
+                        spriteStore.getSprite("megagum")
+                );
+                addAnimated(megagum);
+                nbMegaGums++;
+            }
+            else{ // c'est pas une megagum
+                Pacgum pacgum = new Pacgum(
+                        this,
+                        cell.getColumn() * spriteStore.getSpriteSize(),
+                        cell.getRow() * spriteStore.getSpriteSize(),
+                        spriteStore.getSprite("pacgum")
+                );
+                addAnimated(pacgum);
+            }
         }
     }
 
@@ -285,6 +302,11 @@ public final class PacmanGame {
         if (nbGums <= 0) {
             gameOver("YOU WIN!");
         }
+    }
+
+    public void megaGumEaten(IAnimated megaGum) {
+        removeAnimated(megaGum);
+        // quand les autres membres du groupe travaillant sur ça auront terminé, je mettrai la méthode qui change l'état des fantômes^^
     }
 
     public void playerIsDead() {
