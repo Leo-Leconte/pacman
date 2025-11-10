@@ -16,9 +16,10 @@ public class RepresentsTheGhosts extends AbstractAnimated {
         PINK,
         RED;
     }
-    GhostMoves type;
+    private GhostMoves type;
     private EColor eColor;
-    GhostState state;  // remplacer par un decorateur  !!!
+
+    private GhostState state;  // remplacer par un decorateur  !!!
 
     /**
      * Crée une nouvelle instance de RepresentsTheGhosts.
