@@ -4,10 +4,13 @@ import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
+import java.util.List;
+
 public class GhostFleeing implements GhostState {
+    //si tu te demande ce que ça fait , va voir dans ghostinvulnerable
+    private Sprite sprite;
 
     private static final long FLEEING_DURATION = 5000; // 7 secondes
-    private final SpriteStore spriteStore = new SpriteStore();
     private final long startTime;
 
     public GhostFleeing() {
@@ -24,9 +27,19 @@ public class GhostFleeing implements GhostState {
         return new GhostVulnerable();
     }
 
+    //si tu te demandes pourquoi regarde ghostinvulnerable
     @Override
     public Sprite getSprite(RepresentsTheGhosts ghost) {
-        return spriteStore.getSprite("ghosts/afraid/1", "ghosts/afraid/2");
+        if (sprite == null) {
+            sprite = new SpriteStore().getSprite(
+                    5,
+                    List.of(
+                            "ghosts/afraid/1",
+                            "ghosts/afraid/2"
+                    )
+            );
+        }
+        return sprite;
     }
 
     @Override
