@@ -532,6 +532,8 @@ class MegaPacGum extends AbstractAnimated {
     + onCollisionWithPacman(pacman : IAnimated) : void
 }
 
+Pacman --> IPacmanState
+RepresentsTheGhosts --> GhostStateS
 
 ```
 
