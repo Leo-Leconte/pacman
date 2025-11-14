@@ -70,11 +70,40 @@ public class RepresentsTheGhosts extends AbstractAnimated {
 
     @Override
     public boolean onStep(long timeDelta) {
-        type.move(game.getPacman(), this);
+        //ici dans le cas ou le fantome est mordu , on declenche la fuite
+        if (state instanceof GhostFleeing) {
+            //ici dans le cas ou le fantome est mordu , on declenche la fuite
+            double dx = getX() - game.getPacman().getX();
+            double dy = getY() - game.getPacman().getY();
+            double speed = 110.0;
+
+            setHorizontalSpeed(0);
+            setVerticalSpeed(0);
+            if (Math.abs(dx) > Math.abs(dy)) {
+                // horizontal prioritaire
+                if (dx > 0) {
+                    //pacman a gauche , on va a droite
+                    setHorizontalSpeed(speed);
+                } else {
+                    //pacman a droite , on va a gauche
+                    setHorizontalSpeed(-speed);
+                }
+            } else {
+                // vertical prioritaire
+                if (dy > 0) {
+                    //pacman en haut , on va en bas
+                    setVerticalSpeed(speed);
+                } else {
+                    //pacman en bas , on va en haut
+                    setVerticalSpeed(-speed);
+                }
+            }
+        } else {
+            // sinon on utilise leur strat normale
+            type.move(game.getPacman(), this);
+        }
         update(System.currentTimeMillis());
         return super.onStep(timeDelta);
-
-        //changer la maniere de se deplacer
     }
 }
 
