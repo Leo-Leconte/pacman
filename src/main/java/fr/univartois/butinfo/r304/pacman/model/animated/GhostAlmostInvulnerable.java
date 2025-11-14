@@ -42,7 +42,9 @@ public class GhostAlmostInvulnerable implements GhostState {
     }
 
     @Override
-    public void onCollision(RepresentsTheGhosts ghost,  Pacman pacman) {
-        handlePacmanCollision(ghost, pacman);
+    public void onCollision(RepresentsTheGhosts ghost, Pacman pacman) {
+        GhostState next = handlePacmanCollision(ghost, pacman);
+        // CETAIT ICI LE SOUCIS , IL FALLAIT FAIRE QUE LE GHOST CHANGE DETAT , AVANT JE FAISAIS QUE CALCULER LETAT
+        ghost.changeState(next);
     }
 }
