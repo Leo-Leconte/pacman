@@ -3,9 +3,12 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
+import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
 
 import java.util.List;
 
+@StateDesignPattern(state = GhostState.class, participant = StateParticipant.IMPLEMENTATION)
 public class GhostInvulnerable implements GhostState {
 
     //cette variable stocke le sprite (dans ce cas la liste de sprite) pour l'animation
