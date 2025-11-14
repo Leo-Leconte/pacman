@@ -358,14 +358,17 @@ enum EColor {
         RED 
     }
 
-class RepresentsTheGhosts{
+class RepresentsTheGhosts {
     - type : GhostMoves
-    - eColor : EColor 
+    - eColor : EColor
+    - state : GhostState
 
     + RepresentsTheGhosts(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite, eColor : EColor, type : GhostMoves )
     + getColor() : EColor
-    + onCollisionWith(other IAnimated) : void
-    + onStep(timeDelta : long): boolean 
+    + onCollisionWith(other : IAnimated) : void
+    + onStep(timeDelta : long) : boolean
+    + changeState(newState : GhostState) : void
+    + getGhostState() : GhostState
 }
 
 RepresentsTheGhosts --|> AbstractAnimated
@@ -407,14 +410,23 @@ class Inky implements GhostMoves{
     + move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void
 }
 
-class Pacman extends AbstractAnimated{
+class Pacman extends AbstractAnimated {
     - score : IntegerProperty
     - pv : IntegerProperty
+    - currentState : IPacmanState
 
-    + Pacman(game : PacmanGame, xPosition : int ,yPosition : int, sprite : Sprite) 
-    + onCollisionWith(other IAnimated) : void
-    + onCollisionWithPacman(pacman IAnimated) : void
+    + Pacman(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
+    + onStep(now : long) : boolean
+    + onCollisionWith(other : IAnimated) : void
+    + onCollisionWithGhost(other : IAnimated) : void
+    + onCollisionWithPacgum(other : IAnimated) : void
+    + getScore() : IntegerProperty
+    + getPv() : IntegerProperty
+    + getGame() : PacmanGame
+    + changeState(newState : IPacmanState) : void
+    + getPacmanState() : IPacmanState
 }
+
 
 class Pacgum extends AbstractAnimated{
     - eaten : boolean
@@ -430,6 +442,96 @@ class Pacgum extends AbstractAnimated{
 PacmanGame o-- "1" LabyrintheStrategy
 RepresentsTheGhosts o-- "1" GhostMoves
 RepresentsTheGhosts --> EColor
+
+interface GhostState {
+    + handlePacmanCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : GhostState
+    + onMegaGumEaten(ghost : RepresentsTheGhosts) : GhostState
+    + getSprite(ghost : RepresentsTheGhosts) : Sprite
+    + nextState(now : long) : GhostState
+    + onCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : void
+}
+
+class GhostAlmostInvulnerable implements GhostState {
+    - sprite : Sprite
+    - startTime : long
+
+    + GhostAlmostInvulnerable()
+    + handlePacmanCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : GhostState
+    + onMegaGumEaten(ghost : RepresentsTheGhosts) : GhostState
+    + getSprite(ghost : RepresentsTheGhosts) : Sprite
+    + nextState(now : long) : GhostState
+    + onCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : void
+}
+
+class GhostFleeing implements GhostState {
+    - sprite : Sprite
+    - startTime : long
+    - FLEEING_DURATION : long
+    + GhostFleeing()
+    + handlePacmanCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : GhostState
+    + onMegaGumEaten(ghost : RepresentsTheGhosts) : GhostState
+    + getSprite(ghost : RepresentsTheGhosts) : Sprite
+    + nextState(now : long) : GhostState
+    + onCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : void
+}
+
+class GhostInvulnerable implements GhostState {
+    - sprite : Sprite
+    + handlePacmanCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : GhostState
+    + onMegaGumEaten(ghost : RepresentsTheGhosts) : GhostState
+    + getSprite(ghost : RepresentsTheGhosts) : Sprite
+    + nextState(now : long) : GhostState
+    + onCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : void
+}
+
+class GhostVulnerable implements GhostState {
+    - sprite : Sprite
+    - startTime : long
+    - store : SpriteStore
+    - VULNERABLE_DURATION : long
+
+    + GhostVulnerable()
+    + handlePacmanCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : GhostState
+    + onMegaGumEaten(ghost : RepresentsTheGhosts) : GhostState
+    + getSprite(ghost : RepresentsTheGhosts) : Sprite
+    + nextState(now : long) : GhostState
+    + onCollision(ghost : RepresentsTheGhosts, pacman : Pacman) : void
+}
+
+interface IPacmanState {
+    + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
+    + update(pacman : Pacman, now : long) : void
+    + getName() : String
+}
+
+class PacmanInvulnerable implements IPacmanState {
+    - INVULNERABILITY_DURATION_MS : long
+    - name : String
+    - invulnerabilityEndTime : long
+
+    + PacmanInvulnerable()
+    + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
+    + update(pacman : Pacman, now : long) : void
+    + getName() : String
+}
+
+class PacmanVulnerable implements IPacmanState {
+    - INSTANCE : PacmanVulnerable
+    - name : String
+
+    - PacmanVulnerable()
+    + getInstance() : PacmanVulnerable
+    + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
+    + update(pacman : Pacman, now : long) : void
+    + getName() : String
+}
+
+class MegaPacGum extends AbstractAnimated {
+    + MegaPacGum(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
+    + onCollisionWith(other : IAnimated) : void
+    + onCollisionWithPacman(pacman : IAnimated) : void
+}
+
 
 ```
 
