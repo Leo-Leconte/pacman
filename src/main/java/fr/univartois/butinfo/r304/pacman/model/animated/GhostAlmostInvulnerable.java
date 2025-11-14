@@ -1,11 +1,12 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
 public class GhostAlmostInvulnerable implements GhostState {
     private final long startTime;
-    private SpriteStore store = new SpriteStore();
+    private final SpriteStore store = new SpriteStore();
 
     public GhostAlmostInvulnerable() {
         this.startTime = System.currentTimeMillis();
@@ -38,5 +39,10 @@ public class GhostAlmostInvulnerable implements GhostState {
             return new GhostInvulnerable();
         }
         return null;
+    }
+
+    @Override
+    public void onCollision(RepresentsTheGhosts ghost,  Pacman pacman) {
+        handlePacmanCollision(ghost, pacman);
     }
 }

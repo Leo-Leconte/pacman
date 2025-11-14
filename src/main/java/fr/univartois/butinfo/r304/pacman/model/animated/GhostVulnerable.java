@@ -1,4 +1,5 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
@@ -36,5 +37,10 @@ public class GhostVulnerable implements GhostState {
             return new GhostAlmostInvulnerable(); // on passe en mode semi invulnerable
         }
         return this;
+    }
+
+    @Override
+    public void onCollision(RepresentsTheGhosts ghost, Pacman other) {
+        handlePacmanCollision(ghost, other);
     }
 }

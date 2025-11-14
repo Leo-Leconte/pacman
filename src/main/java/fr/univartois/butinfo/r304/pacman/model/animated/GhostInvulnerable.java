@@ -38,4 +38,9 @@ public class GhostInvulnerable implements GhostState {
     public GhostState nextState(long now) {
         return this;
     }
+
+    @Override
+    public void onCollision(RepresentsTheGhosts ghost, Pacman pacman) {
+        pacman.onCollisionWithGhost(ghost);
+    }
 }

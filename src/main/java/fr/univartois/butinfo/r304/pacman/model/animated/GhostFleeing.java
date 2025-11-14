@@ -1,5 +1,6 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
@@ -34,5 +35,10 @@ public class GhostFleeing implements GhostState {
             return new GhostInvulnerable();
         }
         return this;
+    }
+
+    @Override
+    public void onCollision(RepresentsTheGhosts ghost,  Pacman pacman) {
+
     }
 }

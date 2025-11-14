@@ -31,4 +31,6 @@ public interface GhostState {
      * @return le prochain état du fantôme
      */
     GhostState nextState(long now);
+
+    void onCollision(RepresentsTheGhosts ghost, Pacman pacman);
 }
