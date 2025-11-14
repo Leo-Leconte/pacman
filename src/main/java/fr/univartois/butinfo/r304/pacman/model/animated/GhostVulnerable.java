@@ -4,6 +4,8 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
 public class GhostVulnerable implements GhostState {
+    //va voir ghostinvulnerable si tu veux info
+    private Sprite sprite;
 
     private static final long VULNERABLE_DURATION = 7000; // 7 secondes
     private long startTime;
@@ -25,10 +27,19 @@ public class GhostVulnerable implements GhostState {
         return this;
     }
 
+    //ghostinvulnerable pour + d'info
     @Override
     public Sprite getSprite(RepresentsTheGhosts ghost) {
-        return store.getSprite("/ghosts/hurt/1"
-                                         ,"/ghosts/hurt/2");
+        if (sprite == null) {
+            sprite = store.getSprite(
+                    5,
+                    java.util.List.of(
+                            "ghosts/hurt/1",
+                            "ghosts/hurt/2"
+                    )
+            );
+        }
+        return sprite;
     }
 
     @Override
