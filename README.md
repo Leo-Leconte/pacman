@@ -458,16 +458,16 @@ RepresentsTheGhosts --> EColor
 
 ### Jalon n°3 - TP n°5
 
-| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Pac-Man vulnérable                         |                        |            |                                               |
-| Pac-Man invulnérable                       |                        |            |                                               |
-| Fantômes vulnérables                       |                        |            |                                               |
-| Fantômes fuyants                           |                        |            |                                               |
-| Fantômes presque invulnérables             |                        |            |                                               |
-| Fantômes invulnérables                     |                        |            |                                               |
-| Réutilisation des fantômes existants       |                        |            |                                               |
-| Ajout des méga-gommes                      |                        |            |                                               |
+| Fonctionnalité                             | Patron de Conception ?    | Terminée ? | Auteur(s)       |
+| ------------------------------------------ |---------------------------|------------|-----------------|
+| Pac-Man vulnérable                         | State                     | Oui        | Maxence         |
+| Pac-Man invulnérable                       | State                     | Oui        | Maxence         |
+| Fantômes vulnérables                       | State                     | Oui        | Nahel           |
+| Fantômes fuyants                           | State                     | Oui        | Nahel & Lou     |
+| Fantômes presque invulnérables             | State                     | Oui        | Nahel & Maxence |
+| Fantômes invulnérables                     | State                     | Oui        | Nahel & Lou     |
+| Réutilisation des fantômes existants       | Strategy ? (ghostmoves ?) | Oui        | Maxence & Léo   |
+| Ajout des méga-gommes                      |                           | Oui        | Léo             |
 
 ### Jalon n°4 - TP n°6
 
