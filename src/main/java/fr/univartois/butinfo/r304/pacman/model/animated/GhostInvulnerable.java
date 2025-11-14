@@ -4,9 +4,12 @@ import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
+import java.util.List;
+
 public class GhostInvulnerable implements GhostState {
 
-    private final SpriteStore spriteStore = new SpriteStore();
+    //cette variable stocke le sprite (dans ce cas la liste de sprite) pour l'animation
+    private Sprite sprite;
 
     @Override
     public GhostState handlePacmanCollision(RepresentsTheGhosts ghost, Pacman pacman) {
@@ -18,20 +21,35 @@ public class GhostInvulnerable implements GhostState {
         return new GhostVulnerable();
     }
 
+    /*
+    POURQUOI J'AI FAIT CA :
+    Avant quand on creait le sprite deja on utilisait juste un string , donc c'etait un sprite
+    d'une seule image , immobile
+    Ensuite j'ai utilisé list of pour mettre une list de de sprite pour animation
+    mais le soucis c'est que cette methode est appeler en boucle pour fournir les sprites
+    donc en gros ça faisait la creation de l'animation en boucle => bloqué a la premiere
+    frame de l'animation , donc j'ai mis un test et une variable , si la variable est null ,
+    on charge l'animation , sinon on return just le sprite qui s'occupera d'envoyer la bonne frame
+     */
     @Override
     public Sprite getSprite(RepresentsTheGhosts ghost) {
-        String colorPath = "ghosts/" + ghost.getColor().name();
-
-        return spriteStore.getSprite(
-                colorPath + "/1",
-                colorPath + "/2",
-                colorPath + "/3",
-                colorPath + "/4",
-                colorPath + "/5",
-                colorPath + "/6",
-                colorPath + "/7",
-                colorPath + "/8"
-        );
+        if (sprite == null) {
+            String colorPath = "ghosts/" + ghost.getColor().name().toLowerCase();
+            sprite = new SpriteStore().getSprite(
+                    5,
+                    List.of(
+                            colorPath + "/1",
+                            colorPath + "/2",
+                            colorPath + "/3",
+                            colorPath + "/4",
+                            colorPath + "/5",
+                            colorPath + "/6",
+                            colorPath + "/7",
+                            colorPath + "/8"
+                    )
+            );
+        }
+        return sprite;
     }
 
     @Override
