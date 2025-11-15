@@ -1,7 +1,10 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
 
+@StateDesignPattern(state = GhostState.class, participant = StateParticipant.INTERFACE)
 public interface GhostState {
 
     /**
@@ -31,4 +34,6 @@ public interface GhostState {
      * @return le prochain état du fantôme
      */
     GhostState nextState(long now);
+
+    void onCollision(RepresentsTheGhosts ghost, Pacman pacman);
 }
