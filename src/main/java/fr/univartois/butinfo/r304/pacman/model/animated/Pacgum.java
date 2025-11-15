@@ -19,8 +19,6 @@ public class Pacgum extends AbstractAnimated {
         super(game, xPosition, yPosition, sprite);
     }
 
-    private boolean eaten = false;
-
     @Override
     public void onCollisionWith(IAnimated other) {
         other.onCollisionWithPacgum(this);
@@ -28,11 +26,8 @@ public class Pacgum extends AbstractAnimated {
 
     @Override
     public void onCollisionWithPacman(IAnimated pacman) {
-        if (!eaten) {
-            eaten = true;
             setDestroyed(true); // disparait du jeu
             game.pacGumEaten(this); // signale au jeu qu’elle est mangée
         }
-    }
 
 }
