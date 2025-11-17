@@ -32,7 +32,7 @@ public class GhostAlmostInvulnerable implements GhostState {
     @Override
     public Sprite getSprite(RepresentsTheGhosts ghost) {
         if (sprite == null) {
-            sprite = new SpriteStore().getSprite(
+            sprite = SpriteStore.getInstance().getSprite(
                     5,
                     java.util.List.of(
                             "ghosts/hurt/1",
