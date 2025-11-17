@@ -1,0 +1,30 @@
+package fr.univartois.butinfo.r304.pacman.model.animated;
+
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.view.Sprite;
+
+//represente un bonus orange qui augmente la ms de pacman pendant 10S
+public class OrangeBonus extends AbstractAnimated {
+    /**
+     * Crée une nouvelle instance de AbstractAnimated.
+     *
+     * @param game      Le jeu dans lequel l'objet animé évolue.
+     * @param xPosition La position en x initiale de l'objet animé.
+     * @param yPosition La position en y initiale de l'objet animé.
+     * @param sprite    L'instance de {@link Sprite} représentant l'objet animé.
+     */
+    public OrangeBonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+        super(game, xPosition, yPosition, sprite);
+    }
+
+    @Override
+    public void onCollisionWith(IAnimated other) {}
+
+    public void onCollisionWithPacman(IAnimated pacman) {
+        pacman.setHorizontalSpeed(200);
+        pacman.setHorizontalSpeed(200);
+        setDestroyed(true); // disparait du jeu
+        game.megaGumEaten(this); // signale au jeu qu’elle est mangée
+    }
+}

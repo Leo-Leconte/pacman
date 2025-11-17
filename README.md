@@ -576,7 +576,7 @@ RepresentsTheGhosts --> GhostStateS
 ### Jalon n°4 - TP n°6
 
 | Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ---------------------------------------------------- | ---------------------- | ---------- | --------------------------------------------- |
+| ---------------------------------------------------- |------------------------| ---------- | --------------------------------------------- |
 | Définition d'un seul `SpriteStore`                   |                        |            |                                               |
 | Définition d'une seule instance quand c'est possible |                        |            |                                               |
 | Ajout des bonus (préciser lesquels)                  |                        |            |                                               |
