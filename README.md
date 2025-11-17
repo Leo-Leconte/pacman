@@ -68,7 +68,10 @@ interface ISpriteStore {
 
 class SpriteStore implements ISpriteStore {
     - spriteCache : Map<String, Sprite>
+    - INSTANCE : SpriteStore {static, final}
 
+    - SpriteStore()
+    + {static} getInstance() : SpriteStore
     + getSprite(identifier : String) : Sprite
     + getSprite(frameRate : int, identifiers : List<String>) : Sprite
     - loadImage(name : String) : Image
@@ -575,13 +578,13 @@ RepresentsTheGhosts --> GhostStateS
 
 ### Jalon n°4 - TP n°6
 
-| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ---------------------------------------------------- | ---------------------- | ---------- | --------------------------------------------- |
-| Définition d'un seul `SpriteStore`                   |                        |            |                                               |
-| Définition d'une seule instance quand c'est possible |                        |            |                                               |
-| Ajout des bonus (préciser lesquels)                  |                        |            |                                               |
-| Ajout des bonus multiples                            |                        |            |                                               |
-| Gestion des différents niveaux                       |                        |            |                                               |
+| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s) |
+| ---------------------------------------------------- |------------------------|------------|-----------|
+| Définition d'un seul `SpriteStore`                   | Singleton              | Oui        | Lou       |
+| Définition d'une seule instance quand c'est possible |                        |            |           |
+| Ajout des bonus (préciser lesquels)                  |                        |            |           |
+| Ajout des bonus multiples                            |                        |            |           |
+| Gestion des différents niveaux                       |                        |            |           |
 
 
 ### Jalon n°5 - TP n°7
