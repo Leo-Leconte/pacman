@@ -38,7 +38,7 @@ public class GhostInvulnerable implements GhostState {
     public Sprite getSprite(RepresentsTheGhosts ghost) {
         if (sprite == null) {
             String colorPath = "ghosts/" + ghost.getColor().name().toLowerCase();
-            sprite = new SpriteStore().getSprite(
+            sprite = SpriteStore.getInstance().getSprite(
                     5,
                     List.of(
                             colorPath + "/1",
