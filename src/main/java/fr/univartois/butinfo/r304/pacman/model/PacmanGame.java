@@ -313,6 +313,7 @@ public final class PacmanGame {
     }
 
     public void megaGumEaten(IAnimated megaGum) {
+        nbGums--;
         removeAnimated(megaGum);
         for (RepresentsTheGhosts ghost : this.ghosts) {
             ghost.changeState(ghost.getGhostState().onMegaGumEaten(ghost));
