@@ -10,6 +10,7 @@ public class Pacman extends AbstractAnimated{
 
     private IntegerProperty score, pv;
     private IPacmanState currentState;
+    private long endTime = 0;
 
     public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
@@ -50,7 +51,18 @@ public class Pacman extends AbstractAnimated{
     public PacmanGame getGame() {return game;}
 
     //Switch state
-    public void changeState(IPacmanState newState) {this.currentState = newState;}
+    public void changeState(IPacmanState newState) {
+        currentState.changeState(newState);
+
+        endTime= newState.timer();
+
+        currentState = newState;
+    }
+
+    // Getter pour le temps de fin
+    public long getEndTime() {
+        return endTime;
+    }
 
     //Getter pacmanState
     public IPacmanState getPacmanState() {return currentState;}

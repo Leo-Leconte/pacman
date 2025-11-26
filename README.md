@@ -417,6 +417,7 @@ class Pacman extends AbstractAnimated {
     - score : IntegerProperty
     - pv : IntegerProperty
     - currentState : IPacmanState
+    - invulnerabilityEndTime : long
 
     + Pacman(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
     + onStep(now : long) : boolean
@@ -505,28 +506,31 @@ interface IPacmanState {
     + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
     + update(pacman : Pacman, now : long) : void
     + getName() : String
+    + changeState() : IPacmanState
 }
 
 class PacmanInvulnerable implements IPacmanState {
-    - INVULNERABILITY_DURATION_MS : long
     - name : String
-    - invulnerabilityEndTime : long
+    - INSTANCE : PacmanInvulnerable
 
     + PacmanInvulnerable()
+    +getInstance() : PacmanInvulnerable
     + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
     + update(pacman : Pacman, now : long) : void
     + getName() : String
+    + changeState() : IPacmanState
 }
 
 class PacmanVulnerable implements IPacmanState {
     - INSTANCE : PacmanVulnerable
     - name : String
 
-    - PacmanVulnerable()
+    + PacmanVulnerable()
     + getInstance() : PacmanVulnerable
     + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
     + update(pacman : Pacman, now : long) : void
     + getName() : String
+    + changeState() : IPacmanState
 }
 
 class MegaPacGum extends AbstractAnimated {
@@ -536,7 +540,7 @@ class MegaPacGum extends AbstractAnimated {
 }
 
 Pacman --> IPacmanState
-RepresentsTheGhosts --> GhostStateS
+RepresentsTheGhosts --> GhostState
 
 ```
 
