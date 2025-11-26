@@ -44,6 +44,7 @@ public final class PacmanGame {
     private final int nbGhosts = 4;
     private int nbGums;
     private int nbMegaGums;
+    private int nbBonus;
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
     private final List<RepresentsTheGhosts> ghosts = new CopyOnWriteArrayList<>();
@@ -218,6 +219,7 @@ public final class PacmanGame {
                         spriteStore.getSprite("bonus/orange")
                 );
                 addAnimated(bonus);
+                nbBonus++;
             }
             else{ // c'est pas une megagum
                 Pacgum pacgum = new Pacgum(
@@ -329,6 +331,11 @@ public final class PacmanGame {
         for (RepresentsTheGhosts ghost : this.ghosts) {
             ghost.changeState(ghost.getGhostState().onMegaGumEaten(ghost));
         }
+    }
+
+    public void bonusEaten(IAnimated bonus) {
+        nbBonus--;
+        removeAnimated(bonus);
     }
 
     public void playerIsDead() {

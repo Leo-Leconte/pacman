@@ -24,5 +24,6 @@ public class OrangeBonus extends AbstractAnimated {
     public void onCollisionWithPacman(IAnimated pacman) {
         ((Pacman) pacman).changeState(PacmanFastVulnerable.getInstance());
         setDestroyed(true); // disparait du jeu
+        game.bonusEaten(this);
     }
 }
