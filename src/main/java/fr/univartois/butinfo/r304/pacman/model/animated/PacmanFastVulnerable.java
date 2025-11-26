@@ -33,7 +33,7 @@ public class PacmanFastVulnerable implements IPacmanState {
         }
 
         //On change de state et pacman devient invulnérable
-        pacman.changeState(new PacmanInvulnerable());
+        pacman.changeState(PacmanInvulnerable.getInstance());
     }
 
     @Override
@@ -57,5 +57,10 @@ public class PacmanFastVulnerable implements IPacmanState {
     //Getter pour le nom du state
     public String getName(){
         return name;
+    }
+
+    @Override
+    public IPacmanState changeState(IPacmanState ps) {
+        return ps;
     }
 }

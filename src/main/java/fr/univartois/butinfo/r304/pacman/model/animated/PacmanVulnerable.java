@@ -1,11 +1,18 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.dpprocessor.designpatterns.singleton.Instance;
+import fr.univartois.dpprocessor.designpatterns.singleton.SingletonDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
 
-public class PacmanVulnerable implements IPacmanState {
+@StateDesignPattern(state = IPacmanState.class, participant = StateParticipant.IMPLEMENTATION)
+@SingletonDesignPattern
+public final class PacmanVulnerable implements IPacmanState {
 
     // On utilise un Singleton car dans tout les cas il n'y a qu'une seul instance d'état
     // vulnérable ou invulnérable pour pacman
+    @Instance
     private static final PacmanVulnerable INSTANCE = new PacmanVulnerable();
     private static final String name = "vulnerable";
 
@@ -13,6 +20,7 @@ public class PacmanVulnerable implements IPacmanState {
     private PacmanVulnerable() {}
 
     //Getter pour l'instance
+    @Instance
     public static PacmanVulnerable getInstance() {
         return INSTANCE;
     }
@@ -26,12 +34,13 @@ public class PacmanVulnerable implements IPacmanState {
 
         //Si sa vie est à 0 (ou moins) alors il meurt et le joueur doit recommencer
         if (pacman.getPv().get() <= 0) {
+            pacman.getPv().set(0);
             pacman.getGame().playerIsDead();
             return;
         }
 
         //On change de state et pacman devient invulnérable
-        pacman.changeState(new PacmanInvulnerable());
+        pacman.changeState(PacmanInvulnerable.getInstance());
     }
 
     @Override
@@ -42,5 +51,10 @@ public class PacmanVulnerable implements IPacmanState {
     //Getter pour le nom du state
     public String getName(){
         return name;
+    }
+
+    @Override
+    public IPacmanState changeState(IPacmanState ps) {
+        return ps;
     }
 }
