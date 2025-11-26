@@ -561,6 +561,22 @@ class MegaPacGum extends AbstractAnimated {
 Pacman --> IPacmanState
 RepresentsTheGhosts --> GhostState
 
+class OrangeBonus extends AbstractAnimated {
+    + OrangeBonus(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
+
+    + onCollisionWith(other : IAnimated) : void
+    + onCollisionWithPacman(pacman : IAnimated) : void
+}
+
+
+class CherryBonus extends AbstractAnimated {
+    + OrangeBonus(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
+
+    + onCollisionWith(other : IAnimated) : void
+    + onCollisionWithPacman(pacman : IAnimated) : void
+}
+
+
 ```
 
 ## Tâches réalisées
