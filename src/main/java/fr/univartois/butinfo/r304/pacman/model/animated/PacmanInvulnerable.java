@@ -26,7 +26,6 @@ public class PacmanInvulnerable implements IPacmanState {
         }
     }
 
-
     //Getter pour le nom du state
     public String getName(){
         return name;
