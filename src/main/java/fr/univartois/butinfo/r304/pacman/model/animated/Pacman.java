@@ -10,6 +10,7 @@ public class Pacman extends AbstractAnimated{
 
     private IntegerProperty score, pv;
     private IPacmanState currentState;
+    private long invulnerabilityEndTime = 0;
 
     public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
@@ -50,7 +51,26 @@ public class Pacman extends AbstractAnimated{
     public PacmanGame getGame() {return game;}
 
     //Switch state
-    public void changeState(IPacmanState newState) {this.currentState = newState;}
+    public void changeState() {
+        IPacmanState newState = currentState.changeState();
+
+        // Si on passe à l'état invulnérable, on initialise son temps de fin
+        if (newState instanceof PacmanInvulnerable) {
+            final long INVULNERABILITY_DURATION_MS = 2000;
+            // On stocke le temps de fin dans le contexte
+            this.invulnerabilityEndTime = System.currentTimeMillis() + INVULNERABILITY_DURATION_MS;
+        } else {
+            // Optionnel : Réinitialiser si on quitte l'état (bonne pratique)
+            this.invulnerabilityEndTime = 0;
+        }
+
+        currentState = newState;
+    }
+
+    // Getter pour le temps de fin
+    public long getInvulnerabilityEndTime() {
+        return invulnerabilityEndTime;
+    }
 
     //Getter pacmanState
     public IPacmanState getPacmanState() {return currentState;}

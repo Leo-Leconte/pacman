@@ -1,17 +1,22 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.dpprocessor.designpatterns.singleton.Instance;
+import fr.univartois.dpprocessor.designpatterns.singleton.SingletonDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
 
-public class PacmanInvulnerable implements IPacmanState {
+@StateDesignPattern(state = IPacmanState.class, participant = StateParticipant.IMPLEMENTATION)
+@SingletonDesignPattern
+public final class PacmanInvulnerable implements IPacmanState {
 
-    // Timer pour l'invulnérabilité
-    private static final long INVULNERABILITY_DURATION_MS = 2000;
     private static final String name = "invulnerable";
 
-    // Initialisation du temps de fin au moment de la création de l'état.
-    private final long invulnerabilityEndTime = System.currentTimeMillis() + INVULNERABILITY_DURATION_MS;
+    @Instance
+    private static final PacmanInvulnerable INSTANCE = new PacmanInvulnerable();;
 
-    public PacmanInvulnerable() {}
+
+    private PacmanInvulnerable() {}
 
     @Override
     public void handleGhostCollision(Pacman pacman, IAnimated ghost) {
@@ -21,14 +26,20 @@ public class PacmanInvulnerable implements IPacmanState {
     @Override
     public void update(Pacman pacman, long now) {
         // Timer pour l'invulnérabilité
-        if (now >= invulnerabilityEndTime) {
-            pacman.changeState(PacmanVulnerable.getInstance());
+        if (now >= pacman.getInvulnerabilityEndTime()) {
+            pacman.changeState();
         }
     }
-
+    @Instance
+    public static PacmanInvulnerable getInstance() {return INSTANCE;}
 
     //Getter pour le nom du state
     public String getName(){
         return name;
+    }
+
+    @Override
+    public IPacmanState changeState() {
+        return PacmanVulnerable.getInstance();
     }
 }
