@@ -54,7 +54,7 @@ class AnimatedSprite extends Sprite {
     + destroy() : void
 }
 
-interface ISpriteStore {
+interface ISpriteStore <<strategy>> {
     + {static} DEFAULT_SPRITE_SIZE : int
     + {static} DEFAULT_FRAME_RATE : int
 
@@ -66,7 +66,7 @@ interface ISpriteStore {
     + getSpriteSize() : int
 }
 
-class SpriteStore implements ISpriteStore {
+class SpriteStore <<singleton>> implements ISpriteStore {
     - spriteCache : Map<String, Sprite>
     - INSTANCE : SpriteStore {static, final}
 
@@ -132,14 +132,14 @@ interface LabyrintheStrategy {
     {abstract} createMap(height : int, width : int) : gameMap
 }
 
-class MapGenerator implements LabyrintheStrategy{
-    - spriteStore : SpriteStore
-
-    + MapGenerator(spriteStore SpriteStore)
+class MapGenerator <<singleton>> implements LabyrintheStrategy {
+    - INSTANCE : MapGenerator {static, final}
+    - MapGenerator()
+    + {static} getInstance() : MapGenerator
     + createMap(height : int, width : int): GameMap
 }
 
-class MapWallMid implements LabyrintheStrategy{
+class MapWallMid <<decorator>> implements LabyrintheStrategy{
     - strategy LabyrintheStrategy
     - spriteStore SpriteStore
 
@@ -585,7 +585,7 @@ RepresentsTheGhosts --> GhostState
 | Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s) |
 | ---------------------------------------------------- |------------------------|------------|-----------|
 | Définition d'un seul `SpriteStore`                   | Singleton              | Oui        | Lou       |
-| Définition d'une seule instance quand c'est possible |                        |            |           |
+| Définition d'une seule instance quand c'est possible | Singleton              | Oui        | Lou       |
 | Ajout des bonus (préciser lesquels)                  |                        |            |           |
 | Ajout des bonus multiples                            |                        |            |           |
 | Gestion des différents niveaux                       |                        |            |           |

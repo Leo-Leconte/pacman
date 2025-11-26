@@ -1,6 +1,7 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 
 public class PacmanFastVulnerable implements IPacmanState {
 
@@ -8,7 +9,7 @@ public class PacmanFastVulnerable implements IPacmanState {
     // vulnérable ou invulnérable pour pacman
     private static final PacmanFastVulnerable INSTANCE = new PacmanFastVulnerable();
     private static final String name = "fastvulnerable";
-    private static final long SPEED_DURATION_MS = 10000;
+    private static final long SPEED_DURATION_MS = 1000;
 
     //Constructeur vide
     private PacmanFastVulnerable() {}
@@ -37,12 +38,20 @@ public class PacmanFastVulnerable implements IPacmanState {
 
     @Override
     public void update(Pacman pacman, long now) {
-        pacman.setHorizontalSpeed(pacman.getHorizontalSpeed()*1.5);
-        pacman.setVerticalSpeed(pacman.getVerticalSpeed()*1.5);
         // Timer pour l'invulnérabilité
-        if (now >= SPEED_DURATION_MS) {
+        if (now >= SPEED_DURATION_MS + System.currentTimeMillis()) {
             pacman.changeState(PacmanVulnerable.getInstance());
         }
+
+        else if (pacman.getVerticalSpeed() < 0)
+            pacman.setVerticalSpeed(-PacmanGame.DEFAULT_SPEED*1.5);
+        else if (pacman.getVerticalSpeed() > 0)
+            pacman.setVerticalSpeed(PacmanGame.DEFAULT_SPEED*1.5);
+        else if (pacman.getHorizontalSpeed() < 0)
+            pacman.setHorizontalSpeed(-PacmanGame.DEFAULT_SPEED*1.5);
+        else if (pacman.getHorizontalSpeed() > 0)
+            pacman.setHorizontalSpeed(PacmanGame.DEFAULT_SPEED*1.5);
+
     }
 
     //Getter pour le nom du state

@@ -22,11 +22,7 @@ public class OrangeBonus extends AbstractAnimated {
     public void onCollisionWith(IAnimated other) {}
 
     public void onCollisionWithPacman(IAnimated pacman) {
-        onCollisionWithPacman( (Pacman) pacman);
+        ((Pacman) pacman).changeState(PacmanFastVulnerable.getInstance());
         setDestroyed(true); // disparait du jeu
-    }
-
-    public void onCollisionWithPacman(Pacman pacman) {
-        pacman.changeState(PacmanFastVulnerable.getInstance());
     }
 }
