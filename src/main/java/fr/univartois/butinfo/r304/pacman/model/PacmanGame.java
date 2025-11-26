@@ -193,7 +193,7 @@ public final class PacmanGame {
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size();
         final double megaGumProba = 0.008;
-        final double bonusProba = 0.004;
+        final double bonusProba = 0.008;
         int spriteSize = spriteStore.getSpriteSize();
 
         for (Cell cell : emptyCells) {
@@ -206,15 +206,24 @@ public final class PacmanGame {
                 );
                 addAnimated(megagum);
             }
-
-            else if (RANDOM.nextDouble() < bonusProba) { // du coup c'est une bonus
-                IAnimated bonus = new OrangeBonus(
-                        this,
-                        cell.getColumn() * spriteSize,
-                        cell.getRow() * spriteSize,
-                        spriteStore.getSprite("bonus/orange")
-                );
-                addAnimated(bonus);
+            else if (RANDOM.nextDouble() < bonusProba) {
+                if (RANDOM.nextBoolean()) {
+                    IAnimated bonusOrange = new OrangeBonus(
+                            this,
+                            cell.getColumn() * spriteSize,
+                            cell.getRow() * spriteSize,
+                            spriteStore.getSprite("bonus/orange")
+                    );
+                    addAnimated(bonusOrange);
+                } else {
+                    IAnimated bonusCherry = new CherryBonus(
+                            this,
+                            cell.getColumn() * spriteSize,
+                            cell.getRow() * spriteSize,
+                            spriteStore.getSprite("bonus/cherries")
+                    );
+                    addAnimated(bonusCherry);
+                }
             }
             else{ // c'est pas une megagum
                 Pacgum pacgum = new Pacgum(
