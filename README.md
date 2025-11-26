@@ -413,11 +413,11 @@ class Inky implements GhostMoves{
     + move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void
 }
 
-class Pacman extends AbstractAnimated {
+class Pacman extends AbstractAnimated{
     - score : IntegerProperty
     - pv : IntegerProperty
     - currentState : IPacmanState
-    - invulnerabilityEndTime : long
+    - endTime : long
 
     + Pacman(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
     + onStep(now : long) : boolean
@@ -428,6 +428,7 @@ class Pacman extends AbstractAnimated {
     + getPv() : IntegerProperty
     + getGame() : PacmanGame
     + changeState(newState : IPacmanState) : void
+    + getEndTime() : long
     + getPacmanState() : IPacmanState
 }
 
@@ -510,27 +511,45 @@ interface IPacmanState {
 }
 
 class PacmanInvulnerable implements IPacmanState {
-    - name : String
-    - INSTANCE : PacmanInvulnerable
+    - INSTANCE : PacmanInvulnerable <<static>>
+    - name : String <<static>>
+    - INVULNERABILITY_DURATION_MS : long
+    - PacmanInvulnerable()
 
-    + PacmanInvulnerable()
-    +getInstance() : PacmanInvulnerable
+    + getInstance() : PacmanInvulnerable
     + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
     + update(pacman : Pacman, now : long) : void
     + getName() : String
-    + changeState() : IPacmanState
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
 }
 
-class PacmanVulnerable implements IPacmanState {
-    - INSTANCE : PacmanVulnerable
-    - name : String
+class PacmanVulnerable implements IPacmanState{
+    - INSTANCE : PacmanVulnerable <<static>>
+    - name : String <<static>>
 
-    + PacmanVulnerable()
+    - PacmanVulnerable()
     + getInstance() : PacmanVulnerable
     + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
     + update(pacman : Pacman, now : long) : void
     + getName() : String
-    + changeState() : IPacmanState
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
+}
+
+class PacmanFastVulnerable implements IPacmanState{
+    - INSTANCE : PacmanFastVulnerable <<static>>
+    - name : String <<static>>
+    - SPEED_DURATION_MS : long <<static>>
+
+    - PacmanFastVulnerable()
+
+    + getInstance() : PacmanFastVulnerable
+    + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
+    + update(pacman : Pacman, now : long) : void
+    + getName() : String
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
 }
 
 class MegaPacGum extends AbstractAnimated {
@@ -583,10 +602,12 @@ RepresentsTheGhosts --> GhostState
 ### Jalon n°4 - TP n°6
 
 | Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s) |
-| ---------------------------------------------------- |------------------------|------------|-----------|
+|------------------------------------------------------|------------------------|------------|-----------|
 | Définition d'un seul `SpriteStore`                   | Singleton              | Oui        | Lou       |
 | Définition d'une seule instance quand c'est possible | Singleton              | Oui        | Lou       |
-| Ajout des bonus (préciser lesquels)                  |                        |            |           |
+| Ajout des bonus orange (speedboost)                  | State                  | Oui        | Nahel     |
+| Ajout des bonus cherry (invulnerable pacman)         | State                  |            | Lou       |
+| Ajout des bonus clé (break les murs)                 | State                  |            | Maxence   |
 | Ajout des bonus multiples                            |                        |            |           |
 | Gestion des différents niveaux                       |                        |            |           |
 
