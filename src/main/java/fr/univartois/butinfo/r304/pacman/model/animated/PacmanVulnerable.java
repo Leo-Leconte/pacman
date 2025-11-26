@@ -57,4 +57,9 @@ public final class PacmanVulnerable implements IPacmanState {
     public IPacmanState changeState(IPacmanState ps) {
         return ps;
     }
+
+    @Override
+    public long timer() {
+        return 0;
+    }
 }

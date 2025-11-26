@@ -21,4 +21,6 @@ public interface IPacmanState {
     String getName();
 
     IPacmanState changeState(IPacmanState ps);
+
+    long timer();
 }

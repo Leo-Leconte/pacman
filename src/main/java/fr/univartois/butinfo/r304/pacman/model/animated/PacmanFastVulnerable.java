@@ -54,4 +54,9 @@ public class PacmanFastVulnerable implements IPacmanState {
     public IPacmanState changeState(IPacmanState ps) {
         return ps;
     }
+
+    @Override
+    public long timer() {
+        return System.currentTimeMillis() + SPEED_DURATION_MS;
+    }
 }
