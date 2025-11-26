@@ -9,7 +9,7 @@ public class PacmanFastVulnerable implements IPacmanState {
     // vulnérable ou invulnérable pour pacman
     private static final PacmanFastVulnerable INSTANCE = new PacmanFastVulnerable();
     private static final String name = "fastvulnerable";
-    private static final long SPEED_DURATION_MS = 1000;
+    private static final long SPEED_DURATION_MS = 10000;
 
     //Constructeur vide
     private PacmanFastVulnerable() {}
@@ -39,7 +39,7 @@ public class PacmanFastVulnerable implements IPacmanState {
     @Override
     public void update(Pacman pacman, long now) {
         // Timer pour l'invulnérabilité
-        if (now >= SPEED_DURATION_MS + System.currentTimeMillis()) {
+        if (now >= pacman.getEndTime()) {
             pacman.changeState(PacmanVulnerable.getInstance());
         }
 
