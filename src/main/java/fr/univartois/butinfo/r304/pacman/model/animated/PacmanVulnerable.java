@@ -40,7 +40,7 @@ public final class PacmanVulnerable implements IPacmanState {
         }
 
         //On change de state et pacman devient invulnérable
-        pacman.changeState();
+        pacman.changeState(PacmanInvulnerable.getInstance());
     }
 
     @Override
@@ -54,7 +54,7 @@ public final class PacmanVulnerable implements IPacmanState {
     }
 
     @Override
-    public IPacmanState changeState() {
-        return PacmanInvulnerable.getInstance();
+    public IPacmanState changeState(IPacmanState ps) {
+        return ps;
     }
 }

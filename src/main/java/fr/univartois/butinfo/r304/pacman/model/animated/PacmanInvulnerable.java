@@ -27,7 +27,7 @@ public final class PacmanInvulnerable implements IPacmanState {
     public void update(Pacman pacman, long now) {
         // Timer pour l'invulnérabilité
         if (now >= pacman.getInvulnerabilityEndTime()) {
-            pacman.changeState();
+            pacman.changeState(PacmanVulnerable.getInstance());
         }
     }
     @Instance
@@ -39,7 +39,7 @@ public final class PacmanInvulnerable implements IPacmanState {
     }
 
     @Override
-    public IPacmanState changeState() {
-        return PacmanVulnerable.getInstance();
+    public IPacmanState changeState(IPacmanState ps) {
+        return ps;
     }
 }

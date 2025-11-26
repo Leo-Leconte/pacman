@@ -20,5 +20,5 @@ public interface IPacmanState {
     //Getter pour le nom du state
     String getName();
 
-    IPacmanState changeState();
+    IPacmanState changeState(IPacmanState ps);
 }
