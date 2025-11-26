@@ -14,7 +14,7 @@ public final class PacmanInvulnerable implements IPacmanState {
 
     @Instance
     private static final PacmanInvulnerable INSTANCE = new PacmanInvulnerable();;
-    private final long INVULNERABILITY_DURATION_MS = 2000;
+    private final long INVULNERABILITY_DURATION_MS = 3000;
 
 
     private PacmanInvulnerable() {}
