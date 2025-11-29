@@ -576,6 +576,26 @@ class CherryBonus extends AbstractAnimated {
     + onCollisionWithPacman(pacman : IAnimated) : void
 }
 
+class SuperBonus extends AbstractAnimated {
+    + SuperBonus(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
+    + onCollisionWith(other : IAnimated) : void
+    + onCollisionWithPacman(pacman : IAnimated) : void
+}
+
+class PacmanSuperBonus implements IPacmanState {
+    - INSTANCE : PacmanSuperBonus {static, final}
+    - name : String {static, final}
+    - DURATION_MS : long {static, final}
+    
+    - PacmanSuperBonus()
+    + {static} getInstance() : PacmanSuperBonus
+    + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
+    + update(pacman : Pacman, now : long) : void
+    + getName() : String
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
+}
+
 
 ```
 
@@ -624,7 +644,7 @@ class CherryBonus extends AbstractAnimated {
 | Ajout des bonus orange (speedboost)                  | State                  | Oui        | Nahel     |
 | Ajout des bonus cherry (invulnerable pacman)         | State                  |            | Lou       |
 | Ajout des bonus clé (break les murs)                 | State                  |            | Maxence   |
-| Ajout des bonus multiples                            |                        |            |           |
+| Ajout des bonus multiples                            | State                  | Oui        | Nahel     |
 | Gestion des différents niveaux                       |                        |            |           |
 
 
