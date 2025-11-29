@@ -1,0 +1,24 @@
+package fr.univartois.butinfo.r304.pacman.model.animated;
+
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.view.Sprite;
+
+public class SuperBonus extends AbstractAnimated {
+
+    public SuperBonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+        super(game, xPosition, yPosition, sprite);
+    }
+
+    @Override
+    public void onCollisionWith(IAnimated other) {
+    }
+
+    @Override
+    public void onCollisionWithPacman(IAnimated pacman) {
+        ((Pacman) pacman).changeState(PacmanSuperBonus.getInstance());
+
+        setDestroyed(true);
+        game.bonusEaten(this);
+    }
+}
