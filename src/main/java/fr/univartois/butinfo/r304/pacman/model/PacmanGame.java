@@ -269,6 +269,11 @@ public final class PacmanGame {
         }
     }
 
+    public void bonusEaten(IAnimated bonus) {
+        nbGums--;
+        removeAnimated(bonus);
+    }
+
     public void playerIsDead() {
         // Changement : Appel de endGame avec isWin=false
         endGame("YOU HAVE BEEN KILLED!", false);

@@ -2,6 +2,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -10,11 +11,12 @@ public class Pacman extends AbstractAnimated{
 
     private IntegerProperty score, pv;
     private IPacmanState currentState;
+    private long endTime = 0;
 
     public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
         score = new SimpleIntegerProperty(0);
-        pv = new SimpleIntegerProperty(3);
+        pv = new SimpleIntegerProperty(10);
 
         //On initialise Pacman à vulnérable
         this.currentState = PacmanVulnerable.getInstance();
@@ -24,6 +26,7 @@ public class Pacman extends AbstractAnimated{
     public boolean onStep(long now) {
         //On update le state actuel
         currentState.update(this, System.currentTimeMillis());
+        currentState.destroyWall(this, game.getMap(), game);
         return super.onStep(now);
     }
 
@@ -50,7 +53,18 @@ public class Pacman extends AbstractAnimated{
     public PacmanGame getGame() {return game;}
 
     //Switch state
-    public void changeState(IPacmanState newState) {this.currentState = newState;}
+    public void changeState(IPacmanState newState) {
+        currentState.changeState(newState);
+
+        endTime= newState.timer();
+
+        currentState = newState;
+    }
+
+    // Getter pour le temps de fin
+    public long getEndTime() {
+        return endTime;
+    }
 
     //Getter pacmanState
     public IPacmanState getPacmanState() {return currentState;}
