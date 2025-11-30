@@ -43,8 +43,6 @@ public final class PacmanGame {
     private Pacman player;
     private final int nbGhosts = 4;
     private int nbGums;
-    private int nbMegaGums;
-    private int nbBonus;
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
     private final List<RepresentsTheGhosts> ghosts = new CopyOnWriteArrayList<>();
@@ -194,9 +192,9 @@ public final class PacmanGame {
         // et maintenant aussi mega pac gums ehe
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size();
-        nbMegaGums = 0;
         final double megaGumProba = 0.008;
-        final double bonusProba = 0.004;
+        final double bonusProba = 0.008;
+        final double superBonusProba = 0.004;
         int spriteSize = spriteStore.getSpriteSize();
 
         for (Cell cell : emptyCells) {
@@ -208,18 +206,34 @@ public final class PacmanGame {
                         spriteStore.getSprite("megagum")
                 );
                 addAnimated(megagum);
-                nbMegaGums++;
             }
-
-            else if (RANDOM.nextDouble() < bonusProba) { // du coup c'est une bonus
-                IAnimated bonus = new OrangeBonus(
+            else if (RANDOM.nextDouble() < superBonusProba) {
+                IAnimated superBonus = new SuperBonus(
                         this,
                         cell.getColumn() * spriteSize,
                         cell.getRow() * spriteSize,
-                        spriteStore.getSprite("bonus/orange")
+                        spriteStore.getSprite("bonus/bell")
                 );
-                addAnimated(bonus);
-                nbBonus++;
+                addAnimated(superBonus);
+            }
+            else if (RANDOM.nextDouble() < bonusProba) {
+                if (RANDOM.nextBoolean()) {
+                    IAnimated bonusOrange = new OrangeBonus(
+                            this,
+                            cell.getColumn() * spriteSize,
+                            cell.getRow() * spriteSize,
+                            spriteStore.getSprite("bonus/orange")
+                    );
+                    addAnimated(bonusOrange);
+                } else {
+                    IAnimated bonusCherry = new CherryBonus(
+                            this,
+                            cell.getColumn() * spriteSize,
+                            cell.getRow() * spriteSize,
+                            spriteStore.getSprite("bonus/cherries")
+                    );
+                    addAnimated(bonusCherry);
+                }
             }
             else if (RANDOM.nextDouble() < bonusProba) { // du coup c'est une bonus
                 IAnimated bonus = new KeyBonus(
@@ -344,7 +358,7 @@ public final class PacmanGame {
     }
 
     public void bonusEaten(IAnimated bonus) {
-        nbBonus--;
+        nbGums--;
         removeAnimated(bonus);
     }
 

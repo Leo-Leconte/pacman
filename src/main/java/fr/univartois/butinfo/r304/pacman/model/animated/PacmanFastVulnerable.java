@@ -3,11 +3,18 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.dpprocessor.designpatterns.singleton.Instance;
+import fr.univartois.dpprocessor.designpatterns.singleton.SingletonDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
 
-public class PacmanFastVulnerable implements IPacmanState {
+@StateDesignPattern(state = IPacmanState.class, participant = StateParticipant.IMPLEMENTATION)
+@SingletonDesignPattern
+public final class PacmanFastVulnerable implements IPacmanState {
 
     // On utilise un Singleton car dans tout les cas il n'y a qu'une seul instance d'état
     // vulnérable ou invulnérable pour pacman
+    @Instance
     private static final PacmanFastVulnerable INSTANCE = new PacmanFastVulnerable();
     private static final String name = "fastvulnerable";
     private static final long SPEED_DURATION_MS = 10000;
@@ -16,6 +23,7 @@ public class PacmanFastVulnerable implements IPacmanState {
     private PacmanFastVulnerable() {}
 
     //Getter pour l'instance
+    @Instance
     public static PacmanFastVulnerable getInstance() {
         return INSTANCE;
     }
