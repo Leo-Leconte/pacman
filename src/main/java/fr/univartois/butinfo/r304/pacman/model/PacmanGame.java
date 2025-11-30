@@ -36,11 +36,14 @@ public final class PacmanGame {
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
     private IPacmanController controller;
 
+    // Changement : Nouvelle variable pour suivre si l'animation a démarré dans le niveau actuel
+    private boolean animationStarted = false;
+
     // ATTRIBUT RÉINTRODUIT pour satisfaire le processeur d'annotations
     private LabyrintheStrategy mapGenerator;
 
-    // ATTRIBUT DE LA FACTORY
-    private LevelFactory levelFactory=new HardLevelFactory();
+    // ATTRIBUT DE LA FACTORY - Initialisation sur le niveau Facile par défaut
+    private LevelFactory levelFactory = new EasyLevelFactory();
 
     public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore) {
         this.width = gameWidth;
@@ -57,9 +60,14 @@ public final class PacmanGame {
         this.mapGenerator = mapGenerator;
     }
 
-    // NOUVELLE MÉTHODE POUR DÉFINIR LA FACTORY DE NIVEAU
+    // MÉTHODE POUR DÉFINIR LA FACTORY DE NIVEAU (utilisée par la classe principale pour changer de niveau)
     public void setLevelFactory(LevelFactory levelFactory) {
         this.levelFactory = levelFactory;
+    }
+
+    // NOUVELLE MÉTHODE POUR RÉCUPÉRER LA FACTORY ACTUELLE (utile pour la classe principale)
+    public LevelFactory getLevelFactory() {
+        return levelFactory;
     }
 
     public ISpriteStore getSpriteStore() {
@@ -75,7 +83,6 @@ public final class PacmanGame {
     }
 
     public void prepare() {
-        // Vérification cruciale pour l'erreur d'exécution
         if (levelFactory == null) {
             throw new IllegalStateException("LevelFactory must be set before preparing the game.");
         }
@@ -94,6 +101,12 @@ public final class PacmanGame {
         prepare();
         createAnimated();
         initStatistics();
+        // Changement : L'animation ne démarre plus ici.
+        animationStarted = false; // Réinitialiser l'état au début d'un niveau
+    }
+
+    // Nouvelle méthode pour démarrer explicitement l'animation
+    public void startGameAnimation() {
         animation.start();
     }
 
@@ -147,24 +160,44 @@ public final class PacmanGame {
 
     public void moveUp() {
         stopMoving();
+        // Changement : Lancer l'animation au premier mouvement
+        if (!animationStarted) {
+            startGameAnimation();
+            animationStarted = true;
+        }
         player.setVerticalSpeed(-DEFAULT_SPEED);
         player.setRotate(270);
     }
 
     public void moveRight() {
         stopMoving();
+        // Changement : Lancer l'animation au premier mouvement
+        if (!animationStarted) {
+            startGameAnimation();
+            animationStarted = true;
+        }
         player.setHorizontalSpeed(DEFAULT_SPEED);
         player.setRotate(0);
     }
 
     public void moveDown() {
         stopMoving();
+        // Changement : Lancer l'animation au premier mouvement
+        if (!animationStarted) {
+            startGameAnimation();
+            animationStarted = true;
+        }
         player.setVerticalSpeed(DEFAULT_SPEED);
         player.setRotate(90);
     }
 
     public void moveLeft() {
         stopMoving();
+        // Changement : Lancer l'animation au premier mouvement
+        if (!animationStarted) {
+            startGameAnimation();
+            animationStarted = true;
+        }
         player.setHorizontalSpeed(-DEFAULT_SPEED);
         player.setRotate(180);
     }
@@ -186,7 +219,7 @@ public final class PacmanGame {
         return gameMap.getAt(row, column);
     }
 
-    // MÉTHODES DE GESTION DES ANIMÉS (Corrige les erreurs de résolution)
+    // MÉTHODES DE GESTION DES ANIMÉS
     public void addMoving(IAnimated object) {
         movingObjects.add(object);
         addAnimated(object);
@@ -224,7 +257,8 @@ public final class PacmanGame {
         removeAnimated(gum);
 
         if (nbGums <= 0 && nbMegaGums <= 0) {
-            gameOver("YOU WIN!");
+            // Changement : Appel de endGame avec isWin=true
+            endGame("YOU WIN!", true);
         }
     }
 
@@ -236,12 +270,38 @@ public final class PacmanGame {
     }
 
     public void playerIsDead() {
-        gameOver("YOU HAVE BEEN KILLED!");
+        // Changement : Appel de endGame avec isWin=false
+        endGame("YOU HAVE BEEN KILLED!", false);
     }
 
-    private void gameOver(String message) {
+    // Changement : Renommage de gameOver en endGame et ajout du paramètre isWin
+    private void endGame(String message, boolean isWin) {
         animation.stop();
         controller.gameOver(message);
+
+        // Logique que je devais ajouter du coup
+        if (isWin) {
+            nextLevel();
+        }
+    }
+
+    // Nouvelle méthode pour gérer la progression au niveau suivant
+    private void nextLevel() {
+        if (levelFactory instanceof EasyLevelFactory) {
+            // Passage du niveau Facile au niveau Difficile
+            setLevelFactory(new HardLevelFactory());
+            // Changement : On appelle prepare/createAnimated/initStatistics mais plus start
+            prepare();
+            createAnimated();
+            initStatistics();
+            // Le jeu est donc en pause, l'utilisateur doit donner une direction pour redémarrer l'animation.
+            controller.gameOver("LEVEL 2: HARD MODE!"); // Afficher le message du nouveau niveau
+
+        } else if (levelFactory instanceof HardLevelFactory) {
+            // Le niveau difficile est le dernier niveau. Fin du jeu.
+            controller.gameOver("CONGRATULATIONS! YOU BEAT THE GAME!");
+        }
+        // else: Si d'autres niveaux existent, la logique serait ajoutée ici.
     }
 
     public Pacman getPacman() {
