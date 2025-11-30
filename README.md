@@ -155,6 +155,14 @@ class MapWallMidHarder implements LabyrintheStrategy{
     + createMap (height : int, width : int) : GameMap
 }
 
+class MapHarder implements LabyrintheStrategy {
+    - strategy LabyrintheStrategy
+    - spriteStore SpriteStore
+
+    + MapHarder(strategy : LabyrintheStrategy, spriteStore SpriteStore)
+    + createMap (height : int, width : int) : GameMap
+}
+
 
 GameMap *-- "*" Cell
 
