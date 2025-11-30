@@ -507,6 +507,7 @@ interface IPacmanState {
     + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
     + update(pacman : Pacman, now : long) : void
     + getName() : String
+    + timer() : long
     + changeState() : IPacmanState
 }
 
@@ -522,6 +523,7 @@ class PacmanInvulnerable implements IPacmanState {
     + getName() : String
     + changeState(ps : IPacmanState) : IPacmanState
     + timer() : long
+    + destroyWall(pacman : Pacman, gameMap : GameMap, game : PacmanGame) : void
 }
 
 class PacmanVulnerable implements IPacmanState{
@@ -535,6 +537,21 @@ class PacmanVulnerable implements IPacmanState{
     + getName() : String
     + changeState(ps : IPacmanState) : IPacmanState
     + timer() : long
+    + destroyWall(pacman : Pacman, gameMap : GameMap, game : PacmanGame) : void
+}
+
+class PacmanWallBreaker implements IPacmanState {
+    - INSTANCE : PacmanWallBreaker {static, final}
+    - WALL_BREAKER_DURATION : long
+    - name : String
+
+    + {static} getInstance() : PacmanWallBreaker
+    + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
+    + update(pacman : Pacman, now : long) : void
+    + getName() : String
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
+    + destroyWall(pacman : Pacman, gameMap : GameMap, game : PacmanGame) : void
 }
 
 class PacmanFastVulnerable implements IPacmanState{
@@ -550,6 +567,7 @@ class PacmanFastVulnerable implements IPacmanState{
     + getName() : String
     + changeState(ps : IPacmanState) : IPacmanState
     + timer() : long
+    + destroyWall(pacman : Pacman, gameMap : GameMap, game : PacmanGame) : void
 }
 
 class MegaPacGum extends AbstractAnimated {
@@ -643,7 +661,7 @@ class PacmanSuperBonus implements IPacmanState {
 | Définition d'une seule instance quand c'est possible | Singleton              | Oui        | Lou       |
 | Ajout des bonus orange (speedboost)                  | State                  | Oui        | Nahel     |
 | Ajout des bonus cherry (invulnerable pacman)         | State                  |            | Lou       |
-| Ajout des bonus clé (break les murs)                 | State                  |            | Maxence   |
+| Ajout des bonus clé (break les murs)                 | State                  | Oui        | Maxence   |
 | Ajout des bonus multiples                            | State                  | Oui        | Nahel     |
 | Gestion des différents niveaux                       |                        |            |           |
 

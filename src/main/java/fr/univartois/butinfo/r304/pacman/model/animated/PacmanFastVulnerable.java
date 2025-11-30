@@ -2,6 +2,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.dpprocessor.designpatterns.singleton.Instance;
 import fr.univartois.dpprocessor.designpatterns.singleton.SingletonDesignPattern;
 import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
@@ -75,5 +76,10 @@ public final class PacmanFastVulnerable implements IPacmanState {
     @Override
     public long timer() {
         return System.currentTimeMillis() + SPEED_DURATION_MS;
+    }
+
+    @Override
+    public void destroyWall(Pacman pacman, GameMap gameMap, PacmanGame game) {
+        //Rien à faire ici
     }
 }
