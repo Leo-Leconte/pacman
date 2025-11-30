@@ -12,7 +12,7 @@ import java.util.List;
 
 public class HardLevelFactory implements LevelFactory{
 
-    // Utilisation d'un décorateur spécifique pour la carte Difficile
+    // ✅ CORRECTION : Utilisation de MapWallMidHarder pour le niveau 2
     private final LabyrintheStrategy baseMapStrategy = new MapWallMidHarder(
             new MapWallMid(
                     MapGenerator.getInstance(),
@@ -38,13 +38,13 @@ public class HardLevelFactory implements LevelFactory{
 
     @Override
     public List<IAnimated> createGhosts(PacmanGame game) {
-        List<IAnimated> ghosts = new ArrayList<>();
+        List<RepresentsTheGhosts> ghosts = new ArrayList<>();
         ISpriteStore spriteStore = game.getSpriteStore();
 
-        // Vitesse des fantômes AUGMENTÉE pour la difficulté (ex: 110% de la vitesse standard)
+        // Vitesse des fantômes AUGMENTÉE
         double speed = PacmanGame.DEFAULT_SPEED * 1.1;
 
-        // --- Création de Blinky (rouge)
+        // ... Logique de création des fantômes
         Blinky blinkyMove = new Blinky();
         RepresentsTheGhosts blinky = new RepresentsTheGhosts(game, 0, 0,
                 spriteStore.getSprite("ghosts/red/1", "ghosts/red/2", "ghosts/red/3", "ghosts/red/4", "ghosts/red/5", "ghosts/red/6", "ghosts/red/7", "ghosts/red/8"),
@@ -52,7 +52,6 @@ public class HardLevelFactory implements LevelFactory{
         blinky.setHorizontalSpeed(speed);
         ghosts.add(blinky);
 
-        // --- Création de Inky (bleu), lié à Blinky
         Inky inkyMove = new Inky();
         inkyMove.setBlinky(blinky);
         RepresentsTheGhosts inky = new RepresentsTheGhosts(game, 0, 0,
@@ -61,11 +60,12 @@ public class HardLevelFactory implements LevelFactory{
         inky.setHorizontalSpeed(speed);
         ghosts.add(inky);
 
-        // --- Création des deux autres fantômes (Pinky et Clyde)
         GhostMoves moveStrategy;
         RepresentsTheGhosts.EColor[] remainingColors = {
-                RepresentsTheGhosts.EColor.PINK, RepresentsTheGhosts.EColor.ORANGE
+                RepresentsTheGhosts.EColor.PINK,
+                RepresentsTheGhosts.EColor.ORANGE
         };
+
         for (RepresentsTheGhosts.EColor color : remainingColors) {
             String colorPath = "ghosts/" + color.name().toLowerCase();
             moveStrategy = switch (color) {
@@ -80,7 +80,7 @@ public class HardLevelFactory implements LevelFactory{
             ghost.setHorizontalSpeed(speed);
             ghosts.add(ghost);
         }
-        return ghosts;
+        return (List<IAnimated>) (List<?>) ghosts;
     }
 
     @Override
@@ -88,24 +88,33 @@ public class HardLevelFactory implements LevelFactory{
         List<IAnimated> gums = new ArrayList<>();
         List<Cell> emptyCells = map.getEmptyCells();
 
-        // Probabilité des Mega-Gums RÉDUITE (rend la "super-puissance" plus rare)
-        final double megaGumProba = 0.005; // 0.8% -> 0.5% (Exemple)
-
-        // Probabilité des Pac-Gums NORMALE RÉDUITE (pour un jeu plus long et moins de points)
-        final double pacGumProba = 0.3; // 100% -> 30% des cases vides contiennent un pac-gum (Exemple)
-
+        // Probabilités du niveau Difficile
+        final double megaGumProba = 0.005;
+        final double bonusProba = 0.008;
+        final double superBonusProba = 0.004;
         int spriteSize = game.getSpriteStore().getSpriteSize();
 
         for (Cell cell : emptyCells) {
             int x = cell.getColumn() * spriteSize;
             int y = cell.getRow() * spriteSize;
 
-            // 1. On tente d'abord de placer un Mega-Gum
             if (PacmanGame.RANDOM.nextDouble() < megaGumProba) {
                 gums.add(new MegaPacGum(game, x, y, game.getSpriteStore().getSprite("megagum")));
-
-                // 2. Si pas de Mega-Gum, on tente de placer un Pac-Gum (seulement sur 30% des cases restantes)
-            } else if (PacmanGame.RANDOM.nextDouble() < pacGumProba) {
+            }
+            else if (PacmanGame.RANDOM.nextDouble() < superBonusProba) {
+                gums.add(new SuperBonus(game, x, y, game.getSpriteStore().getSprite("bonus/bell")));
+            }
+            else if (PacmanGame.RANDOM.nextDouble() < bonusProba) {
+                if (PacmanGame.RANDOM.nextBoolean()) {
+                    gums.add(new OrangeBonus(game, x, y, game.getSpriteStore().getSprite("bonus/orange")));
+                } else {
+                    gums.add(new CherryBonus(game, x, y, game.getSpriteStore().getSprite("bonus/cherries")));
+                }
+            }
+            else if (PacmanGame.RANDOM.nextDouble() < bonusProba) {
+                gums.add(new KeyBonus(game, x, y, game.getSpriteStore().getSprite("bonus/key")));
+            }
+            else{
                 gums.add(new Pacgum(game, x, y, game.getSpriteStore().getSprite("pacgum")));
             }
         }

@@ -2,6 +2,7 @@ package fr.univartois.butinfo.r304.pacman.model.level;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
@@ -35,11 +36,11 @@ public class EasyLevelFactory implements LevelFactory {
 
     @Override
     public List<IAnimated> createGhosts(PacmanGame game) {
-        List<IAnimated> ghosts = new ArrayList<>();
+        List<RepresentsTheGhosts> ghosts = new ArrayList<>();
         ISpriteStore spriteStore = game.getSpriteStore();
         double speed = PacmanGame.DEFAULT_SPEED * 0.8;
 
-        // --- Création de Blinky (rouge)
+        // Logique de création de Blinky, Inky, Pinky et Clyde...
         Blinky blinkyMove = new Blinky();
         RepresentsTheGhosts blinky = new RepresentsTheGhosts(game, 0, 0,
                 spriteStore.getSprite("ghosts/red/1", "ghosts/red/2", "ghosts/red/3", "ghosts/red/4", "ghosts/red/5", "ghosts/red/6", "ghosts/red/7", "ghosts/red/8"),
@@ -47,7 +48,6 @@ public class EasyLevelFactory implements LevelFactory {
         blinky.setHorizontalSpeed(speed);
         ghosts.add(blinky);
 
-        // --- Création de Inky (bleu), lié à Blinky
         Inky inkyMove = new Inky();
         inkyMove.setBlinky(blinky);
         RepresentsTheGhosts inky = new RepresentsTheGhosts(game, 0, 0,
@@ -56,11 +56,12 @@ public class EasyLevelFactory implements LevelFactory {
         inky.setHorizontalSpeed(speed);
         ghosts.add(inky);
 
-        // --- Création des deux autres fantômes (Pinky et Clyde)
         GhostMoves moveStrategy;
         RepresentsTheGhosts.EColor[] remainingColors = {
-                RepresentsTheGhosts.EColor.PINK, RepresentsTheGhosts.EColor.ORANGE
+                RepresentsTheGhosts.EColor.PINK,
+                RepresentsTheGhosts.EColor.ORANGE
         };
+
         for (RepresentsTheGhosts.EColor color : remainingColors) {
             String colorPath = "ghosts/" + color.name().toLowerCase();
             moveStrategy = switch (color) {
@@ -75,22 +76,40 @@ public class EasyLevelFactory implements LevelFactory {
             ghost.setHorizontalSpeed(speed);
             ghosts.add(ghost);
         }
-        return ghosts;
+        return (List<IAnimated>) (List<?>) ghosts;
     }
 
     @Override
     public List<IAnimated> createGums(PacmanGame game, GameMap map) {
         List<IAnimated> gums = new ArrayList<>();
         List<Cell> emptyCells = map.getEmptyCells();
+
         final double megaGumProba = 0.008;
+        final double bonusProba = 0.008;
+        final double superBonusProba = 0.004;
         int spriteSize = game.getSpriteStore().getSpriteSize();
 
         for (Cell cell : emptyCells) {
             int x = cell.getColumn() * spriteSize;
             int y = cell.getRow() * spriteSize;
+
             if (PacmanGame.RANDOM.nextDouble() < megaGumProba) {
                 gums.add(new MegaPacGum(game, x, y, game.getSpriteStore().getSprite("megagum")));
-            } else {
+            }
+            else if (PacmanGame.RANDOM.nextDouble() < superBonusProba) {
+                gums.add(new SuperBonus(game, x, y, game.getSpriteStore().getSprite("bonus/bell")));
+            }
+            else if (PacmanGame.RANDOM.nextDouble() < bonusProba) {
+                if (PacmanGame.RANDOM.nextBoolean()) {
+                    gums.add(new OrangeBonus(game, x, y, game.getSpriteStore().getSprite("bonus/orange")));
+                } else {
+                    gums.add(new CherryBonus(game, x, y, game.getSpriteStore().getSprite("bonus/cherries")));
+                }
+            }
+            else if (PacmanGame.RANDOM.nextDouble() < bonusProba) {
+                gums.add(new KeyBonus(game, x, y, game.getSpriteStore().getSprite("bonus/key")));
+            }
+            else{
                 gums.add(new Pacgum(game, x, y, game.getSpriteStore().getSprite("pacgum")));
             }
         }

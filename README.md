@@ -147,7 +147,7 @@ class MapWallMid <<decorator>> implements LabyrintheStrategy{
     + createMap (height : int, width : int) : GameMap
 }
 
-class MapWallMidHarder implements LabyrintheStrategy{
+class MapWallMidHarder <<decorator>> implements LabyrintheStrategy{
     - strategy LabyrintheStrategy
     - spriteStore SpriteStore
 
@@ -155,7 +155,7 @@ class MapWallMidHarder implements LabyrintheStrategy{
     + createMap (height : int, width : int) : GameMap
 }
 
-class MapHarder implements LabyrintheStrategy {
+class MapHarder <<decorator>> implements LabyrintheStrategy {
     - strategy LabyrintheStrategy
     - spriteStore SpriteStore
 
@@ -171,6 +171,41 @@ Cell o-- "1" Sprite
 
 Wall o-- "1" Sprite
 
+' --------------------------------- '
+' Design Pattern: Abstract Factory (Niveaux) '
+' --------------------------------- '
+
+interface LevelFactory <<Abstract Factory>> {
+    + {abstract} createMap(height : int, width : int) : GameMap
+    + {abstract} createPacman(game : PacmanGame) : IAnimated
+    + {abstract} createGhosts(game : PacmanGame) : List<IAnimated>
+    + {abstract} createGums(game : PacmanGame, map : GameMap) : List<IAnimated>
+}
+
+class EasyLevelFactory implements LevelFactory {
+    - baseMapStrategy : LabyrintheStrategy
+    + createMap(height : int, width : int) : GameMap
+}
+
+class HardLevelFactory implements LevelFactory {
+    - baseMapStrategy : LabyrintheStrategy
+    + createMap(height : int, width : int) : GameMap
+}
+
+class ExpertLevelFactory implements LevelFactory {
+    - baseMapStrategy : LabyrintheStrategy
+    + createMap(height : int, width : int) : GameMap
+}
+
+LevelFactory <|.. EasyLevelFactory
+LevelFactory <|.. HardLevelFactory
+LevelFactory <|.. ExpertLevelFactory
+
+EasyLevelFactory o-- "1" LabyrintheStrategy : << utilise >>
+HardLevelFactory o-- "1" LabyrintheStrategy : << utilise >>
+ExpertLevelFactory o-- "1" LabyrintheStrategy : << utilise >>
+
+
 ' -------------------- '
 ' Gestion de la partie '
 ' -------------------- '
@@ -185,14 +220,18 @@ class PacmanGame {
     - player : Pacman
     - nbGhosts : int
     - nbGums : int
+    - nbMegaGums : int <<nouveau>>
     - movingObjects : List<IAnimated>
     - animatedObjects : List<IAnimated>
     - animation : AnimationTimer
     - controller : IPacmanController
     - mapGenerator : LabyrintheStrategy
+    - levelFactory : LevelFactory <<nouveau>>
 
     + PacmanGame(gameWidth : int, gameHeight : int, spriteStore : ISpriteStore)
     + setController(controller : IPacmanController) : void
+    + setLevelFactory(levelFactory : LevelFactory) : void <<nouveau>>
+    + getLevelFactory() : LevelFactory <<nouveau>>
     + getSpriteStore() : ISpriteStore
     + getWidth() : int
     + getHeight() : int
@@ -214,8 +253,10 @@ class PacmanGame {
     + removeAnimated(object : IAnimated) : void
     - clearAnimated() : void
     + pacGumEaten(gum : IAnimated) : void
+    + megaGumEaten(megaGum : IAnimated) : void <<nouveau>>
     + playerIsDead() : void
-    - gameOver(message : String) : void
+    - endGame(message : String, isWin : boolean) : void <<modifié>>
+    - nextLevel() : void <<nouveau>>
     + setMapGenerator(mapGenerator : LabyrintheStrategy) : void
     + getPacman() : Pacman
     + getMap() : GameMap
@@ -275,6 +316,7 @@ class GameAnimation {
 
 PacmanGame o-- "1" ISpriteStore
 PacmanGame o-- "1" GameMap
+PacmanGame o-- "1" LevelFactory : << gère l'état (State) >>
 PacmanGame o-- "*" IAnimated
 PacmanGame o-- "1" GameAnimation
 PacmanGame o-- "1" IPacmanController
@@ -452,8 +494,6 @@ class Pacgum extends AbstractAnimated{
     + getPv() : IntegerProperty
 }
 
-PacmanGame o-- "1" LabyrintheStrategy
-RepresentsTheGhosts o-- "1" GhostMoves
 RepresentsTheGhosts --> EColor
 
 interface GhostState {
@@ -622,7 +662,6 @@ class PacmanSuperBonus implements IPacmanState {
     + timer() : long
 }
 
-
 ```
 
 ## Tâches réalisées
@@ -671,7 +710,7 @@ class PacmanSuperBonus implements IPacmanState {
 | Ajout des bonus cherry (invulnerable pacman)         | State                  |            | Lou       |
 | Ajout des bonus clé (break les murs)                 | State                  | Oui        | Maxence   |
 | Ajout des bonus multiples                            | State                  | Oui        | Nahel     |
-| Gestion des différents niveaux                       |                        |            |           |
+| Gestion des différents niveaux                       | AbstractFactory        | Oui        | Léo       |
 
 
 ### Jalon n°5 - TP n°7
