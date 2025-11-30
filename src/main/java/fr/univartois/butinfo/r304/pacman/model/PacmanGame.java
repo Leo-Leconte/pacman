@@ -1,32 +1,18 @@
-/**
- * Ce logiciel est distribué à des fins éducatives.
- *
- * Il est fourni "tel quel", sans garantie d'aucune sorte, explicite
- * ou implicite, notamment sans garantie de qualité marchande, d'adéquation
- * à un usage particulier et d'absence de contrefaçon.
- * En aucun cas, les auteurs ou titulaires du droit d'auteur ne seront
- * responsables de tout dommage, réclamation ou autre responsabilité, que ce
- * soit dans le cadre d'un contrat, d'un délit ou autre, en provenance de,
- * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
- * d'autres éléments du logiciel.
- *
- * (c) 2022-2025 Romain Wallon - Université d'Artois.
- * Tous droits réservés.
- */
-
 package fr.univartois.butinfo.r304.pacman.model;
 
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.r304.pacman.model.level.EasyLevelFactory;
+import fr.univartois.butinfo.r304.pacman.model.level.HardLevelFactory;
+import fr.univartois.butinfo.r304.pacman.model.level.ExpertLevelFactory;
+import fr.univartois.butinfo.r304.pacman.model.level.LevelFactory;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
-import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
 import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 import javafx.animation.AnimationTimer;
@@ -36,6 +22,7 @@ public final class PacmanGame {
 
     public static final Random RANDOM = new Random();
     public static final int DEFAULT_SPEED = 150;
+
     private final int width;
     private final int height;
     private final ISpriteStore spriteStore;
@@ -49,7 +36,10 @@ public final class PacmanGame {
     private final List<RepresentsTheGhosts> ghosts = new CopyOnWriteArrayList<>();
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
     private IPacmanController controller;
+
+    private boolean animationStarted = false;
     private LabyrintheStrategy mapGenerator;
+    private LevelFactory levelFactory = new EasyLevelFactory();
 
     public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore) {
         this.width = gameWidth;
@@ -59,6 +49,18 @@ public final class PacmanGame {
 
     public void setController(IPacmanController controller) {
         this.controller = controller;
+    }
+
+    public void setMapGenerator(LabyrintheStrategy mapGenerator) {
+        this.mapGenerator = mapGenerator;
+    }
+
+    public void setLevelFactory(LevelFactory levelFactory) {
+        this.levelFactory = levelFactory;
+    }
+
+    public LevelFactory getLevelFactory() {
+        return levelFactory;
     }
 
     public ISpriteStore getSpriteStore() {
@@ -74,6 +76,9 @@ public final class PacmanGame {
     }
 
     public void prepare() {
+        if (levelFactory == null) {
+            throw new IllegalStateException("LevelFactory must be set before preparing the game.");
+        }
         gameMap = createMap();
         controller.prepare(gameMap);
     }
@@ -81,13 +86,18 @@ public final class PacmanGame {
     private GameMap createMap() {
         int heightInCells = (height - 1) / spriteStore.getSpriteSize();
         int widthInCells = width / spriteStore.getSpriteSize();
-        return mapGenerator.createMap(heightInCells, widthInCells);
+
+        return levelFactory.createMap(heightInCells, widthInCells);
     }
 
     public void start() {
         prepare();
         createAnimated();
         initStatistics();
+        animationStarted = false;
+    }
+
+    public void startGameAnimation() {
         animation.start();
     }
 
@@ -95,127 +105,28 @@ public final class PacmanGame {
         clearAnimated();
         ghosts.clear();
 
-        player = new Pacman(this, 0, 0,
-                spriteStore.getSprite("pacman/closed", "pacman/half-open", "pacman/open", "pacman/half-open"));
+        player = (Pacman) levelFactory.createPacman(this);
         animatedObjects.add(player);
         spawnAnimated(player);
 
-        // --- Création de Blinky (rouge)
-        Blinky blinkyMove = new Blinky();
-        RepresentsTheGhosts blinky = new RepresentsTheGhosts(
-                this,
-                0,
-                0,
-                spriteStore.getSprite(
-                        "ghosts/red/1",
-                        "ghosts/red/2",
-                        "ghosts/red/3",
-                        "ghosts/red/4",
-                        "ghosts/red/5",
-                        "ghosts/red/6",
-                        "ghosts/red/7",
-                        "ghosts/red/8"
-                ),
-                RepresentsTheGhosts.EColor.RED,
-                blinkyMove
-        );
-        blinky.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
-        animatedObjects.add(blinky);
-        spawnAnimated(blinky);
-        ghosts.add(blinky);
-
-        // --- Création de Inky (bleu), lié à Blinky
-        Inky inkyMove = new Inky();
-        inkyMove.setBlinky(blinky);
-        RepresentsTheGhosts inky = new RepresentsTheGhosts(
-                this,
-                0,
-                0,
-                spriteStore.getSprite(
-                        "ghosts/blue/1",
-                        "ghosts/blue/2",
-                        "ghosts/blue/3",
-                        "ghosts/blue/4",
-                        "ghosts/blue/5",
-                        "ghosts/blue/6",
-                        "ghosts/blue/7",
-                        "ghosts/blue/8"
-                ),
-                RepresentsTheGhosts.EColor.BLUE,
-                inkyMove
-        );
-        inky.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
-        animatedObjects.add(inky);
-        spawnAnimated(inky);
-        ghosts.add(inky);
-
-        // --- Création des deux autres fantômes
-        GhostMoves moveStrategy;
-        RepresentsTheGhosts.EColor[] remainingColors = {
-                RepresentsTheGhosts.EColor.PINK,
-                RepresentsTheGhosts.EColor.ORANGE
-        };
-
-        for (RepresentsTheGhosts.EColor color : remainingColors) {
-            String colorPath = "ghosts/" + color.name().toLowerCase();
-            switch (color) {
-                case PINK -> moveStrategy = new Pinky();
-                case ORANGE -> moveStrategy = new Clyde();
-                default -> moveStrategy = new Clyde();
-            }
-
-            RepresentsTheGhosts ghost = new RepresentsTheGhosts(
-                    this,
-                    0,
-                    0,
-                    spriteStore.getSprite(
-                            colorPath + "/1",
-                            colorPath + "/2",
-                            colorPath + "/3",
-                            colorPath + "/3",
-                            colorPath + "/4",
-                            colorPath + "/5",
-                            colorPath + "/6",
-                            colorPath + "/7",
-                            colorPath + "/8"
-                    ),
-                    color,
-                    moveStrategy
-            );
-
-            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
-            animatedObjects.add(ghost);
-            spawnAnimated(ghost);
-            ghosts.add(ghost);
+        List<IAnimated> createdGhosts = levelFactory.createGhosts(this);
+        for (IAnimated ghost : createdGhosts) {
+            RepresentsTheGhosts currentGhost = (RepresentsTheGhosts) ghost;
+            animatedObjects.add(currentGhost);
+            spawnAnimated(currentGhost);
+            ghosts.add(currentGhost);
         }
 
-        // --- Pac-Gommes
-        // et maintenant aussi mega pac gums ehe
-        List<Cell> emptyCells = gameMap.getEmptyCells();
-        nbGums = emptyCells.size();
+        nbGums = 0;
         nbMegaGums = 0;
-        final double megaGumProba = 0.008;
-        int spriteSize = spriteStore.getSpriteSize();
+        List<IAnimated> createdGums = levelFactory.createGums(this, gameMap);
 
-        for (Cell cell : emptyCells) {
-            if (RANDOM.nextDouble() < megaGumProba) { // du coup c'est une megagum
-                MegaPacGum megagum = new MegaPacGum(
-                        this,
-                        cell.getColumn() * spriteSize,
-                        cell.getRow() * spriteSize,
-                        spriteStore.getSprite("megagum")
-                );
-                addAnimated(megagum);
+        for (IAnimated gum : createdGums) {
+            addAnimated(gum);
+            if (gum instanceof MegaPacGum) {
                 nbMegaGums++;
-            }
-            else{ // c'est pas une megagum
-                Pacgum pacgum = new Pacgum(
-                        this,
-                        cell.getColumn() * spriteStore.getSpriteSize(),
-                        cell.getRow() * spriteStore.getSpriteSize(),
-                        spriteStore.getSprite("pacgum")
-                );
-                addAnimated(pacgum);
+            } else if (gum instanceof Pacgum) {
+                nbGums++;
             }
         }
     }
@@ -237,24 +148,40 @@ public final class PacmanGame {
 
     public void moveUp() {
         stopMoving();
+        if (!animationStarted) {
+            startGameAnimation();
+            animationStarted = true;
+        }
         player.setVerticalSpeed(-DEFAULT_SPEED);
         player.setRotate(270);
     }
 
     public void moveRight() {
         stopMoving();
+        if (!animationStarted) {
+            startGameAnimation();
+            animationStarted = true;
+        }
         player.setHorizontalSpeed(DEFAULT_SPEED);
         player.setRotate(0);
     }
 
     public void moveDown() {
         stopMoving();
+        if (!animationStarted) {
+            startGameAnimation();
+            animationStarted = true;
+        }
         player.setVerticalSpeed(DEFAULT_SPEED);
         player.setRotate(90);
     }
 
     public void moveLeft() {
         stopMoving();
+        if (!animationStarted) {
+            startGameAnimation();
+            animationStarted = true;
+        }
         player.setHorizontalSpeed(-DEFAULT_SPEED);
         player.setRotate(180);
     }
@@ -304,32 +231,64 @@ public final class PacmanGame {
     }
 
     public void pacGumEaten(IAnimated gum) {
-        nbGums--;
+        if (gum instanceof MegaPacGum) {
+            nbMegaGums--;
+        } else if (gum instanceof Pacgum) {
+            nbGums--;
+        }
         removeAnimated(gum);
 
-        if (nbGums <= 0) {
-            gameOver("YOU WIN!");
+        if (nbGums <= 0 && nbMegaGums <= 0) {
+            endGame("YOU WIN!", true);
         }
     }
 
     public void megaGumEaten(IAnimated megaGum) {
-        removeAnimated(megaGum);
+        pacGumEaten(megaGum);
         for (RepresentsTheGhosts ghost : this.ghosts) {
             ghost.changeState(ghost.getGhostState().onMegaGumEaten(ghost));
         }
     }
 
-    public void playerIsDead() {
-        gameOver("YOU HAVE BEEN KILLED!");
+    public void bonusEaten(IAnimated bonus) {
+        removeAnimated(bonus);
     }
 
-    private void gameOver(String message) {
+    public void playerIsDead() {
+        endGame("YOU HAVE BEEN KILLED!", false);
+    }
+
+    private void endGame(String message, boolean isWin) {
         animation.stop();
         controller.gameOver(message);
+
+        if (isWin) {
+            nextLevel();
+        }
     }
 
-    public void setMapGenerator(LabyrintheStrategy mapGenerator) {
-        this.mapGenerator = mapGenerator;
+    // MÉTHODE nextLevel() : Le cœur de la progression
+    private void nextLevel() {
+        if (levelFactory instanceof EasyLevelFactory) {
+            // Niveau 1 -> Niveau 2 (Hard)
+            setLevelFactory(new HardLevelFactory());
+            prepare();
+            createAnimated();
+            initStatistics();
+            controller.gameOver("LEVEL 2: HARD MODE!");
+
+        } else if (levelFactory instanceof HardLevelFactory) {
+            // Niveau 2 (Hard) -> Niveau 3 (Expert)
+            setLevelFactory(new ExpertLevelFactory());
+            prepare();
+            createAnimated();
+            initStatistics();
+            controller.gameOver("LEVEL 3: EXPERT MODE!");
+
+        } else if (levelFactory instanceof ExpertLevelFactory) {
+            // Niveau 3 (Expert) -> Fin du jeu
+            controller.gameOver("CONGRATULATIONS! YOU BEAT THE GAME!");
+        }
     }
 
     public Pacman getPacman() {

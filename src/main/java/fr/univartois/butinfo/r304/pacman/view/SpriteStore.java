@@ -22,6 +22,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
+import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
+import fr.univartois.dpprocessor.designpatterns.singleton.Instance;
+import fr.univartois.dpprocessor.designpatterns.singleton.SingletonDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 import javafx.collections.FXCollections;
 import javafx.scene.image.Image;
 
@@ -35,13 +40,28 @@ import javafx.scene.image.Image;
  *
  * @version 0.1.0
  */
-public final class SpriteStore implements ISpriteStore {
 
+@SingletonDesignPattern
+public final class SpriteStore implements ISpriteStore {
     /**
      * La Map permettant de conserver en cache les différentes instances de {@link Sprite}
      * déjà chargées.
      */
     private final Map<String, Sprite> spriteCache = new HashMap<>();
+
+    @Instance
+    private static final SpriteStore INSTANCE = new SpriteStore();
+
+    /**
+     * le constructeur privé de la classe SpriteStore pour respecter le design pattern
+     */
+    private SpriteStore() {
+    }
+
+    @Instance
+    public static SpriteStore getInstance() {
+        return INSTANCE;
+    }
 
     /*
      * (non-Javadoc)

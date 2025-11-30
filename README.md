@@ -54,7 +54,7 @@ class AnimatedSprite extends Sprite {
     + destroy() : void
 }
 
-interface ISpriteStore {
+interface ISpriteStore <<strategy>> {
     + {static} DEFAULT_SPRITE_SIZE : int
     + {static} DEFAULT_FRAME_RATE : int
 
@@ -66,9 +66,12 @@ interface ISpriteStore {
     + getSpriteSize() : int
 }
 
-class SpriteStore implements ISpriteStore {
+class SpriteStore <<singleton>> implements ISpriteStore {
     - spriteCache : Map<String, Sprite>
+    - INSTANCE : SpriteStore {static, final}
 
+    - SpriteStore()
+    + {static} getInstance() : SpriteStore
     + getSprite(identifier : String) : Sprite
     + getSprite(frameRate : int, identifiers : List<String>) : Sprite
     - loadImage(name : String) : Image
@@ -129,14 +132,14 @@ interface LabyrintheStrategy {
     {abstract} createMap(height : int, width : int) : gameMap
 }
 
-class MapGenerator implements LabyrintheStrategy{
-    - spriteStore : SpriteStore
-
-    + MapGenerator(spriteStore SpriteStore)
+class MapGenerator <<singleton>> implements LabyrintheStrategy {
+    - INSTANCE : MapGenerator {static, final}
+    - MapGenerator()
+    + {static} getInstance() : MapGenerator
     + createMap(height : int, width : int): GameMap
 }
 
-class MapWallMid implements LabyrintheStrategy{
+class MapWallMid <<decorator>> implements LabyrintheStrategy{
     - strategy LabyrintheStrategy
     - spriteStore SpriteStore
 
@@ -144,11 +147,19 @@ class MapWallMid implements LabyrintheStrategy{
     + createMap (height : int, width : int) : GameMap
 }
 
-class MapWallMidHarder implements LabyrintheStrategy{
+class MapWallMidHarder <<decorator>> implements LabyrintheStrategy{
     - strategy LabyrintheStrategy
     - spriteStore SpriteStore
 
     + MapWallMidHarder(strategy : LabyrintheStrategy, spriteStore SpriteStore)
+    + createMap (height : int, width : int) : GameMap
+}
+
+class MapHarder <<decorator>> implements LabyrintheStrategy {
+    - strategy LabyrintheStrategy
+    - spriteStore SpriteStore
+
+    + MapHarder(strategy : LabyrintheStrategy, spriteStore SpriteStore)
     + createMap (height : int, width : int) : GameMap
 }
 
@@ -159,6 +170,41 @@ Cell o-- "1" Wall
 Cell o-- "1" Sprite
 
 Wall o-- "1" Sprite
+
+' --------------------------------- '
+' Design Pattern: Abstract Factory (Niveaux) '
+' --------------------------------- '
+
+interface LevelFactory <<Abstract Factory>> {
+    + {abstract} createMap(height : int, width : int) : GameMap
+    + {abstract} createPacman(game : PacmanGame) : IAnimated
+    + {abstract} createGhosts(game : PacmanGame) : List<IAnimated>
+    + {abstract} createGums(game : PacmanGame, map : GameMap) : List<IAnimated>
+}
+
+class EasyLevelFactory implements LevelFactory {
+    - baseMapStrategy : LabyrintheStrategy
+    + createMap(height : int, width : int) : GameMap
+}
+
+class HardLevelFactory implements LevelFactory {
+    - baseMapStrategy : LabyrintheStrategy
+    + createMap(height : int, width : int) : GameMap
+}
+
+class ExpertLevelFactory implements LevelFactory {
+    - baseMapStrategy : LabyrintheStrategy
+    + createMap(height : int, width : int) : GameMap
+}
+
+LevelFactory <|.. EasyLevelFactory
+LevelFactory <|.. HardLevelFactory
+LevelFactory <|.. ExpertLevelFactory
+
+EasyLevelFactory o-- "1" LabyrintheStrategy : << utilise >>
+HardLevelFactory o-- "1" LabyrintheStrategy : << utilise >>
+ExpertLevelFactory o-- "1" LabyrintheStrategy : << utilise >>
+
 
 ' -------------------- '
 ' Gestion de la partie '
@@ -174,14 +220,18 @@ class PacmanGame {
     - player : Pacman
     - nbGhosts : int
     - nbGums : int
+    - nbMegaGums : int <<nouveau>>
     - movingObjects : List<IAnimated>
     - animatedObjects : List<IAnimated>
     - animation : AnimationTimer
     - controller : IPacmanController
     - mapGenerator : LabyrintheStrategy
+    - levelFactory : LevelFactory <<nouveau>>
 
     + PacmanGame(gameWidth : int, gameHeight : int, spriteStore : ISpriteStore)
     + setController(controller : IPacmanController) : void
+    + setLevelFactory(levelFactory : LevelFactory) : void <<nouveau>>
+    + getLevelFactory() : LevelFactory <<nouveau>>
     + getSpriteStore() : ISpriteStore
     + getWidth() : int
     + getHeight() : int
@@ -203,8 +253,10 @@ class PacmanGame {
     + removeAnimated(object : IAnimated) : void
     - clearAnimated() : void
     + pacGumEaten(gum : IAnimated) : void
+    + megaGumEaten(megaGum : IAnimated) : void <<nouveau>>
     + playerIsDead() : void
-    - gameOver(message : String) : void
+    - endGame(message : String, isWin : boolean) : void <<modifié>>
+    - nextLevel() : void <<nouveau>>
     + setMapGenerator(mapGenerator : LabyrintheStrategy) : void
     + getPacman() : Pacman
     + getMap() : GameMap
@@ -264,6 +316,7 @@ class GameAnimation {
 
 PacmanGame o-- "1" ISpriteStore
 PacmanGame o-- "1" GameMap
+PacmanGame o-- "1" LevelFactory : << gère l'état (State) >>
 PacmanGame o-- "*" IAnimated
 PacmanGame o-- "1" GameAnimation
 PacmanGame o-- "1" IPacmanController
@@ -410,10 +463,11 @@ class Inky implements GhostMoves{
     + move(pacman : AbstractAnimated,ghost : AbstractAnimated ) : void
 }
 
-class Pacman extends AbstractAnimated {
+class Pacman extends AbstractAnimated{
     - score : IntegerProperty
     - pv : IntegerProperty
     - currentState : IPacmanState
+    - endTime : long
 
     + Pacman(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
     + onStep(now : long) : boolean
@@ -424,6 +478,7 @@ class Pacman extends AbstractAnimated {
     + getPv() : IntegerProperty
     + getGame() : PacmanGame
     + changeState(newState : IPacmanState) : void
+    + getEndTime() : long
     + getPacmanState() : IPacmanState
 }
 
@@ -439,8 +494,6 @@ class Pacgum extends AbstractAnimated{
     + getPv() : IntegerProperty
 }
 
-PacmanGame o-- "1" LabyrintheStrategy
-RepresentsTheGhosts o-- "1" GhostMoves
 RepresentsTheGhosts --> EColor
 
 interface GhostState {
@@ -502,28 +555,67 @@ interface IPacmanState {
     + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
     + update(pacman : Pacman, now : long) : void
     + getName() : String
+    + timer() : long
+    + changeState() : IPacmanState
 }
 
 class PacmanInvulnerable implements IPacmanState {
+    - INSTANCE : PacmanInvulnerable <<static>>
+    - name : String <<static>>
     - INVULNERABILITY_DURATION_MS : long
-    - name : String
-    - invulnerabilityEndTime : long
+    - PacmanInvulnerable()
 
-    + PacmanInvulnerable()
+    + getInstance() : PacmanInvulnerable
     + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
     + update(pacman : Pacman, now : long) : void
     + getName() : String
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
+    + destroyWall(pacman : Pacman, gameMap : GameMap, game : PacmanGame) : void
 }
 
-class PacmanVulnerable implements IPacmanState {
-    - INSTANCE : PacmanVulnerable
-    - name : String
+class PacmanVulnerable implements IPacmanState{
+    - INSTANCE : PacmanVulnerable <<static>>
+    - name : String <<static>>
 
     - PacmanVulnerable()
     + getInstance() : PacmanVulnerable
     + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
     + update(pacman : Pacman, now : long) : void
     + getName() : String
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
+    + destroyWall(pacman : Pacman, gameMap : GameMap, game : PacmanGame) : void
+}
+
+class PacmanWallBreaker implements IPacmanState {
+    - INSTANCE : PacmanWallBreaker {static, final}
+    - WALL_BREAKER_DURATION : long
+    - name : String
+
+    + {static} getInstance() : PacmanWallBreaker
+    + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
+    + update(pacman : Pacman, now : long) : void
+    + getName() : String
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
+    + destroyWall(pacman : Pacman, gameMap : GameMap, game : PacmanGame) : void
+}
+
+class PacmanFastVulnerable implements IPacmanState{
+    - INSTANCE : PacmanFastVulnerable <<static>>
+    - name : String <<static>>
+    - SPEED_DURATION_MS : long <<static>>
+
+    - PacmanFastVulnerable()
+
+    + getInstance() : PacmanFastVulnerable
+    + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
+    + update(pacman : Pacman, now : long) : void
+    + getName() : String
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
+    + destroyWall(pacman : Pacman, gameMap : GameMap, game : PacmanGame) : void
 }
 
 class MegaPacGum extends AbstractAnimated {
@@ -533,7 +625,42 @@ class MegaPacGum extends AbstractAnimated {
 }
 
 Pacman --> IPacmanState
-RepresentsTheGhosts --> GhostStateS
+RepresentsTheGhosts --> GhostState
+
+class OrangeBonus extends AbstractAnimated {
+    + OrangeBonus(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
+
+    + onCollisionWith(other : IAnimated) : void
+    + onCollisionWithPacman(pacman : IAnimated) : void
+}
+
+
+class CherryBonus extends AbstractAnimated {
+    + OrangeBonus(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
+
+    + onCollisionWith(other : IAnimated) : void
+    + onCollisionWithPacman(pacman : IAnimated) : void
+}
+
+class SuperBonus extends AbstractAnimated {
+    + SuperBonus(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
+    + onCollisionWith(other : IAnimated) : void
+    + onCollisionWithPacman(pacman : IAnimated) : void
+}
+
+class PacmanSuperBonus implements IPacmanState {
+    - INSTANCE : PacmanSuperBonus {static, final}
+    - name : String {static, final}
+    - DURATION_MS : long {static, final}
+    
+    - PacmanSuperBonus()
+    + {static} getInstance() : PacmanSuperBonus
+    + handleGhostCollision(pacman : Pacman, ghost : IAnimated) : void
+    + update(pacman : Pacman, now : long) : void
+    + getName() : String
+    + changeState(ps : IPacmanState) : IPacmanState
+    + timer() : long
+}
 
 ```
 
@@ -575,13 +702,15 @@ RepresentsTheGhosts --> GhostStateS
 
 ### Jalon n°4 - TP n°6
 
-| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ---------------------------------------------------- | ---------------------- | ---------- | --------------------------------------------- |
-| Définition d'un seul `SpriteStore`                   |                        |            |                                               |
-| Définition d'une seule instance quand c'est possible |                        |            |                                               |
-| Ajout des bonus (préciser lesquels)                  |                        |            |                                               |
-| Ajout des bonus multiples                            |                        |            |                                               |
-| Gestion des différents niveaux                       |                        |            |                                               |
+| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s) |
+|------------------------------------------------------|------------------------|------------|-----------|
+| Définition d'un seul `SpriteStore`                   | Singleton              | Oui        | Lou       |
+| Définition d'une seule instance quand c'est possible | Singleton              | Oui        | Lou       |
+| Ajout des bonus orange (speedboost)                  | State                  | Oui        | Nahel     |
+| Ajout des bonus cherry (invulnerable pacman)         | State                  |            | Lou       |
+| Ajout des bonus clé (break les murs)                 | State                  | Oui        | Maxence   |
+| Ajout des bonus multiples                            | State                  | Oui        | Nahel     |
+| Gestion des différents niveaux                       | AbstractFactory        | Oui        | Léo       |
 
 
 ### Jalon n°5 - TP n°7
