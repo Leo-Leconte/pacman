@@ -221,6 +221,16 @@ public final class PacmanGame {
                 addAnimated(bonus);
                 nbBonus++;
             }
+            else if (RANDOM.nextDouble() < bonusProba) { // du coup c'est une bonus
+                IAnimated bonus = new KeyBonus(
+                        this,
+                        cell.getColumn() * spriteSize,
+                        cell.getRow() * spriteSize,
+                        spriteStore.getSprite("bonus/key")
+                );
+                addAnimated(bonus);
+                nbBonus++;
+            }
             else{ // c'est pas une megagum
                 Pacgum pacgum = new Pacgum(
                         this,

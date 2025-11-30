@@ -2,6 +2,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -25,6 +26,7 @@ public class Pacman extends AbstractAnimated{
     public boolean onStep(long now) {
         //On update le state actuel
         currentState.update(this, System.currentTimeMillis());
+        currentState.destroyWall(this, game.getMap(), game);
         return super.onStep(now);
     }
 
