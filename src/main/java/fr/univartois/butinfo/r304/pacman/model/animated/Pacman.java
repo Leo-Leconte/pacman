@@ -16,7 +16,7 @@ public class Pacman extends AbstractAnimated{
     public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
         score = new SimpleIntegerProperty(0);
-        pv = new SimpleIntegerProperty(3);
+        pv = new SimpleIntegerProperty(10);
 
         //On initialise Pacman à vulnérable
         this.currentState = PacmanVulnerable.getInstance();

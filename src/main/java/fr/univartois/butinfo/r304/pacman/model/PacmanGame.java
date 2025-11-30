@@ -243,7 +243,6 @@ public final class PacmanGame {
                         spriteStore.getSprite("bonus/key")
                 );
                 addAnimated(bonus);
-                nbBonus++;
             }
             else{ // c'est pas une megagum
                 Pacgum pacgum = new Pacgum(
