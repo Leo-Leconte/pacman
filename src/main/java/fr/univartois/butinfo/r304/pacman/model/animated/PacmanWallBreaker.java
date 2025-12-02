@@ -17,8 +17,6 @@ public final class PacmanWallBreaker implements IPacmanState{
 
     @Instance
     private static final PacmanWallBreaker INSTANCE = new PacmanWallBreaker();
-    private final long WALL_BREAKER_DURATION = 2000;
-    private String name = "wallbreaker";
 
     private PacmanWallBreaker() {}
 
@@ -48,6 +46,7 @@ public final class PacmanWallBreaker implements IPacmanState{
 
     @Override
     public String getName() {
+        String name = "wallbreaker";
         return name;
     }
 
@@ -63,6 +62,7 @@ public final class PacmanWallBreaker implements IPacmanState{
 
     @Override
     public long timer() {
+        long WALL_BREAKER_DURATION = 2000;
         return System.currentTimeMillis() + WALL_BREAKER_DURATION;
     }
 
@@ -97,20 +97,12 @@ public final class PacmanWallBreaker implements IPacmanState{
 
                     System.out.println("Debug : Destruction du mur a la cellule (" + cellCol + ", " + cellRow + ")");
 
-                    if(cellRow > mapMaxRow){
-                        cellRow = mapMaxRow;
-                    }
-                    if(cellCol > mapMaxCol){
-                        cellCol = mapMaxCol;
-                    }
-
                     gameMap.setAt(cellRow, cellCol, new Cell(pathsSprite));
-                    return;
 
                 } else {
                     System.out.println("Debug : Tentative de destruction d'un mur de bordure a la cellule (" + cellCol + ", " + cellRow + ") - ACTION ANNULÉE.");
-                    return;
                 }
+                return;
             }
         }
     }

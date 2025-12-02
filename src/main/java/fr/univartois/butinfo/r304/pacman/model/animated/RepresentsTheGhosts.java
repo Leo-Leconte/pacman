@@ -2,8 +2,6 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.map.Cell;
-import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
 import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
@@ -15,10 +13,10 @@ public class RepresentsTheGhosts extends AbstractAnimated {
         BLUE,
         ORANGE,
         PINK,
-        RED;
+        RED
     }
-    private GhostMoves type;
-    private EColor eColor;
+    private final GhostMoves type;
+    private final EColor eColor;
 
     private GhostState state;  // remplacer par un decorateur  !!!
 

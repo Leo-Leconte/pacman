@@ -10,7 +10,7 @@ import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 @StrategyDesignPattern(strategy = LabyrintheStrategy.class, participant = StrategyParticipant.IMPLEMENTATION)
 public class MapWallMid implements LabyrintheStrategy {
 
-    private LabyrintheStrategy strategy;
+    private final LabyrintheStrategy strategy;
 
     private final SpriteStore spriteStore;
 

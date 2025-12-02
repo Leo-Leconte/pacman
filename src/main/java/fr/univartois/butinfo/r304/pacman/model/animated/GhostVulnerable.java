@@ -1,5 +1,4 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
@@ -12,7 +11,7 @@ public class GhostVulnerable implements GhostState {
 
     private static final long VULNERABLE_DURATION = 7000; // 7 secondes
     private long startTime;
-    private SpriteStore store = SpriteStore.getInstance();
+    private final SpriteStore store = SpriteStore.getInstance();
 
     public GhostVulnerable() {
         this.startTime = System.currentTimeMillis();
