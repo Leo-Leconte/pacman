@@ -12,7 +12,7 @@ public class GhostVulnerable implements GhostState {
 
     private static final long VULNERABLE_DURATION = 7000; // 7 secondes
     private long startTime;
-    private SpriteStore store = SpriteStore.getInstance();
+    private final SpriteStore store = SpriteStore.getInstance();
 
     public GhostVulnerable() {
         this.startTime = System.currentTimeMillis();

@@ -15,8 +15,7 @@ public final class PacmanInvulnerable implements IPacmanState {
     private static final String name = "invulnerable";
 
     @Instance
-    private static final PacmanInvulnerable INSTANCE = new PacmanInvulnerable();;
-    private final long INVULNERABILITY_DURATION_MS = 3000;
+    private static final PacmanInvulnerable INSTANCE = new PacmanInvulnerable();
 
 
     private PacmanInvulnerable() {}
@@ -48,6 +47,7 @@ public final class PacmanInvulnerable implements IPacmanState {
 
     @Override
     public long timer() {
+        long INVULNERABILITY_DURATION_MS = 3000;
         return System.currentTimeMillis() + INVULNERABILITY_DURATION_MS;
     }
 

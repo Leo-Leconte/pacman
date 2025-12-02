@@ -103,12 +103,11 @@ public final class PacmanSuperBonus implements IPacmanState {
                     }
 
                     gameMap.setAt(cellRow, cellCol, new Cell(pathsSprite));
-                    return;
 
                 } else {
                     System.out.println("Debug : Tentative de destruction d'un mur de bordure a la cellule (" + cellCol + ", " + cellRow + ") - ACTION ANNULÉE.");
-                    return;
                 }
+                return;
             }
         }
     }

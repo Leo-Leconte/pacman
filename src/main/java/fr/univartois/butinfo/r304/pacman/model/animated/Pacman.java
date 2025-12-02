@@ -9,7 +9,8 @@ import javafx.beans.property.SimpleIntegerProperty;
 
 public class Pacman extends AbstractAnimated{
 
-    private IntegerProperty score, pv;
+    private final IntegerProperty score;
+    private final IntegerProperty pv;
     private IPacmanState currentState;
     private long endTime = 0;
 

@@ -8,11 +8,6 @@ import java.util.Random;
 @StrategyDesignPattern(strategy = GhostMoves.class, participant  = StrategyParticipant.IMPLEMENTATION)
 public class Pinky implements GhostMoves {
 
-    // Suppression de estEnChasse, dernierBasculementTemps, INTERVALLE_BASULEMENT, et random
-    private final int OFFSET = 4; // Pinky vise 4 cases devant Pac-Man (la ruse)
-
-    private final double VITESSE_BASE = 90.0;
-
 
     private double lastDX = 0;
     private double lastDY = 0;
@@ -35,6 +30,9 @@ public class Pinky implements GhostMoves {
         double hSpeed = pacman.getHorizontalSpeed();
         double vSpeed = pacman.getVerticalSpeed();
 
+        // Suppression de estEnChasse, dernierBasculementTemps, INTERVALLE_BASULEMENT, et random
+        // Pinky vise 4 cases devant Pac-Man (la ruse)
+        int OFFSET = 4;
         if (hSpeed < 0) { // Gauche
             targetX = pacmanX - OFFSET;
         } else if (hSpeed > 0) { // Droite
@@ -76,6 +74,7 @@ public class Pinky implements GhostMoves {
 
         if (bestDX != 0 || bestDY != 0) {
 
+            double VITESSE_BASE = 90.0;
             ghost.setHorizontalSpeed(bestDX * VITESSE_BASE);
             ghost.setVerticalSpeed(bestDY * VITESSE_BASE);
 
