@@ -94,7 +94,6 @@ public final class PacmanWallBreaker implements IPacmanState{
                 // Vérification des limites pour empêcher la destruction des murs sur les bords
                 if (cellRow > 0 && cellRow < mapMaxRow && cellCol > 0 && cellCol < mapMaxCol)
                     gameMap.setAt(cellRow, cellCol, new Cell(pathsSprite));
-
                 return;
             }
         }

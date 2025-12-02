@@ -1,6 +1,6 @@
 /**
  * Ce logiciel est distribué à des fins éducatives.
- *
+ * <p>
  * Il est fourni "tel quel", sans garantie d'aucune sorte, explicite
  * ou implicite, notamment sans garantie de qualité marchande, d'adéquation
  * à un usage particulier et d'absence de contrefaçon.
@@ -9,7 +9,7 @@
  * soit dans le cadre d'un contrat, d'un délit ou autre, en provenance de,
  * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
  * d'autres éléments du logiciel.
- *
+ * <p>
  * (c) 2022-2025 Romain Wallon - Université d'Artois.
  * Tous droits réservés.
  */
@@ -24,7 +24,7 @@ import javafx.scene.image.Image;
  * Il s'agit d'un objet encapsulant une ou plusieurs image(s), de manière à pouvoir placer
  * facilement l'élément dans une scène JavaFX, sans avoir à se soucier de la gestion
  * de sa représentation, et en particulier de son animation.
- *
+ * <p>
  * Un Sprite peut être partagé entre plusieurs éléments du jeu, lorsqu'ils partagent la
  * même représentation graphique.
  * Ceux-ci auront alors la même apparence, y compris lorsqu'ils sont animés.
@@ -38,7 +38,7 @@ public abstract class Sprite {
     /**
      * La propriété contenant l'image (courante) de ce Sprite.
      */
-    private ObjectBinding<Image> imageProperty;
+    private final ObjectBinding<Image> imageProperty;
 
     /**
      * Crée une nouvelle instance de Sprite.

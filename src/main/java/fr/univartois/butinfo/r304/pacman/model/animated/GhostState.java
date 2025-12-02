@@ -1,5 +1,4 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
 import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
@@ -9,21 +8,17 @@ public interface GhostState {
 
     /**
      * Gère la collision entre un fantôme et Pacman
-     * @param ghost
-     * @param pacman
      * @return l'état du fantôme après la collision
      */
     GhostState handlePacmanCollision(RepresentsTheGhosts ghost, Pacman pacman);
 
     /**
      * Gère le fait qu'une mega-gomme a été mangé
-     * @param ghost
      */
     GhostState onMegaGumEaten(RepresentsTheGhosts ghost);
 
     /**
      * Retourne le sprite correspondant à l'état du fantôme
-     * @param ghost
      * @return le sprite
      */
     Sprite getSprite(RepresentsTheGhosts ghost);

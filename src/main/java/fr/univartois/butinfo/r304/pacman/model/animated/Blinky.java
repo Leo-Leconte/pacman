@@ -10,17 +10,10 @@ public class Blinky implements GhostMoves {
     private boolean estEnChasse = true;
 
     private long dernierBasculementTemps = System.currentTimeMillis();
-    private final long INTERVALLE_BASULEMENT = 5000; // 5 secondes
     private final Random random = new Random();
-
-    private final double VITESSE_BASE = 110.0;
 
     public boolean enFuite() {
         return !estEnChasse;
-    }
-
-    public boolean enChasse() {
-        return estEnChasse;
     }
 
     @Override
@@ -28,6 +21,8 @@ public class Blinky implements GhostMoves {
 
         // 1. GESTION DU CHANGEMENT D'ÉTAT ALÉATOIRE (basée sur le temps)
         long tempsActuel = System.currentTimeMillis();
+        // 5 secondes
+        long INTERVALLE_BASULEMENT = 5000;
         if (tempsActuel - dernierBasculementTemps >= INTERVALLE_BASULEMENT) {
             if (random.nextBoolean()) {
                 estEnChasse = !estEnChasse;
@@ -53,6 +48,7 @@ public class Blinky implements GhostMoves {
         ghost.setHorizontalSpeed(0);
         ghost.setVerticalSpeed(0);
 
+        double VITESSE_BASE = 110.0;
         if (Math.abs(differenceX) > Math.abs(differenceY)) {
             if (differenceX > 0) {
                 ghost.setHorizontalSpeed(VITESSE_BASE);

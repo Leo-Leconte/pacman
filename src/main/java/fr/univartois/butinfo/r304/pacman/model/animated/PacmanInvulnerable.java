@@ -13,7 +13,7 @@ import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
 public final class PacmanInvulnerable implements IPacmanState {
 
     @Instance
-    private static final PacmanInvulnerable INSTANCE = new PacmanInvulnerable();;
+    private static final PacmanInvulnerable INSTANCE = new PacmanInvulnerable();
 
 
     private PacmanInvulnerable() {}

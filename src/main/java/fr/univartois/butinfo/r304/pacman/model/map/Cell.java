@@ -1,6 +1,6 @@
 /**
  * Ce logiciel est distribué à des fins éducatives.
- *
+ * <p>
  * Il est fourni "tel quel", sans garantie d'aucune sorte, explicite
  * ou implicite, notamment sans garantie de qualité marchande, d'adéquation
  * à un usage particulier et d'absence de contrefaçon.
@@ -9,7 +9,7 @@
  * soit dans le cadre d'un contrat, d'un délit ou autre, en provenance de,
  * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
  * d'autres éléments du logiciel.
- *
+ * <p>
  * (c) 2022-2025 Romain Wallon - Université d'Artois.
  * Tous droits réservés.
  */
@@ -62,7 +62,7 @@ public final class Cell {
      * @param row La ligne où se trouve la cellule sur la carte.
      * @param column La colonne où se trouve la cellule sur la carte.
      */
-    protected Cell(int row, int column) {
+    Cell(int row, int column) {
         this.row = row;
         this.column = column;
     }

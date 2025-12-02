@@ -22,7 +22,7 @@ public final class PacmanGame {
 
     public static final Random RANDOM = new Random();
     public static final int DEFAULT_SPEED = 150;
-
+    public LabyrintheStrategy strategy;
     private final int width;
     private final int height;
     private final ISpriteStore spriteStore;
@@ -38,7 +38,6 @@ public final class PacmanGame {
     private IPacmanController controller;
 
     private boolean animationStarted = false;
-    private LabyrintheStrategy mapGenerator;
     private LevelFactory levelFactory = new EasyLevelFactory();
 
     public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore) {
@@ -52,7 +51,6 @@ public final class PacmanGame {
     }
 
     public void setMapGenerator(LabyrintheStrategy mapGenerator) {
-        this.mapGenerator = mapGenerator;
     }
 
     public void setLevelFactory(LevelFactory levelFactory) {
