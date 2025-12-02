@@ -9,7 +9,10 @@ import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.map.*;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
+import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
+@StrategyDesignPattern(strategy = LabyrintheStrategy.class, participant = StrategyParticipant.CONTEXT)
 public class EasyLevelFactory implements LevelFactory {
 
     private final LabyrintheStrategy baseMapStrategy = new MapWallMid(
