@@ -95,13 +95,6 @@ public final class PacmanSuperBonus implements IPacmanState {
 
                     System.out.println("Debug : Destruction du mur a la cellule (" + cellCol + ", " + cellRow + ")");
 
-                    if(cellRow > mapMaxRow){
-                        cellRow = mapMaxRow;
-                    }
-                    if(cellCol > mapMaxCol){
-                        cellCol = mapMaxCol;
-                    }
-
                     gameMap.setAt(cellRow, cellCol, new Cell(pathsSprite));
 
                 } else {

@@ -98,19 +98,20 @@ public final class SpriteStore implements ISpriteStore {
      * Charge une image donnée par son nom.
      *
      * @param name Le nom de l'image à charger.
-     *
      * @return L'image ayant le nom donné.
-     *
      * @throws NoSuchElementException S'il n'existe pas d'image ayant le nom donné.
      */
     private Image loadImage(String name) {
         try {
             URL urlImage = getClass().getResource("sprites/" + name + ".png");
-            return new Image(urlImage.toExternalForm(), getSpriteSize(), getSpriteSize(), true, true);
+            if (urlImage != null) {
+                return new Image(urlImage.toExternalForm(), getSpriteSize(), getSpriteSize(), true, true);
+            }
 
         } catch (NullPointerException | IllegalArgumentException e) {
             throw new NoSuchElementException("Could not load image " + name, e);
-        }
-    }
 
+        }
+        return null;
+    }
 }
