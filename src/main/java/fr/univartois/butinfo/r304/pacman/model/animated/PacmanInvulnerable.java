@@ -12,11 +12,8 @@ import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
 @SingletonDesignPattern
 public final class PacmanInvulnerable implements IPacmanState {
 
-    private static final String name = "invulnerable";
-
     @Instance
     private static final PacmanInvulnerable INSTANCE = new PacmanInvulnerable();;
-    private final long INVULNERABILITY_DURATION_MS = 3000;
 
 
     private PacmanInvulnerable() {}
@@ -38,7 +35,7 @@ public final class PacmanInvulnerable implements IPacmanState {
 
     //Getter pour le nom du state
     public String getName(){
-        return name;
+        return "invulnerable";
     }
 
     @Override
@@ -48,6 +45,7 @@ public final class PacmanInvulnerable implements IPacmanState {
 
     @Override
     public long timer() {
+        long INVULNERABILITY_DURATION_MS = 3000;
         return System.currentTimeMillis() + INVULNERABILITY_DURATION_MS;
     }
 

@@ -2,14 +2,14 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class Pacman extends AbstractAnimated{
 
-    private IntegerProperty score, pv;
+    private final IntegerProperty score;
+    private final IntegerProperty pv;
     private IPacmanState currentState;
     private long endTime = 0;
 
@@ -65,7 +65,4 @@ public class Pacman extends AbstractAnimated{
     public long getEndTime() {
         return endTime;
     }
-
-    //Getter pacmanState
-    public IPacmanState getPacmanState() {return currentState;}
 }
