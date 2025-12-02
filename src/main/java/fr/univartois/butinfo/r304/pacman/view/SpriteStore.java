@@ -22,11 +22,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
-import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
 import fr.univartois.dpprocessor.designpatterns.singleton.Instance;
 import fr.univartois.dpprocessor.designpatterns.singleton.SingletonDesignPattern;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 import javafx.collections.FXCollections;
 import javafx.scene.image.Image;
 

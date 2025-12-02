@@ -3,8 +3,6 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
 import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
-import java.util.Random;
-
 @StrategyDesignPattern(strategy = GhostMoves.class, participant  = StrategyParticipant.IMPLEMENTATION)
 public class Pinky implements GhostMoves {
 
