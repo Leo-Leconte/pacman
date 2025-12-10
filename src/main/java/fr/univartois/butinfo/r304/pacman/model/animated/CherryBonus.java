@@ -22,6 +22,7 @@ public class CherryBonus extends AbstractAnimated{
         //pacman est invincible alors on fait rien ici
     }
 
+    @Override
     public void onCollisionWithPacman(IAnimated pacman) {
         ((Pacman) pacman).changeState(PacmanInvulnerable.getInstance());
         setDestroyed(true); // disparait du jeu
