@@ -60,10 +60,13 @@ public class RepresentsTheGhosts extends AbstractAnimated {
     }
 
     @Override
+    public void onCollisionWithPacman(IAnimated pacman) {
+        state.onCollision(this, (Pacman)pacman);
+    }
+
+    @Override
     public void onCollisionWith(IAnimated other) {
-        if(other instanceof Pacman) {
-            state.onCollision(this, (Pacman)other);
-        }
+        // dans ce cas on fait rien
     }
 
     @Override
