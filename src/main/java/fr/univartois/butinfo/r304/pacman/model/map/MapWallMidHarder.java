@@ -31,13 +31,6 @@ public class MapWallMidHarder implements LabyrintheStrategy {
         int firstWallMid = (mid + wallStartTop)/2;
         int secondWallMid = (mid + wallEndBottom)/2;
 
-        System.out.println("wallStartLeft = " + wallStartLeft);
-        System.out.println("wallEndRight = " + wallEndRight);
-        System.out.println("wallStartTop = " + wallStartTop);
-        System.out.println("wallEndBottom = " + wallEndBottom);
-        System.out.println("midWallMid = " + mid);
-        System.out.println("firstWallMid = " + firstWallMid);
-        System.out.println("secondWallMid = " + secondWallMid);
 
 
 
