@@ -75,7 +75,7 @@ public abstract class ALevelFactory implements  LevelFactory {
                     case 1:
                         gums.add(new CherryBonus(game, x, y, game.getSpriteStore().getSprite("bonus/cherries")));
                         break;
-                    case 2:
+                    default:
                         gums.add(new KeyBonus(game, x, y, game.getSpriteStore().getSprite("bonus/key")));
                         break;
                 }
