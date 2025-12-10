@@ -2,10 +2,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
-import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import fr.univartois.dpprocessor.designpatterns.singleton.Instance;
 import fr.univartois.dpprocessor.designpatterns.singleton.SingletonDesignPattern;
 import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
@@ -28,6 +25,7 @@ public final class PacmanSuperBonus implements IPacmanState {
 
     @Override
     public void handleGhostCollision(Pacman pacman, IAnimated ghost) {
+        // les ghosts ne font pas de dégâts à pacman quand il est sous super bonus
     }
 
     @Override

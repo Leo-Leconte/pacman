@@ -71,8 +71,8 @@ public class RepresentsTheGhosts extends AbstractAnimated {
         //ici dans le cas ou le fantome est mordu , on declenche la fuite
         if (state instanceof GhostFleeing) {
             //ici dans le cas ou le fantome est mordu , on declenche la fuite
-            double dx = getX() - game.getPacman().getX();
-            double dy = getY() - game.getPacman().getY();
+            double dx = getX() - (double)game.getPacman().getX();
+            double dy = getY() - (double)game.getPacman().getY();
             double speed = 110.0;
 
             setHorizontalSpeed(0);
