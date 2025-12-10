@@ -23,25 +23,12 @@ public final class PacmanWallBreaker implements IPacmanState{
     @Override
     public void handleGhostCollision(Pacman pacman, IAnimated ghost) {
 
-        //On enlève 1PV à pacman si c'est le cas
-        pacman.getPv().set(pacman.getPv().get() - 1);
-
-        //Si sa vie est à 0 (ou moins) alors il meurt et le joueur doit recommencer
-        if (pacman.getPv().get() <= 0) {
-            pacman.getPv().set(0);
-            pacman.getGame().playerIsDead();
-            return;
-        }
-
-        //On change de state et pacman devient invulnérable
-        pacman.changeState(PacmanInvulnerable.getInstance());
+        PacmanVulnerable.getInstance().handleGhostCollision(pacman, ghost);
     }
 
     @Override
     public void update(Pacman pacman, long now) {
-        if (now >= pacman.getEndTime()) {
-            pacman.changeState(PacmanVulnerable.getInstance());
-        }
+        PacmanVulnerable.getInstance().update(pacman, now);
     }
 
     @Override
@@ -61,8 +48,7 @@ public final class PacmanWallBreaker implements IPacmanState{
 
     @Override
     public long timer() {
-        long wallBreakerDuration = 2000;
-        return System.currentTimeMillis() + wallBreakerDuration;
+        return PacmanVulnerable.getInstance().timer();
     }
 
     public void destroyWall(Pacman pacman, GameMap gameMap, PacmanGame game) {

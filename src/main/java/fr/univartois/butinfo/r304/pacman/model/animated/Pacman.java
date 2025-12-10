@@ -6,8 +6,6 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
-import java.util.Objects;
-
 public class Pacman extends AbstractAnimated{
 
     private final IntegerProperty score;
@@ -66,18 +64,5 @@ public class Pacman extends AbstractAnimated{
     // Getter pour le temps de fin
     public long getEndTime() {
         return endTime;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        if (!super.equals(o)) return false;
-        Pacman pacman = (Pacman) o;
-        return endTime == pacman.endTime && Objects.equals(score, pacman.score) && Objects.equals(pv, pacman.pv) && Objects.equals(currentState, pacman.currentState);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(super.hashCode(), score, pv, currentState, endTime);
     }
 }
