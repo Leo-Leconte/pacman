@@ -20,10 +20,6 @@ import java.io.IOException;
 
 import fr.univartois.butinfo.r304.pacman.controller.PacmanController;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
-import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
-import fr.univartois.butinfo.r304.pacman.model.map.MapWallMid;
-import fr.univartois.butinfo.r304.pacman.model.map.MapWallMidHarder;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
