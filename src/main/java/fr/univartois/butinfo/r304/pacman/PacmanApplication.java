@@ -50,11 +50,6 @@ public final class PacmanApplication extends Application {
      */
     private static final int GAME_HEIGHT = 720;
 
-    /**
-     * Le nombre de fantômes à combattre dans le jeu.
-     */
-    private static final int NB_GHOSTS = 4;
-
     /*
      * (non-Javadoc)
      *
