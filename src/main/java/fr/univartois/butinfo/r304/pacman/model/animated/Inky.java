@@ -5,6 +5,7 @@ import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
 import java.util.Random;
 
+@SuppressWarnings("DuplicatedCode")
 @StrategyDesignPattern(strategy = GhostMoves.class, participant = StrategyParticipant.IMPLEMENTATION)
 public class Inky implements GhostMoves {
 

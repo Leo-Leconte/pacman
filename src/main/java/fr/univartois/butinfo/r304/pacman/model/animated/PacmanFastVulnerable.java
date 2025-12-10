@@ -16,7 +16,6 @@ public final class PacmanFastVulnerable implements IPacmanState {
     // vulnérable ou invulnérable pour pacman
     @Instance
     private static final PacmanFastVulnerable INSTANCE = new PacmanFastVulnerable();
-    private static final String name = "fastvulnerable";
     private static final long SPEED_DURATION_MS = 10000;
 
     //Constructeur vide
@@ -65,7 +64,7 @@ public final class PacmanFastVulnerable implements IPacmanState {
 
     //Getter pour le nom du state
     public String getName(){
-        return name;
+        return "fastvulnerable";
     }
 
     @Override

@@ -4,6 +4,7 @@ import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
 import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
 import java.util.Random;
+@SuppressWarnings("DuplicatedCode")
 @StrategyDesignPattern(strategy = GhostMoves.class, participant  = StrategyParticipant.IMPLEMENTATION)
 public class Blinky implements GhostMoves {
 
@@ -19,7 +20,6 @@ public class Blinky implements GhostMoves {
     @Override
     public void move(AbstractAnimated pacman, AbstractAnimated ghost) {
 
-        // 1. GESTION DU CHANGEMENT D'ÉTAT ALÉATOIRE (basée sur le temps)
         long tempsActuel = System.currentTimeMillis();
         // 5 secondes
         long intervalleBasculement = 5000;
@@ -48,18 +48,18 @@ public class Blinky implements GhostMoves {
         ghost.setHorizontalSpeed(0);
         ghost.setVerticalSpeed(0);
 
-        double VITESSE_BASE = 110.0;
+        double vitesseBase = 110.0;
         if (Math.abs(differenceX) > Math.abs(differenceY)) {
             if (differenceX > 0) {
-                ghost.setHorizontalSpeed(VITESSE_BASE);
+                ghost.setHorizontalSpeed(vitesseBase);
             } else {
-                ghost.setHorizontalSpeed(-VITESSE_BASE);
+                ghost.setHorizontalSpeed(-vitesseBase);
             }
         } else if (Math.abs(differenceY) > 0) {
             if (differenceY > 0) {
-                ghost.setVerticalSpeed(VITESSE_BASE);
+                ghost.setVerticalSpeed(vitesseBase);
             } else {
-                ghost.setVerticalSpeed(-VITESSE_BASE);
+                ghost.setVerticalSpeed(-vitesseBase);
             }
         }
     }

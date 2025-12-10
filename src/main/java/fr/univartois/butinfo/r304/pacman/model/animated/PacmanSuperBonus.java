@@ -17,7 +17,6 @@ public final class PacmanSuperBonus implements IPacmanState {
 
     @Instance
     private static final PacmanSuperBonus INSTANCE = new PacmanSuperBonus();
-    private static final String name = "superbonus";
     private static final long DURATION_MS = 10000; // 10 secondes
 
     private PacmanSuperBonus() {}
@@ -42,7 +41,7 @@ public final class PacmanSuperBonus implements IPacmanState {
 
     @Override
     public String getName() {
-        return name;
+        return "superbonus";
     }
 
     @Override

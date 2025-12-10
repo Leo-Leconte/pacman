@@ -96,13 +96,6 @@ public interface IAnimated {
     void setRotate(double rotate);
 
     /**
-     * Donne la rotation de cet objet animé (en degrés).
-     *
-     * @return La rotation de cet objet animé.
-     */
-    double getRotate();
-
-    /**
      * Donne la propriété liée à la rotation de cet objet animé (en degrés).
      *
      * @return La propriété liée à la rotation de cet objet animé.
@@ -152,13 +145,6 @@ public interface IAnimated {
     Sprite getSprite();
 
     /**
-     * Donne la propriété de cet objet correspondant au {@link Sprite} qui le représente.
-     *
-     * @return La propriété de cet objet correspondant à son {@link Sprite}.
-     */
-    ObjectProperty<Sprite> spriteProperty();
-
-    /**
      * Donne la propriété de cet objet correspondant à l'{@link Image} qui le représente.
      *
      * @return La propriété de cet objet correspondant à son {@link Image}.
@@ -202,17 +188,6 @@ public interface IAnimated {
     BooleanProperty destroyedProperty();
 
     /**
-     * Réalise des initialisations particulières lors de la création de cet objet animé.
-     */
-    void onCreation();
-
-    /**
-     * Réalise des initialisations particulières lors de l'apparition sur la carte de cet
-     * objet animé.
-     */
-    void onSpawn();
-
-    /**
      * Modifie l'état de cet objet animé après un certain délai.
      *
      * @param timeDelta Le temps écoulé depuis la dernière mise à jour de cet objet (en
@@ -243,12 +218,6 @@ public interface IAnimated {
      * @param other L'objet avec lequel cet objet est entré en collision.
      */
     void onCollisionWith(IAnimated other);
-
-    /**
-     * Réinitialise ou libère certaines ressources lorsque cet objet animé est retiré de
-     * l'affichage, sans toutefois être retiré du jeu.
-     */
-    void onDespawn();
 
     /**
      * Réinitialise ou libère certaines ressources lorsque cet objet animé est retiré du

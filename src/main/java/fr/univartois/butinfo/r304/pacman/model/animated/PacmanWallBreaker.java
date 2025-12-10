@@ -46,8 +46,7 @@ public final class PacmanWallBreaker implements IPacmanState{
 
     @Override
     public String getName() {
-        String name = "wallbreaker";
-        return name;
+        return "wallbreaker";
     }
 
     @Override
@@ -93,15 +92,8 @@ public final class PacmanWallBreaker implements IPacmanState{
                 int cellCol = cell.getColumn();
 
                 // Vérification des limites pour empêcher la destruction des murs sur les bords
-                if (cellRow > 0 && cellRow < mapMaxRow && cellCol > 0 && cellCol < mapMaxCol) {
-
-                    System.out.println("Debug : Destruction du mur a la cellule (" + cellCol + ", " + cellRow + ")");
-
+                if (cellRow > 0 && cellRow < mapMaxRow && cellCol > 0 && cellCol < mapMaxCol)
                     gameMap.setAt(cellRow, cellCol, new Cell(pathsSprite));
-
-                } else {
-                    System.out.println("Debug : Tentative de destruction d'un mur de bordure a la cellule (" + cellCol + ", " + cellRow + ") - ACTION ANNULÉE.");
-                }
                 return;
             }
         }
