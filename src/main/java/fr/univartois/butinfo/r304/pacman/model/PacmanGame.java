@@ -48,10 +48,6 @@ public final class PacmanGame {
         this.levelFactory = levelFactory;
     }
 
-    public LevelFactory getLevelFactory() {
-        return levelFactory;
-    }
-
     public ISpriteStore getSpriteStore() {
         return spriteStore;
     }
@@ -194,19 +190,16 @@ public final class PacmanGame {
     public void addAnimated(IAnimated object) {
         animatedObjects.add(object);
         controller.addAnimated(object);
-        object.onSpawn();
     }
 
     public void removeAnimated(IAnimated object) {
         animatedObjects.remove(object);
         movingObjects.remove(object);
-        object.onDespawn();
         object.onDestruction();
     }
 
     private void clearAnimated() {
         for (IAnimated animated : animatedObjects) {
-            animated.onDespawn();
             animated.onDestruction();
         }
         animatedObjects.clear();

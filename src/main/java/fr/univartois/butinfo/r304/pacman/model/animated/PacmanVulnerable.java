@@ -16,7 +16,6 @@ public final class PacmanVulnerable implements IPacmanState {
     // vulnérable ou invulnérable pour pacman
     @Instance
     private static final PacmanVulnerable INSTANCE = new PacmanVulnerable();
-    private static final String name = "vulnerable";
 
     //Constructeur vide
     private PacmanVulnerable() {}
@@ -52,7 +51,7 @@ public final class PacmanVulnerable implements IPacmanState {
 
     //Getter pour le nom du state
     public String getName(){
-        return name;
+        return "vulnerable";
     }
 
     @Override

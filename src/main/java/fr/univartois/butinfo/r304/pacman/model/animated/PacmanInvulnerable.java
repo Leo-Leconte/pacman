@@ -12,8 +12,6 @@ import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
 @SingletonDesignPattern
 public final class PacmanInvulnerable implements IPacmanState {
 
-    private static final String name = "invulnerable";
-
     @Instance
     private static final PacmanInvulnerable INSTANCE = new PacmanInvulnerable();
 
@@ -37,7 +35,7 @@ public final class PacmanInvulnerable implements IPacmanState {
 
     //Getter pour le nom du state
     public String getName(){
-        return name;
+        return "invulnerable";
     }
 
     @Override

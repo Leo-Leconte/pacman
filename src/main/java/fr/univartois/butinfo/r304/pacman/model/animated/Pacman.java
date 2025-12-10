@@ -65,7 +65,4 @@ public class Pacman extends AbstractAnimated{
     public long getEndTime() {
         return endTime;
     }
-
-    //Getter pacmanState
-    public IPacmanState getPacmanState() {return currentState;}
 }

@@ -95,8 +95,8 @@ public final class GameMap {
      * @return Si la position se trouve bien sur la carte.
      */
     public boolean isOnMap(int row, int column) {
-        return ((0 <= row) && (row < height))
-                && ((0 <= column) && (column < width));
+        return ((0 > row) || (row >= height))
+                || ((0 > column) || (column >= width));
     }
 
     /**
@@ -110,7 +110,7 @@ public final class GameMap {
      * @throws IllegalArgumentException Si la position n'est pas sur la carte.
      */
     public Cell getAt(int row, int column) {
-        if (!isOnMap(row, column)) {
+        if (isOnMap(row, column)) {
             throw new IllegalArgumentException("Incorrect cell location!");
         }
         return cells[row][column];
@@ -126,7 +126,7 @@ public final class GameMap {
      * @throws IllegalArgumentException Si la position n'est pas sur la carte.
      */
     public void setAt(int row, int column, Cell cell) {
-        if (!isOnMap(row, column)) {
+        if (isOnMap(row, column)) {
             throw new IllegalArgumentException("Incorrect cell location!");
         }
         cells[row][column].replaceBy(cell);
