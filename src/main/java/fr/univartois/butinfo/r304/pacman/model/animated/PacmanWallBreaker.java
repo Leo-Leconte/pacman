@@ -67,8 +67,8 @@ public final class PacmanWallBreaker implements IPacmanState{
 
     public void destroyWall(Pacman pacman, GameMap gameMap, PacmanGame game) {
 
-        int pacmanCol = (int) pacman.getX();
-        int pacmanRow = (int) pacman.getY();
+        int pacmanCol = pacman.getX();
+        int pacmanRow = pacman.getY();
 
         Sprite pathsSprite = SpriteStore.getInstance().getSprite("path");
 
