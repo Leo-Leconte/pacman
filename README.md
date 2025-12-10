@@ -668,37 +668,37 @@ class PacmanSuperBonus implements IPacmanState {
 
 ### Jalon n°1 - TP n°3
 
-| Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ | ---------- | --------------------------------------------- |
-| Gestion des collisions spécifiques         |     Oui    |       Nahel Léo Maxence                       |
-| Représentation des pac-gommes              |     Oui    |       Nahel                                   |
-| Représentation de Pac-Man                  |     Oui    |       Maxence                                 |
-| Intégration de Pac-Man dans la partie      |       Oui  |       Maxence                                 |
-| Représentation des fantômes                |       Oui  |       Léo                                     |
-| Intégration des fantômes dans la partie    |       Oui  |       Lou Léo                                 |
-| Création de la carte du jeu                |       Oui  |       Nahel Lou                               |
-| Ajout des pac-gommes sur la carte          |       Oui  |       Lou                                     |
+| Fonctionnalité                          | Terminée ? | Auteur(s)         |
+|-----------------------------------------|------------|-------------------|
+| Gestion des collisions spécifiques      | Oui        | Nahel Léo Maxence |
+| Représentation des pac-gommes           | Oui        | Nahel             |
+| Représentation de Pac-Man               | Oui        | Maxence           |
+| Intégration de Pac-Man dans la partie   | Oui        | Maxence           |
+| Représentation des fantômes             | Oui        | Léo               |
+| Intégration des fantômes dans la partie | Oui        | Lou Léo           |
+| Création de la carte du jeu             | Oui        | Nahel Lou         |
+| Ajout des pac-gommes sur la carte       | Oui        | Lou               |
 
 ### Jalon n°2 - TP n°4
 
-| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Variantes de génération de labyrinthe      |         Strategy       |   Oui      |  Nahel & Lou                                  |
-| Complétion d'un labyrinthe existant        |         Décorator      |   Oui      |  Lou & Nahel                                  |
-| Variantes de déplacement pour les fantômes |         Strategy       |   Oui      |  Maxence & Léo                                |
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)     |
+|--------------------------------------------|------------------------|------------|---------------|
+| Variantes de génération de labyrinthe      | Strategy               | Oui        | Nahel & Lou   |
+| Complétion d'un labyrinthe existant        | Décorator              | Oui        | Lou & Nahel   |
+| Variantes de déplacement pour les fantômes | Strategy               | Oui        | Maxence & Léo |
 
 ### Jalon n°3 - TP n°5
 
-| Fonctionnalité                             | Patron de Conception ?    | Terminée ? | Auteur(s)       |
-| ------------------------------------------ |---------------------------|------------|-----------------|
-| Pac-Man vulnérable                         | State                     | Oui        | Maxence         |
-| Pac-Man invulnérable                       | State                     | Oui        | Maxence         |
-| Fantômes vulnérables                       | State                     | Oui        | Nahel           |
-| Fantômes fuyants                           | State                     | Oui        | Nahel & Lou     |
-| Fantômes presque invulnérables             | State                     | Oui        | Nahel & Maxence |
-| Fantômes invulnérables                     | State                     | Oui        | Nahel & Lou     |
-| Réutilisation des fantômes existants       | Strategy ? (ghostmoves ?) | Oui        | Maxence & Léo   |
-| Ajout des méga-gommes                      |                           | Oui        | Léo             |
+| Fonctionnalité                       | Patron de Conception ?    | Terminée ? | Auteur(s)       |
+|--------------------------------------|---------------------------|------------|-----------------|
+| Pac-Man vulnérable                   | State                     | Oui        | Maxence         |
+| Pac-Man invulnérable                 | State                     | Oui        | Maxence         |
+| Fantômes vulnérables                 | State                     | Oui        | Nahel           |
+| Fantômes fuyants                     | State                     | Oui        | Nahel & Lou     |
+| Fantômes presque invulnérables       | State                     | Oui        | Nahel & Maxence |
+| Fantômes invulnérables               | State                     | Oui        | Nahel & Lou     |
+| Réutilisation des fantômes existants | Strategy ? (ghostmoves ?) | Oui        | Maxence & Léo   |
+| Ajout des méga-gommes                |                           | Oui        | Léo             |
 
 ### Jalon n°4 - TP n°6
 
@@ -715,9 +715,9 @@ class PacmanSuperBonus implements IPacmanState {
 
 ### Jalon n°5 - TP n°7
 
-| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Correction des avertissements              |                        |            |                                               |
-| Correction des défauts sur *SonarQube*     |                        |            |                                               |
-| Rangement des classes en paquetages        |                        |            |                                               |
-| Modularisation du projet                   |                        |            |                                               |
+| Fonctionnalité                         | Patron de Conception ? | Terminée ? | Auteur(s) |
+|----------------------------------------|------------------------|------------|-----------|
+| Correction des avertissements          |                        |            |           |
+| Correction des défauts sur *SonarQube* |                        |            |           |
+| Rangement des classes en paquetages    |                        |            |           |
+| Modularisation du projet               |                        |            |           |

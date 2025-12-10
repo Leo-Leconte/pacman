@@ -4,10 +4,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.pacman.model.level.EasyLevelFactory;
-import fr.univartois.butinfo.r304.pacman.model.level.HardLevelFactory;
-import fr.univartois.butinfo.r304.pacman.model.level.ExpertLevelFactory;
-import fr.univartois.butinfo.r304.pacman.model.level.LevelFactory;
+import fr.univartois.butinfo.r304.pacman.model.level.*;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
@@ -42,10 +39,6 @@ public final class PacmanGame {
 
     public void setController(IPacmanController controller) {
         this.controller = controller;
-    }
-
-    public void setLevelFactory(LevelFactory levelFactory) {
-        this.levelFactory = levelFactory;
     }
 
     public ISpriteStore getSpriteStore() {
@@ -245,26 +238,7 @@ public final class PacmanGame {
 
     // MÉTHODE nextLevel() : Le cœur de la progression
     private void nextLevel() {
-        if (levelFactory instanceof EasyLevelFactory) {
-            // Niveau 1 -> Niveau 2 (Hard)
-            setLevelFactory(new HardLevelFactory());
-            prepare();
-            createAnimated();
-            initStatistics();
-            controller.gameOver("LEVEL 2: HARD MODE!");
-
-        } else if (levelFactory instanceof HardLevelFactory) {
-            // Niveau 2 (Hard) -> Niveau 3 (Expert)
-            setLevelFactory(new ExpertLevelFactory());
-            prepare();
-            createAnimated();
-            initStatistics();
-            controller.gameOver("LEVEL 3: EXPERT MODE!");
-
-        } else if (levelFactory instanceof ExpertLevelFactory) {
-            // Niveau 3 (Expert) -> Fin du jeu
-            controller.gameOver("CONGRATULATIONS! YOU BEAT THE GAME!");
-        }
+        levelFactory = levelFactory.changeLevel();
     }
 
     public Pacman getPacman() {

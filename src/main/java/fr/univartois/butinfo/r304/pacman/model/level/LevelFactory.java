@@ -14,4 +14,6 @@ public interface LevelFactory {
     List<IAnimated> createGhosts(PacmanGame game);
 
     List<IAnimated> createGums(PacmanGame game, GameMap map);
+
+    LevelFactory changeLevel();
 }

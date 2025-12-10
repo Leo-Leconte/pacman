@@ -118,5 +118,4 @@ public interface ISpriteStore {
     default int getSpriteSize() {
         return DEFAULT_SPRITE_SIZE;
     }
-
 }
