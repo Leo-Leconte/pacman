@@ -15,6 +15,7 @@ public class EasyLevelFactory extends ALevelFactory{
     );
 
     public EasyLevelFactory() {
+        // il faut pouvoir l'appeler dans PacmanGame
     }
 
     @Override
