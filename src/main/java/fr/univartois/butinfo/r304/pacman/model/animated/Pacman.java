@@ -6,8 +6,6 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
-import java.util.Objects;
-
 public class Pacman extends AbstractAnimated{
 
     private final IntegerProperty score;

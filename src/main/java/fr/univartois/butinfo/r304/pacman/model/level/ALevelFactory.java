@@ -67,14 +67,16 @@ public abstract class ALevelFactory implements  LevelFactory {
                 gums.add(new SuperBonus(game, x, y, game.getSpriteStore().getSprite("bonus/bell")));
             }
             else if (PacmanGame.RANDOM.nextDouble() < bonusProba) {
-                if (PacmanGame.RANDOM.nextBoolean()) {
+                int r = PacmanGame.RANDOM.nextInt(3);
+                if (r == 0) {
                     gums.add(new OrangeBonus(game, x, y, game.getSpriteStore().getSprite("bonus/orange")));
-                } else {
+                }
+                else if (r == 1) {
                     gums.add(new CherryBonus(game, x, y, game.getSpriteStore().getSprite("bonus/cherries")));
                 }
-            }
-            else if (PacmanGame.RANDOM.nextDouble() < bonusProba) {
-                gums.add(new KeyBonus(game, x, y, game.getSpriteStore().getSprite("bonus/key")));
+                else {
+                    gums.add(new KeyBonus(game, x, y, game.getSpriteStore().getSprite("bonus/key")));
+                }
             }
             else{
                 gums.add(new Pacgum(game, x, y, game.getSpriteStore().getSprite("pacgum")));
