@@ -48,18 +48,18 @@ public class Blinky implements GhostMoves {
         ghost.setHorizontalSpeed(0);
         ghost.setVerticalSpeed(0);
 
-        double VITESSE_BASE = 110.0;
+        double vitesseBase = 110.0;
         if (Math.abs(differenceX) > Math.abs(differenceY)) {
             if (differenceX > 0) {
-                ghost.setHorizontalSpeed(VITESSE_BASE);
+                ghost.setHorizontalSpeed(vitesseBase);
             } else {
-                ghost.setHorizontalSpeed(-VITESSE_BASE);
+                ghost.setHorizontalSpeed(-vitesseBase);
             }
         } else if (Math.abs(differenceY) > 0) {
             if (differenceY > 0) {
-                ghost.setVerticalSpeed(VITESSE_BASE);
+                ghost.setVerticalSpeed(vitesseBase);
             } else {
-                ghost.setVerticalSpeed(-VITESSE_BASE);
+                ghost.setVerticalSpeed(-vitesseBase);
             }
         }
     }
