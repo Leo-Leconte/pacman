@@ -45,9 +45,6 @@ public final class PacmanGame {
         this.controller = controller;
     }
 
-    public void setMapGenerator(LabyrintheStrategy mapGenerator) {
-    }
-
     public void setLevelFactory(LevelFactory levelFactory) {
         this.levelFactory = levelFactory;
     }

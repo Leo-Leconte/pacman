@@ -76,7 +76,6 @@ public final class PacmanApplication extends Application {
                 ),
                 SpriteStore.getInstance()
         );
-        game.setMapGenerator(mapGenerator);
 
         game.setController(controller);
         game.prepare();
