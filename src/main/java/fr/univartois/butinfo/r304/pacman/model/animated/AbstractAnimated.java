@@ -201,16 +201,6 @@ public abstract class AbstractAnimated implements IAnimated {
     /*
      * (non-Javadoc)
      *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#getRotate()
-     */
-    @Override
-    public double getRotate() {
-        return rotate.get();
-    }
-
-    /*
-     * (non-Javadoc)
-     *
      * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#rotateProperty()
      */
     @Override
@@ -286,16 +276,6 @@ public abstract class AbstractAnimated implements IAnimated {
     /*
      * (non-Javadoc)
      *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#spriteProperty()
-     */
-    @Override
-    public ObjectProperty<Sprite> spriteProperty() {
-        return sprite;
-    }
-
-    /*
-     * (non-Javadoc)
-     *
      * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#imageProperty()
      */
     @Override
@@ -331,26 +311,6 @@ public abstract class AbstractAnimated implements IAnimated {
     @Override
     public BooleanProperty destroyedProperty() {
         return destroyed;
-    }
-
-    /*
-     * (non-Javadoc)
-     *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#onCreation()
-     */
-    @Override
-    public void onCreation() {
-        // Par défaut, cette méthode ne fait rien.
-    }
-
-    /*
-     * (non-Javadoc)
-     *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#onSpawn()
-     */
-    @Override
-    public void onSpawn() {
-        // Par défaut, cette méthode ne fait rien.
     }
 
     /*
@@ -434,16 +394,6 @@ public abstract class AbstractAnimated implements IAnimated {
         Rectangle rectangle = new Rectangle(getX(), getY(), getWidth(), getHeight());
         return rectangle.intersects(other.getX(), other.getY(), other.getWidth(),
                 other.getHeight());
-    }
-
-    /*
-     * (non-Javadoc)
-     *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#onDespawn()
-     */
-    @Override
-    public void onDespawn() {
-        // Par défaut, cette méthode ne fait rien.
     }
 
     /*

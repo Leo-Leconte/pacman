@@ -28,7 +28,6 @@ public final class PacmanGame {
     private final ISpriteStore spriteStore;
     private GameMap gameMap;
     private Pacman player;
-    private final int nbGhosts = 4;
     private int nbGums;
     private int nbMegaGums;
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
@@ -50,15 +49,8 @@ public final class PacmanGame {
         this.controller = controller;
     }
 
-    public void setMapGenerator(LabyrintheStrategy mapGenerator) {
-    }
-
     public void setLevelFactory(LevelFactory levelFactory) {
         this.levelFactory = levelFactory;
-    }
-
-    public LevelFactory getLevelFactory() {
-        return levelFactory;
     }
 
     public ISpriteStore getSpriteStore() {
@@ -189,12 +181,6 @@ public final class PacmanGame {
         player.setHorizontalSpeed(0);
     }
 
-    private Cell getCellOf(IAnimated animated) {
-        int midX = animated.getX() + (animated.getWidth() / 2);
-        int midY = animated.getY() + (animated.getHeight() / 2);
-        return getCellAt(midX, midY);
-    }
-
     public Cell getCellAt(int x, int y) {
         int row = y / spriteStore.getSpriteSize();
         int column = x / spriteStore.getSpriteSize();
@@ -209,19 +195,16 @@ public final class PacmanGame {
     public void addAnimated(IAnimated object) {
         animatedObjects.add(object);
         controller.addAnimated(object);
-        object.onSpawn();
     }
 
     public void removeAnimated(IAnimated object) {
         animatedObjects.remove(object);
         movingObjects.remove(object);
-        object.onDespawn();
         object.onDestruction();
     }
 
     private void clearAnimated() {
         for (IAnimated animated : animatedObjects) {
-            animated.onDespawn();
             animated.onDestruction();
         }
         animatedObjects.clear();
