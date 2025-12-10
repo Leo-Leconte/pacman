@@ -72,9 +72,9 @@ public class Pinky implements GhostMoves {
 
         if (bestDX != 0 || bestDY != 0) {
 
-            double VITESSE_BASE = 90.0;
-            ghost.setHorizontalSpeed(bestDX * VITESSE_BASE);
-            ghost.setVerticalSpeed(bestDY * VITESSE_BASE);
+            double vitesse_base = 90.0;
+            ghost.setHorizontalSpeed(bestDX * vitesse_base);
+            ghost.setVerticalSpeed(bestDY * vitesse_base);
 
             lastDX = bestDX;
             lastDY = bestDY;
