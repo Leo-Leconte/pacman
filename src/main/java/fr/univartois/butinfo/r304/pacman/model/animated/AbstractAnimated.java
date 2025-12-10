@@ -28,6 +28,8 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
 
+import java.util.Objects;
+
 /**
  * La classe {@link AbstractAnimated} fournit une implémentation de base pour tous les
  * objets animés dans le jeu.
@@ -443,6 +445,10 @@ public abstract class AbstractAnimated implements IAnimated {
         return false;
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(game, xPosition, yPosition, rotate, horizontalSpeed, verticalSpeed, destroyed, sprite, image);
+    }
 
     //nahel
 

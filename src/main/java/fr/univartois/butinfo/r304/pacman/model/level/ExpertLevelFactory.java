@@ -1,7 +1,10 @@
 package fr.univartois.butinfo.r304.pacman.model.level;
 
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.map.*;
+import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
 public class ExpertLevelFactory extends ALevelFactory{
