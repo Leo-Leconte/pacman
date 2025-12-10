@@ -20,6 +20,7 @@ public class MegaPacGum extends AbstractAnimated {
     @Override
     public void onCollisionWith(IAnimated other) {other.onCollisionWithPacgum(this);}
 
+    @Override
     public void onCollisionWithPacman(IAnimated pacman) {
         setDestroyed(true); // disparait du jeu
         game.megaGumEaten(this); // signale au jeu qu’elle est mangée

@@ -45,8 +45,8 @@ public final class PacmanInvulnerable implements IPacmanState {
 
     @Override
     public long timer() {
-        long INVULNERABILITY_DURATION_MS = 3000;
-        return System.currentTimeMillis() + INVULNERABILITY_DURATION_MS;
+        long invulnerabilityDurationMs = 3000;
+        return System.currentTimeMillis() + invulnerabilityDurationMs;
     }
 
     @Override

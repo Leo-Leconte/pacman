@@ -19,8 +19,11 @@ public class OrangeBonus extends AbstractAnimated {
     }
 
     @Override
-    public void onCollisionWith(IAnimated other) {}
+    public void onCollisionWith(IAnimated other) {
+        // le bonus a des collisions qu'avec pacman , le reste on ignore
+    }
 
+    @Override
     public void onCollisionWithPacman(IAnimated pacman) {
         ((Pacman) pacman).changeState(PacmanFastVulnerable.getInstance());
         setDestroyed(true); // disparait du jeu
