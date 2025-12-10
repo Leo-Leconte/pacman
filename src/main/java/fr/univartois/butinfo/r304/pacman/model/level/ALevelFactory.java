@@ -77,7 +77,6 @@ public abstract class ALevelFactory implements  LevelFactory {
                         break;
                     default:
                         gums.add(new KeyBonus(game, x, y, game.getSpriteStore().getSprite("bonus/key")));
-                        break;
                 }
             }
             else{
