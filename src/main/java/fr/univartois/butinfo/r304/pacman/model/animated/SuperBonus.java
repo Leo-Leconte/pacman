@@ -12,6 +12,7 @@ public class SuperBonus extends AbstractAnimated {
 
     @Override
     public void onCollisionWith(IAnimated other) {
+        // les ianimated ne font rien quand elles touchent
     }
 
     @Override
