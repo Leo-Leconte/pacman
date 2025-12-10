@@ -68,15 +68,6 @@ public final class PacmanApplication extends Application {
                 GAME_WIDTH, GAME_HEIGHT, SpriteStore.getInstance());
         controller.setGame(game);
 
-        // on met un map generator dans game
-        LabyrintheStrategy mapGenerator = new MapWallMidHarder(
-                new MapWallMid(
-                        MapGenerator.getInstance(),
-                        SpriteStore.getInstance()
-                ),
-                SpriteStore.getInstance()
-        );
-
         game.setController(controller);
         game.prepare();
 
