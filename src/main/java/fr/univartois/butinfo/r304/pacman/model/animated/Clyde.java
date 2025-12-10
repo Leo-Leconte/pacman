@@ -35,7 +35,7 @@ public class Clyde implements GhostMoves {
                 break;
             case 1: // Gauche
                 ghost.setVerticalSpeed(0);
-                ghost.setHorizontalSpeed(speedMagnitude * -1);
+                ghost.setHorizontalSpeed(speedMagnitude * (double)-1);
                 break;
             case 2: // Bas
                 ghost.setHorizontalSpeed(0);
@@ -43,7 +43,7 @@ public class Clyde implements GhostMoves {
                 break;
             case 3: // Haut
                 ghost.setHorizontalSpeed(0);
-                ghost.setVerticalSpeed(speedMagnitude * -1);
+                ghost.setVerticalSpeed(speedMagnitude * (double)-1);
                 break;
             default:
                 ghost.setVerticalSpeed(0);
