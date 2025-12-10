@@ -30,15 +30,15 @@ public class Pinky implements GhostMoves {
 
         // Suppression de estEnChasse, dernierBasculementTemps, INTERVALLE_BASULEMENT, et random
         // Pinky vise 4 cases devant Pac-Man (la ruse)
-        int OFFSET = 4;
+        int offset = 4;
         if (hSpeed < 0) { // Gauche
-            targetX = pacmanX - OFFSET;
+            targetX = pacmanX - offset;
         } else if (hSpeed > 0) { // Droite
-            targetX = pacmanX + OFFSET;
+            targetX = pacmanX + offset;
         } else if (vSpeed < 0) { // Haut
-            targetY = pacmanY - OFFSET;
+            targetY = pacmanY - offset;
         } else if (vSpeed > 0) { // Bas
-            targetY = pacmanY + OFFSET;
+            targetY = pacmanY + offset;
         }
 
         double bestDX = 0;
