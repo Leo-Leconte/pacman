@@ -11,24 +11,18 @@ import fr.univartois.butinfo.r304.pacman.model.level.LevelFactory;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
-import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 import javafx.animation.AnimationTimer;
 
-@StrategyDesignPattern(strategy = LabyrintheStrategy.class, participant = StrategyParticipant.CONTEXT)
 public final class PacmanGame {
 
     public static final Random RANDOM = new Random();
     public static final int DEFAULT_SPEED = 150;
-    public LabyrintheStrategy strategy;
     private final int width;
     private final int height;
     private final ISpriteStore spriteStore;
     private GameMap gameMap;
     private Pacman player;
-    private final int nbGhosts = 4;
     private int nbGums;
     private int nbMegaGums;
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
@@ -48,9 +42,6 @@ public final class PacmanGame {
 
     public void setController(IPacmanController controller) {
         this.controller = controller;
-    }
-
-    public void setMapGenerator(LabyrintheStrategy mapGenerator) {
     }
 
     public void setLevelFactory(LevelFactory levelFactory) {
@@ -138,8 +129,8 @@ public final class PacmanGame {
         List<Cell> spawnableCells = gameMap.getEmptyCells();
         if (!spawnableCells.isEmpty()) {
             Cell cell = spawnableCells.get(RANDOM.nextInt(spawnableCells.size()));
-            animated.setX(cell.getColumn() * spriteStore.getSpriteSize());
-            animated.setY(cell.getRow() * spriteStore.getSpriteSize());
+            animated.setX(cell.getColumn() * (double)spriteStore.getSpriteSize());
+            animated.setY(cell.getRow() * (double)spriteStore.getSpriteSize());
             addMoving(animated);
         }
     }
@@ -187,12 +178,6 @@ public final class PacmanGame {
     public void stopMoving() {
         player.setVerticalSpeed(0);
         player.setHorizontalSpeed(0);
-    }
-
-    private Cell getCellOf(IAnimated animated) {
-        int midX = animated.getX() + (animated.getWidth() / 2);
-        int midY = animated.getY() + (animated.getHeight() / 2);
-        return getCellAt(midX, midY);
     }
 
     public Cell getCellAt(int x, int y) {

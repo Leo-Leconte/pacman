@@ -22,8 +22,8 @@ public class Blinky implements GhostMoves {
         // 1. GESTION DU CHANGEMENT D'ÉTAT ALÉATOIRE (basée sur le temps)
         long tempsActuel = System.currentTimeMillis();
         // 5 secondes
-        long INTERVALLE_BASULEMENT = 5000;
-        if (tempsActuel - dernierBasculementTemps >= INTERVALLE_BASULEMENT) {
+        long intervalleBasculement = 5000;
+        if (tempsActuel - dernierBasculementTemps >= intervalleBasculement) {
             if (random.nextBoolean()) {
                 estEnChasse = !estEnChasse;
             }

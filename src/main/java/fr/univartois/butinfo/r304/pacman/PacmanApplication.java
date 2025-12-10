@@ -20,10 +20,6 @@ import java.io.IOException;
 
 import fr.univartois.butinfo.r304.pacman.controller.PacmanController;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
-import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
-import fr.univartois.butinfo.r304.pacman.model.map.MapWallMid;
-import fr.univartois.butinfo.r304.pacman.model.map.MapWallMidHarder;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -50,11 +46,6 @@ public final class PacmanApplication extends Application {
      */
     private static final int GAME_HEIGHT = 720;
 
-    /**
-     * Le nombre de fantômes à combattre dans le jeu.
-     */
-    private static final int NB_GHOSTS = 4;
-
     /*
      * (non-Javadoc)
      *
@@ -72,16 +63,6 @@ public final class PacmanApplication extends Application {
         PacmanGame game = new PacmanGame(
                 GAME_WIDTH, GAME_HEIGHT, SpriteStore.getInstance());
         controller.setGame(game);
-
-        // on met un map generator dans game
-        LabyrintheStrategy mapGenerator = new MapWallMidHarder(
-                new MapWallMid(
-                        MapGenerator.getInstance(),
-                        SpriteStore.getInstance()
-                ),
-                SpriteStore.getInstance()
-        );
-        game.setMapGenerator(mapGenerator);
 
         game.setController(controller);
         game.prepare();
