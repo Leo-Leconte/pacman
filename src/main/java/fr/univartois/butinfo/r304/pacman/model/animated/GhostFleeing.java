@@ -54,6 +54,6 @@ public class GhostFleeing implements GhostState {
 
     @Override
     public void onCollision(RepresentsTheGhosts ghost,  Pacman pacman) {
-
+        // dans le cas où ils fuient, on ne fait rien
     }
 }
