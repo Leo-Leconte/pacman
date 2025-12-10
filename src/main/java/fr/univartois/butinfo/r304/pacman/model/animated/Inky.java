@@ -32,8 +32,8 @@ public class Inky implements GhostMoves {
 
         long tempsActuel = System.currentTimeMillis();
         // 5 secondes
-        long INTERVALLE_BASCULEMENT = 5000;
-        if (tempsActuel - dernierBasculementTemps >= INTERVALLE_BASCULEMENT) {
+        long intervalleBasculement = 5000;
+        if (tempsActuel - dernierBasculementTemps >= intervalleBasculement) {
             if (random.nextBoolean()) {
                 estEnChasse = !estEnChasse;
             }
@@ -68,18 +68,18 @@ public class Inky implements GhostMoves {
         inky.setVerticalSpeed(0);
 
         // même logique de déplacement que Blinky (axe dominant)
-        double VITESSE_BASE = 110.0;
+        double vitesseBase = 110.0;
         if (Math.abs(differenceX) > Math.abs(differenceY)) {
             if (differenceX > 0) {
-                inky.setHorizontalSpeed(VITESSE_BASE);
+                inky.setHorizontalSpeed(vitesseBase);
             } else {
-                inky.setHorizontalSpeed(-VITESSE_BASE);
+                inky.setHorizontalSpeed(-vitesseBase);
             }
         } else if (Math.abs(differenceY) > 0) {
             if (differenceY > 0) {
-                inky.setVerticalSpeed(VITESSE_BASE);
+                inky.setVerticalSpeed(vitesseBase);
             } else {
-                inky.setVerticalSpeed(-VITESSE_BASE);
+                inky.setVerticalSpeed(-vitesseBase);
             }
         }
     }

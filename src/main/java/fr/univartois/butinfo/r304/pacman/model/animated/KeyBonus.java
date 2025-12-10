@@ -18,8 +18,11 @@ public class KeyBonus extends AbstractAnimated{
     }
 
     @Override
-    public void onCollisionWith(IAnimated other) {}
+    public void onCollisionWith(IAnimated other) {
+        // le bonus n'a de collision qu'avec pacman le reste , on fait rien
+    }
 
+    @Override
     public void onCollisionWithPacman(IAnimated pacman) {
         ((Pacman) pacman).changeState(PacmanWallBreaker.getInstance());
         setDestroyed(true);

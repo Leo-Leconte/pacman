@@ -61,8 +61,8 @@ public final class PacmanWallBreaker implements IPacmanState{
 
     @Override
     public long timer() {
-        long WALL_BREAKER_DURATION = 2000;
-        return System.currentTimeMillis() + WALL_BREAKER_DURATION;
+        long wallBreakerDuration = 2000;
+        return System.currentTimeMillis() + wallBreakerDuration;
     }
 
     public void destroyWall(Pacman pacman, GameMap gameMap, PacmanGame game) {

@@ -14,6 +14,7 @@ public class ExpertLevelFactory extends ALevelFactory{
     );
 
     public ExpertLevelFactory() {
+        // il faut pouvoir l'appeler dans PacmanGame
     }
 
     @Override

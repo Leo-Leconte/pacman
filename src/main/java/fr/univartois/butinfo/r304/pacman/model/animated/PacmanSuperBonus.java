@@ -25,6 +25,7 @@ public final class PacmanSuperBonus implements IPacmanState {
 
     @Override
     public void handleGhostCollision(Pacman pacman, IAnimated ghost) {
+        // les ghosts ne font pas de dégâts à pacman quand il est sous super bonus
     }
 
     @Override

@@ -14,6 +14,7 @@ public class HardLevelFactory extends ALevelFactory{
     );
 
     public HardLevelFactory() {
+        // il faut pouvoir l'appeler dans PacmanGame
     }
 
     @Override
