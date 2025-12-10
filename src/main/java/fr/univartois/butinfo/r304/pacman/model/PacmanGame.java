@@ -181,12 +181,6 @@ public final class PacmanGame {
         player.setHorizontalSpeed(0);
     }
 
-    private Cell getCellOf(IAnimated animated) {
-        int midX = animated.getX() + (animated.getWidth() / 2);
-        int midY = animated.getY() + (animated.getHeight() / 2);
-        return getCellAt(midX, midY);
-    }
-
     public Cell getCellAt(int x, int y) {
         int row = y / spriteStore.getSpriteSize();
         int column = x / spriteStore.getSpriteSize();
