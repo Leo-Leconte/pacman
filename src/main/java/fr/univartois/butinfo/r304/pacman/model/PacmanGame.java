@@ -4,31 +4,25 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.pacman.model.level.EasyLevelFactory;
-import fr.univartois.butinfo.r304.pacman.model.level.HardLevelFactory;
-import fr.univartois.butinfo.r304.pacman.model.level.ExpertLevelFactory;
-import fr.univartois.butinfo.r304.pacman.model.level.LevelFactory;
-import fr.univartois.butinfo.r304.pacman.model.animated.*;
+import fr.univartois.butinfo.r304.pacman.model.bonus.MegaPacGum;
+import fr.univartois.butinfo.r304.pacman.model.bonus.Pacgum;
+import fr.univartois.butinfo.r304.pacman.model.ghost.RepresentsTheGhosts;
+import fr.univartois.butinfo.r304.pacman.model.level.*;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
-import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
+import fr.univartois.butinfo.r304.pacman.model.pacman.Pacman;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 import javafx.animation.AnimationTimer;
 
-@StrategyDesignPattern(strategy = LabyrintheStrategy.class, participant = StrategyParticipant.CONTEXT)
 public final class PacmanGame {
 
     public static final Random RANDOM = new Random();
     public static final int DEFAULT_SPEED = 150;
-
     private final int width;
     private final int height;
     private final ISpriteStore spriteStore;
     private GameMap gameMap;
     private Pacman player;
-    private final int nbGhosts = 4;
     private int nbGums;
     private int nbMegaGums;
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
@@ -38,7 +32,6 @@ public final class PacmanGame {
     private IPacmanController controller;
 
     private boolean animationStarted = false;
-    private LabyrintheStrategy mapGenerator;
     private LevelFactory levelFactory = new EasyLevelFactory();
 
     public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore) {
@@ -49,18 +42,6 @@ public final class PacmanGame {
 
     public void setController(IPacmanController controller) {
         this.controller = controller;
-    }
-
-    public void setMapGenerator(LabyrintheStrategy mapGenerator) {
-        this.mapGenerator = mapGenerator;
-    }
-
-    public void setLevelFactory(LevelFactory levelFactory) {
-        this.levelFactory = levelFactory;
-    }
-
-    public LevelFactory getLevelFactory() {
-        return levelFactory;
     }
 
     public ISpriteStore getSpriteStore() {
@@ -140,8 +121,8 @@ public final class PacmanGame {
         List<Cell> spawnableCells = gameMap.getEmptyCells();
         if (!spawnableCells.isEmpty()) {
             Cell cell = spawnableCells.get(RANDOM.nextInt(spawnableCells.size()));
-            animated.setX(cell.getColumn() * spriteStore.getSpriteSize());
-            animated.setY(cell.getRow() * spriteStore.getSpriteSize());
+            animated.setX(cell.getColumn() * (double)spriteStore.getSpriteSize());
+            animated.setY(cell.getRow() * (double)spriteStore.getSpriteSize());
             addMoving(animated);
         }
     }
@@ -191,12 +172,6 @@ public final class PacmanGame {
         player.setHorizontalSpeed(0);
     }
 
-    private Cell getCellOf(IAnimated animated) {
-        int midX = animated.getX() + (animated.getWidth() / 2);
-        int midY = animated.getY() + (animated.getHeight() / 2);
-        return getCellAt(midX, midY);
-    }
-
     public Cell getCellAt(int x, int y) {
         int row = y / spriteStore.getSpriteSize();
         int column = x / spriteStore.getSpriteSize();
@@ -211,19 +186,16 @@ public final class PacmanGame {
     public void addAnimated(IAnimated object) {
         animatedObjects.add(object);
         controller.addAnimated(object);
-        object.onSpawn();
     }
 
     public void removeAnimated(IAnimated object) {
         animatedObjects.remove(object);
         movingObjects.remove(object);
-        object.onDespawn();
         object.onDestruction();
     }
 
     private void clearAnimated() {
         for (IAnimated animated : animatedObjects) {
-            animated.onDespawn();
             animated.onDestruction();
         }
         animatedObjects.clear();
@@ -269,26 +241,7 @@ public final class PacmanGame {
 
     // MÉTHODE nextLevel() : Le cœur de la progression
     private void nextLevel() {
-        if (levelFactory instanceof EasyLevelFactory) {
-            // Niveau 1 -> Niveau 2 (Hard)
-            setLevelFactory(new HardLevelFactory());
-            prepare();
-            createAnimated();
-            initStatistics();
-            controller.gameOver("LEVEL 2: HARD MODE!");
-
-        } else if (levelFactory instanceof HardLevelFactory) {
-            // Niveau 2 (Hard) -> Niveau 3 (Expert)
-            setLevelFactory(new ExpertLevelFactory());
-            prepare();
-            createAnimated();
-            initStatistics();
-            controller.gameOver("LEVEL 3: EXPERT MODE!");
-
-        } else if (levelFactory instanceof ExpertLevelFactory) {
-            // Niveau 3 (Expert) -> Fin du jeu
-            controller.gameOver("CONGRATULATIONS! YOU BEAT THE GAME!");
-        }
+        levelFactory = levelFactory.changeLevel();
     }
 
     public Pacman getPacman() {

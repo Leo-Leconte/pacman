@@ -1,6 +1,6 @@
 /**
  * Ce logiciel est distribué à des fins éducatives.
- *
+ * <p>
  * Il est fourni "tel quel", sans garantie d'aucune sorte, explicite
  * ou implicite, notamment sans garantie de qualité marchande, d'adéquation
  * à un usage particulier et d'absence de contrefaçon.
@@ -9,7 +9,7 @@
  * soit dans le cadre d'un contrat, d'un délit ou autre, en provenance de,
  * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
  * d'autres éléments du logiciel.
- *
+ * <p>
  * (c) 2022-2025 Romain Wallon - Université d'Artois.
  * Tous droits réservés.
  */
@@ -27,6 +27,8 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
+
+import java.util.Objects;
 
 /**
  * La classe {@link AbstractAnimated} fournit une implémentation de base pour tous les
@@ -201,16 +203,6 @@ public abstract class AbstractAnimated implements IAnimated {
     /*
      * (non-Javadoc)
      *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#getRotate()
-     */
-    @Override
-    public double getRotate() {
-        return rotate.get();
-    }
-
-    /*
-     * (non-Javadoc)
-     *
      * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#rotateProperty()
      */
     @Override
@@ -286,16 +278,6 @@ public abstract class AbstractAnimated implements IAnimated {
     /*
      * (non-Javadoc)
      *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#spriteProperty()
-     */
-    @Override
-    public ObjectProperty<Sprite> spriteProperty() {
-        return sprite;
-    }
-
-    /*
-     * (non-Javadoc)
-     *
      * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#imageProperty()
      */
     @Override
@@ -331,26 +313,6 @@ public abstract class AbstractAnimated implements IAnimated {
     @Override
     public BooleanProperty destroyedProperty() {
         return destroyed;
-    }
-
-    /*
-     * (non-Javadoc)
-     *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#onCreation()
-     */
-    @Override
-    public void onCreation() {
-        // Par défaut, cette méthode ne fait rien.
-    }
-
-    /*
-     * (non-Javadoc)
-     *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#onSpawn()
-     */
-    @Override
-    public void onSpawn() {
-        // Par défaut, cette méthode ne fait rien.
     }
 
     /*
@@ -396,7 +358,7 @@ public abstract class AbstractAnimated implements IAnimated {
      *
      * @return Si la nouvelle position de l'objet est sur un mur.
      */
-    protected boolean isOnWall(int x, int y) {
+    public boolean isOnWall(int x, int y) {
         if (game.getCellAt(x + MARGIN, y + MARGIN).getWall() != null) {
             // Le coin supérieur gauche de l'objet a atteint un mur.
             return true;
@@ -412,12 +374,8 @@ public abstract class AbstractAnimated implements IAnimated {
             return true;
         }
 
-        if (game.getCellAt(x + getWidth() - MARGIN, y + getHeight() - MARGIN).getWall() != null) {
-            // Le coin inférieur droit de l'objet a atteint un mur.
-            return true;
-        }
-
-        return false;
+        // Le coin inférieur droit de l'objet a atteint un mur.
+        return game.getCellAt(x + getWidth() - MARGIN, y + getHeight() - MARGIN).getWall() != null;
     }
 
     /*
@@ -443,16 +401,6 @@ public abstract class AbstractAnimated implements IAnimated {
     /*
      * (non-Javadoc)
      *
-     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#onDespawn()
-     */
-    @Override
-    public void onDespawn() {
-        // Par défaut, cette méthode ne fait rien.
-    }
-
-    /*
-     * (non-Javadoc)
-     *
      * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#onDestruction()
      */
     @Override
@@ -469,16 +417,6 @@ public abstract class AbstractAnimated implements IAnimated {
     @Override
     public IAnimated self() {
         return this;
-    }
-
-    /*
-     * (non-Javadoc)
-     *
-     * @see java.lang.Object#hashCode()
-     */
-    @Override
-    public int hashCode() {
-        return super.hashCode();
     }
 
     /*
@@ -507,6 +445,10 @@ public abstract class AbstractAnimated implements IAnimated {
         return false;
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(game, xPosition, yPosition, rotate, horizontalSpeed, verticalSpeed, destroyed, sprite, image);
+    }
 
     //nahel
 

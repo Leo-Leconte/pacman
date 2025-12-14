@@ -1,6 +1,6 @@
 /**
  * Ce logiciel est distribué à des fins éducatives.
- *
+ * <p>
  * Il est fourni "tel quel", sans garantie d'aucune sorte, explicite
  * ou implicite, notamment sans garantie de qualité marchande, d'adéquation
  * à un usage particulier et d'absence de contrefaçon.
@@ -9,7 +9,7 @@
  * soit dans le cadre d'un contrat, d'un délit ou autre, en provenance de,
  * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
  * d'autres éléments du logiciel.
- *
+ * <p>
  * (c) 2022-2025 Romain Wallon - Université d'Artois.
  * Tous droits réservés.
  */
@@ -22,11 +22,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
-import fr.univartois.butinfo.r304.pacman.model.map.LabyrintheStrategy;
 import fr.univartois.dpprocessor.designpatterns.singleton.Instance;
 import fr.univartois.dpprocessor.designpatterns.singleton.SingletonDesignPattern;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 import javafx.collections.FXCollections;
 import javafx.scene.image.Image;
 
@@ -101,19 +98,20 @@ public final class SpriteStore implements ISpriteStore {
      * Charge une image donnée par son nom.
      *
      * @param name Le nom de l'image à charger.
-     *
      * @return L'image ayant le nom donné.
-     *
      * @throws NoSuchElementException S'il n'existe pas d'image ayant le nom donné.
      */
     private Image loadImage(String name) {
         try {
             URL urlImage = getClass().getResource("sprites/" + name + ".png");
-            return new Image(urlImage.toExternalForm(), getSpriteSize(), getSpriteSize(), true, true);
+            if (urlImage != null) {
+                return new Image(urlImage.toExternalForm(), getSpriteSize(), getSpriteSize(), true, true);
+            }
 
         } catch (NullPointerException | IllegalArgumentException e) {
             throw new NoSuchElementException("Could not load image " + name, e);
-        }
-    }
 
+        }
+        return null;
+    }
 }
