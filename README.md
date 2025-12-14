@@ -720,4 +720,4 @@ class PacmanSuperBonus implements IPacmanState {
 | Correction des avertissements          | x                      | Oui        | Maxence Lou |
 | Correction des défauts sur *SonarQube* | x                      | Oui        | Nahel Léo   |
 | Rangement des classes en paquetages    | x                      | Oui        | Nahel       |
-| Modularisation du projet               | x                      |            | Nahel       |
+| Modularisation du projet               | x                      | Oui        | Nahel       |
