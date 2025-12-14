@@ -2,12 +2,13 @@
  * La configuration de Gradle pour compiler et exécuter le projet.
  */
 
-// Les plugins permettant à Gradle de gérer le projet en tant qu'application JavaFX.
+// Les plugins permettant à Gradle de gérer le projet en tant qu'application JavaFX et JLink.
 plugins {
     id 'application'
     id 'java'
     id 'org.openjfx.javafxplugin' version '0.1.0'
     id 'org.sonarqube' version '7.0.1.6134'
+    id 'org.beryx.jlink' version '3.1.3'
 }
 
 // La version du langage Java utilisée dans le projet.
@@ -28,8 +29,9 @@ dependencies {
     annotationProcessor files("lib/dp-processor.jar")
 }
 
-// Le nom de la classe contenant la méthode "main".
+// Le nom du module et de la classe principale
 application {
+    mainModule = 'fr.univartois.butinfo.pacman'
     mainClass = 'fr.univartois.butinfo.r304.pacman.PacmanApplication'
 }
 
@@ -39,6 +41,15 @@ javafx {
     modules = ['javafx.controls', 'javafx.fxml']
 }
 
+// Configuration de JLink pour générer un exécutable autonome
+jlink {
+    options = ['--strip-debug', '--compress', '2', '--no-header-files', '--no-man-pages']
+    launcher {
+        name = 'pacman'
+    }
+}
+
+// Configuration SonarQube
 sonar {
     properties {
         property 'sonar.projectKey', 'PACMAN_MLNDLDLL'

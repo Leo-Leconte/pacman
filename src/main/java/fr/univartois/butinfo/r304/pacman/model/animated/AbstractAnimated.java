@@ -358,7 +358,7 @@ public abstract class AbstractAnimated implements IAnimated {
      *
      * @return Si la nouvelle position de l'objet est sur un mur.
      */
-    protected boolean isOnWall(int x, int y) {
+    public boolean isOnWall(int x, int y) {
         if (game.getCellAt(x + MARGIN, y + MARGIN).getWall() != null) {
             // Le coin supérieur gauche de l'objet a atteint un mur.
             return true;

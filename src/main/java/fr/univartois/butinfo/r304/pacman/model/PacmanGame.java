@@ -4,10 +4,13 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.r304.pacman.model.bonus.MegaPacGum;
+import fr.univartois.butinfo.r304.pacman.model.bonus.Pacgum;
+import fr.univartois.butinfo.r304.pacman.model.ghost.RepresentsTheGhosts;
 import fr.univartois.butinfo.r304.pacman.model.level.*;
-import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.pacman.Pacman;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import javafx.animation.AnimationTimer;
 
