@@ -715,9 +715,9 @@ class PacmanSuperBonus implements IPacmanState {
 
 ### Jalon n°5 - TP n°7
 
-| Fonctionnalité                         | Patron de Conception ? | Terminée ? | Auteur(s) |
-|----------------------------------------|------------------------|------------|-----------|
-| Correction des avertissements          |                        |            |           |
-| Correction des défauts sur *SonarQube* |                        |            |           |
-| Rangement des classes en paquetages    |                        |            |           |
-| Modularisation du projet               |                        |            |           |
+| Fonctionnalité                         | Patron de Conception ? | Terminée ? | Auteur(s)   |
+|----------------------------------------|------------------------|------------|-------------|
+| Correction des avertissements          | x                      | Oui        | Maxence Lou |
+| Correction des défauts sur *SonarQube* | x                      | Oui        | Nahel Léo   |
+| Rangement des classes en paquetages    | x                      | Oui        | Nahel       |
+| Modularisation du projet               | x                      |            | Nahel       |
